@@ -239,6 +239,13 @@ function fmtPlaybook(s, st) {
     L.push(`   ${ms.action}`);
     if (ms.vix_divergence) L.push(`   ⚠️ VIX DIVERGENCE — ATH + VIX ${ms.vix_pct}th pctile. Set 5% trailing stop.`);
   }
+  // Seasonal phase
+  const ss = st && st.seasonal;
+  if (ss && ss.phase) {
+    const si = {Q2_POWER:"🌱",Q4_RECOVERY:"🍂",Q1_DANGER:"❄️",PRE_Q1_WARNING:"⚠️",SEPTEMBER_WEAKNESS:"🍃",NEUTRAL:"☀️"}[ss.phase] || "📅";
+    L.push(`\n${si} <b>Seasonal — ${ss.month_name} [${(ss.phase||"").replace(/_/g," ")}]</b> ${ss.historical_wins}/${ss.historical_total} wins · avg ${ss.avg_monthly_return_pct > 0 ? "+" : ""}${ss.avg_monthly_return_pct}%`);
+    L.push(`   ${ss.action}`);
+  }
   // Tail-risk
   if (s && s.fired && (s.candidates || []).length) {
     const c = s.candidates[0];
@@ -258,8 +265,9 @@ function fmtPlaybook(s, st) {
   // Dip buy
   const db = st && st.dip_buy;
   if (db && db.fired) {
-    const why = db.trigger === "rsi_oversold" ? `RSI ${db.rsi14}` : `dip ${db.drop_pct}%`;
-    L.push(`🟢 <b>Dip Buy</b>: BUY ${db.units} ${db.etf_symbol} ≈${inr(db.cost)} (${why}) — exit +3% recovery or 15d`);
+    const why = db.trigger === "high_conviction" ? `HIGH CONV: RSI ${db.rsi14} + VIX fear` : db.trigger === "rsi_oversold" ? `RSI ${db.rsi14}` : `dip ${db.drop_pct}%`;
+    const icon = db.high_conviction ? "🔴" : "🟢";
+    L.push(`${icon} <b>Dip Buy</b>: ${db.high_conviction ? "HIGH CONVICTION " : ""}BUY ${db.units} ${db.etf_symbol} ≈${inr(db.cost)} (${why}) — exit +3% recovery or ${db.high_conviction ? "20" : "15"}d`);
   } else if (db) {
     L.push(`⚪ <b>Dip Buy</b>: no dip (${db.drop_pct}% from ${n(db.high_nd,0)} high · RSI ${db.rsi14})`);
   }

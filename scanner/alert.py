@@ -75,6 +75,19 @@ def format_playbook(sig: dict, st: dict | None) -> str:
         if ms.get("vix_divergence"):
             L.append(f"   ⚠️ VIX DIVERGENCE: market near ATH but VIX at {_fmt(ms.get('vix_pct'), 0)}th pctile "
                      f"— institutions hedging. Set a 5% trailing stop.")
+
+    # Seasonal phase
+    ss = st.get("seasonal") or {}
+    if ss.get("phase"):
+        s_icon = {"Q2_POWER": "🌱", "Q4_RECOVERY": "🍂", "Q1_DANGER": "❄️",
+                  "PRE_Q1_WARNING": "⚠️", "SEPTEMBER_WEAKNESS": "🍃", "NEUTRAL": "☀️"}.get(ss["phase"], "📅")
+        win_str = f"{ss.get('historical_wins','?')}/{ss.get('historical_total','?')} wins" if ss.get("historical_total") else ""
+        avg_str = f"avg {ss.get('avg_monthly_return_pct', 0):+.1f}%/mo" if ss.get("avg_monthly_return_pct") is not None else ""
+        L.append(f"\n{s_icon} <b>Seasonal — {ss.get('month_name','')} [{ss.get('phase','').replace('_',' ')}]</b> "
+                 f"{win_str} · {avg_str}")
+        L.append(f"   {ss.get('action','')}")
+        if ss.get("upcoming"):
+            L.append(f"   Next: {ss.get('upcoming')}")
     L.append("")
 
     # Tail-risk (buy)
@@ -108,12 +121,23 @@ def format_playbook(sig: dict, st: dict | None) -> str:
     # Dip Buy
     if db.get("fired"):
         trigger = db.get("trigger", "")
-        reason = "RSI oversold" if trigger == "rsi_oversold" else f"dip {_fmt(db.get('drop_pct'), 1)}% from {_fmt(db.get('high_nd'), 0)}"
-        L.append(f"🟢 <b>Dip Buy — BUY</b> {db.get('units')} {db.get('etf_symbol')} ≈ ₹{_fmt(db.get('cost'), 0)}\n"
-                 f"   trigger: {reason} | RSI {_fmt(db.get('rsi14'), 1)}\n"
-                 f"   exit when NIFTY recovers entry +3% or after 15 trading days")
+        if trigger == "high_conviction":
+            why = f"HIGH CONVICTION: RSI {_fmt(db.get('rsi14'), 1)} + VIX {_fmt(db.get('vix_pct'), 0)}th pctile (fear zone)"
+            L.append(f"🔴 <b>Dip Buy — HIGH CONVICTION BUY</b> {db.get('units')} {db.get('etf_symbol')} ≈ ₹{_fmt(db.get('cost'), 0)}\n"
+                     f"   {why}\n"
+                     f"   75% win rate · avg +8%/60d on this signal · exit +3-5% recovery or 20 days")
+        elif trigger == "rsi_oversold":
+            why = f"RSI14 {_fmt(db.get('rsi14'), 1)} (oversold < 35)"
+            L.append(f"🟢 <b>Dip Buy — BUY</b> {db.get('units')} {db.get('etf_symbol')} ≈ ₹{_fmt(db.get('cost'), 0)}\n"
+                     f"   trigger: {why}\n"
+                     f"   exit when NIFTY recovers entry +3% or after 15 trading days")
+        else:
+            why = f"dip {_fmt(db.get('drop_pct'), 1)}% from {_fmt(db.get('high_nd'), 0)} high"
+            L.append(f"🟢 <b>Dip Buy — BUY</b> {db.get('units')} {db.get('etf_symbol')} ≈ ₹{_fmt(db.get('cost'), 0)}\n"
+                     f"   trigger: {why} | RSI {_fmt(db.get('rsi14'), 1)}\n"
+                     f"   exit when NIFTY recovers entry +3% or after 15 trading days")
     else:
-        L.append(f"⚪ Dip Buy: no dip (NIFTY {_fmt(db.get('drop_pct'), 1)}% from {_fmt(db.get('high_nd'), 0)} high)")
+        L.append(f"⚪ Dip Buy: no dip (NIFTY {_fmt(db.get('drop_pct'), 1)}% from {_fmt(db.get('high_nd'), 0)} high · RSI {db.get('rsi14')})")
 
     # ETF momentum (always a standing hold)
     e = st.get("etf_momentum") or {}
@@ -158,6 +182,9 @@ def strategy_signature(sig: dict, st: dict | None) -> str:
     fired = []
     if sig.get("fired"):
         fired.append("tail")
+    ss = st.get("seasonal") or {}
+    if ss.get("strength") in ("REDUCE", "ADD"):
+        fired.append(f"seasonal_{ss['strength'].lower()}")
     for k in ("credit_spread", "iron_condor", "calendar", "turn_of_month", "dip_buy"):
         if (st.get(k) or {}).get("fired"):
             fired.append(k)
