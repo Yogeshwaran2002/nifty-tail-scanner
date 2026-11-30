@@ -124,6 +124,19 @@ turn_of_month:
   cash_annual_yield_pct: 0.0  # 0 = honest price-only backtest (no assumed cash yield)
   budget_inr: 3000            # how much to deploy when the window opens (for the unit count)
 
+# Buy-the-Dip: fires when NIFTY drops min_drop_pct from its N-day rolling high
+# while still above SMA50 (uptrend). Also fires when RSI < rsi_oversold (deep
+# correction in a bull market). Buy-only ETF — lowest possible capital.
+# From the 6-month analysis: the Oct-8 bottom (-8% from high, RSI ~38) followed
+# by a +14% recovery is exactly this pattern.
+dip_buy:
+  etf_symbol: NIFTYBEES        # ETF to buy on the dip
+  budget_inr: 3000             # ₹ to deploy when signal fires
+  min_drop_pct: 3.0            # dip threshold: % drop from N-day rolling high
+  lookback_days: 10            # rolling-high window (trading days)
+  rsi_floor: 30                # never buy below this RSI (crash / free-fall filter)
+  rsi_oversold: 35             # also fires on RSI-oversold regardless of % drop
+
 # ETF sector momentum — buy-only, no leverage, lowest capital. Rank a basket by
 # blended 3m/6m return, hold the top N, rebalance monthly. Documented factor.
 etf_momentum:

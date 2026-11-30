@@ -231,6 +231,14 @@ const inr = (x) => (x === null || x === undefined) ? "n/a" : "₹" + Math.round(
 
 function fmtPlaybook(s, st) {
   const L = ["<b>Today's playbook</b> — " + (s ? s.date : "")];
+  // Market state (regime + action)
+  const ms = st && st.market_state;
+  if (ms && ms.ok) {
+    const ri = {overbought:"🔴",uptrend:"🟢",neutral:"🟡",downtrend:"🟠",oversold:"🟣"}[ms.regime] || "⚪";
+    L.push(`\n${ri} <b>Market</b> RSI14=${ms.rsi14} (${(ms.regime||"").toUpperCase()}) | SMA50=${n(ms.sma50,0)} (${ms.above_sma50?"above":"below"})`);
+    L.push(`   ${ms.action}`);
+    if (ms.vix_divergence) L.push(`   ⚠️ VIX DIVERGENCE — ATH + VIX ${ms.vix_pct}th pctile. Set 5% trailing stop.`);
+  }
   // Tail-risk
   if (s && s.fired && (s.candidates || []).length) {
     const c = s.candidates[0];
@@ -247,6 +255,14 @@ function fmtPlaybook(s, st) {
   const cal = st && st.calendar;
   L.push(cal && cal.fired ? `🟢 <b>Calendar</b>: sell front ${n(cal.atm_strike,0)} PE, buy next month`
                           : `⚪ <b>Calendar</b>: wait (front not rich)`);
+  // Dip buy
+  const db = st && st.dip_buy;
+  if (db && db.fired) {
+    const why = db.trigger === "rsi_oversold" ? `RSI ${db.rsi14}` : `dip ${db.drop_pct}%`;
+    L.push(`🟢 <b>Dip Buy</b>: BUY ${db.units} ${db.etf_symbol} ≈${inr(db.cost)} (${why}) — exit +3% recovery or 15d`);
+  } else if (db) {
+    L.push(`⚪ <b>Dip Buy</b>: no dip (${db.drop_pct}% from ${n(db.high_nd,0)} high · RSI ${db.rsi14})`);
+  }
   const e = st && st.etf_momentum;
   if (e && (e.trade_plan || []).length) {
     const act = e.trade_plan.map(p => `${p.symbol}${p.weight_pct != null ? " " + n(p.weight_pct,0) + "%" : ""}`).join(" · ");

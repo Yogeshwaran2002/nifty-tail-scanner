@@ -50,16 +50,31 @@ def format_playbook(sig: dict, st: dict | None) -> str:
     tom = st.get("turn_of_month") or {}
     bn = st.get("banknifty") or {}
     bcs, bic = bn.get("credit_spread") or {}, bn.get("iron_condor") or {}
+    ms = st.get("market_state") or {}
+    db = st.get("dip_buy") or {}
     acts = sum(1 for f in [sig.get("fired"), cs.get("fired"), ic.get("fired"), cal.get("fired"),
-                           tom.get("fired"), bcs.get("fired"), bic.get("fired")] if f)
+                           tom.get("fired"), bcs.get("fired"), bic.get("fired"),
+                           db.get("fired")] if f)
 
     L = []
     if acts:
         L.append(f"🔔 <b>ACTION — {acts} setup(s) live</b> · {sig.get('date')}")
     else:
         L.append(f"<b>Playbook — all waiting</b> · {sig.get('date')}")
-    L.append(f"Spot {_fmt(sig.get('spot'), 0)} | VIX {_fmt(sig.get('vix'))} "
-             f"(pctile {_fmt(sig.get('vix_percentile'), 0)}) | RV {_fmt((sig.get('realized_vol') or 0) * 100, 1)}%")
+    L.append(f"Spot {_fmt(sig.get('spot') or ms.get('curr'), 0)} | VIX {_fmt(sig.get('vix'))} "
+             f"(pctile {_fmt(sig.get('vix_percentile') or ms.get('vix_pct'), 0)}) | RV {_fmt((sig.get('realized_vol') or 0) * 100, 1)}%")
+
+    # Market state (always shown — regime + action)
+    if ms.get("ok"):
+        regime_icon = {"overbought": "🔴", "uptrend": "🟢", "neutral": "🟡",
+                       "downtrend": "🟠", "oversold": "🟣"}.get(ms.get("regime", ""), "⚪")
+        L.append(f"\n{regime_icon} <b>Market</b> RSI14={_fmt(ms.get('rsi14'), 1)} "
+                 f"({ms.get('regime', '?').upper()}) | "
+                 f"SMA50={_fmt(ms.get('sma50'), 0)} ({'above ✓' if ms.get('above_sma50') else 'below ✗'})")
+        L.append(f"   {ms.get('action', '')}")
+        if ms.get("vix_divergence"):
+            L.append(f"   ⚠️ VIX DIVERGENCE: market near ATH but VIX at {_fmt(ms.get('vix_pct'), 0)}th pctile "
+                     f"— institutions hedging. Set a 5% trailing stop.")
     L.append("")
 
     # Tail-risk (buy)
@@ -89,6 +104,16 @@ def format_playbook(sig: dict, st: dict | None) -> str:
     L.append(sell_line("Credit spread", cs))
     L.append(sell_line("Iron condor", ic))
     L.append(f"⚪ Calendar: {'wait' if not cal.get('fired') else 'see dashboard'}")
+
+    # Dip Buy
+    if db.get("fired"):
+        trigger = db.get("trigger", "")
+        reason = "RSI oversold" if trigger == "rsi_oversold" else f"dip {_fmt(db.get('drop_pct'), 1)}% from {_fmt(db.get('high_nd'), 0)}"
+        L.append(f"🟢 <b>Dip Buy — BUY</b> {db.get('units')} {db.get('etf_symbol')} ≈ ₹{_fmt(db.get('cost'), 0)}\n"
+                 f"   trigger: {reason} | RSI {_fmt(db.get('rsi14'), 1)}\n"
+                 f"   exit when NIFTY recovers entry +3% or after 15 trading days")
+    else:
+        L.append(f"⚪ Dip Buy: no dip (NIFTY {_fmt(db.get('drop_pct'), 1)}% from {_fmt(db.get('high_nd'), 0)} high)")
 
     # ETF momentum (always a standing hold)
     e = st.get("etf_momentum") or {}
@@ -133,7 +158,7 @@ def strategy_signature(sig: dict, st: dict | None) -> str:
     fired = []
     if sig.get("fired"):
         fired.append("tail")
-    for k in ("credit_spread", "iron_condor", "calendar", "turn_of_month"):
+    for k in ("credit_spread", "iron_condor", "calendar", "turn_of_month", "dip_buy"):
         if (st.get(k) or {}).get("fired"):
             fired.append(k)
     bn = st.get("banknifty") or {}

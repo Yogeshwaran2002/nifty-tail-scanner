@@ -434,6 +434,20 @@ function renderPlaybook(s, st) {
       cards.push(pbCard("BankNIFTY options", "WAIT", "premium not rich", "—"));
     }
   }
+  // Dip Buy
+  const db = st && st.dip_buy;
+  if (db && db.fired) {
+    const why = db.trigger === "rsi_oversold"
+      ? `RSI14 ${db.rsi14} (oversold)`
+      : `dip ${db.drop_pct}% from ${fmt(db.high_nd,0)} high`;
+    cards.push(pbCard("Dip Buy (ETF)", "ACT",
+      `Buy <b>${db.units} ${db.etf_symbol}</b> ≈ ${inr(db.cost)} · ${why}`,
+      "sell when NIFTY recovers entry +3% or after 15 trading days"));
+  } else if (db) {
+    cards.push(pbCard("Dip Buy (ETF)", "WAIT",
+      `no dip yet — NIFTY ${db.drop_pct}% from ${fmt(db.high_nd,0)} rolling high · RSI ${db.rsi14}`,
+      "fires on ≥3% dip from 10d high or RSI < 35"));
+  }
   el("playbook").innerHTML = cards.join("");
 }
 
@@ -455,6 +469,63 @@ function condorHtml(ic, title) {
 
 function renderCondor(st) {
   el("strat-condor").innerHTML = condorHtml(st && st.iron_condor, "Iron condor (NIFTY)");
+}
+
+function renderMarketContext(st) {
+  const box = el("market-context");
+  if (!box) return;
+  const ms = st && st.market_state;
+  const db = st && st.dip_buy;
+
+  const regimeColor = {overbought: "var(--warn)", uptrend: "var(--good)", neutral: "#b8961a",
+    downtrend: "var(--warn)", oversold: "var(--good)", unknown: "var(--ink-muted)"};
+  const regimeIcon = {overbought: "🔴", uptrend: "🟢", neutral: "🟡", downtrend: "🟠", oversold: "🟣"};
+
+  let msHtml = `<p class="muted">Market state unavailable.</p>`;
+  if (ms && ms.ok) {
+    const r = ms.regime || "unknown";
+    const divWarn = ms.vix_divergence
+      ? `<div class="warn-note" style="margin-top:10px">⚠️ <b>VIX Divergence:</b> NIFTY is near its data high (${ms.from_high_pct > 0 ? "+" : ""}${ms.from_high_pct}%) but India VIX is at the <b>${ms.vix_pct}th percentile</b> — institutions are buying protection despite the rally. Classic "smart money divergence." Action: set a 5% trailing stop on existing ETF positions; don't add aggressively at this level.</div>`
+      : "";
+    msHtml = `
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <div style="font-size:28px;font-weight:700;color:${regimeColor[r]}">${regimeIcon[r] || ""} ${r.toUpperCase()}</div>
+          <div class="muted" style="font-size:12px;margin-top:2px">RSI14 regime</div>
+        </div>
+        <table style="margin:0;min-width:220px"><tbody>
+          <tr><td>RSI 14-day</td><td><b>${ms.rsi14 ?? "—"}</b></td></tr>
+          <tr><td>NIFTY</td><td>${fmt(ms.curr,0)}</td></tr>
+          <tr><td>SMA 50-day</td><td>${fmt(ms.sma50,0)} <span class="muted">${ms.above_sma50 ? "✓ above" : "✗ below"}</span></td></tr>
+          <tr><td>From data high</td><td>${ms.from_high_pct > 0 ? "+" : ""}${ms.from_high_pct}%</td></tr>
+          <tr><td>10-day return</td><td>${ms.ret10d_pct != null ? (ms.ret10d_pct > 0 ? "+" : "") + ms.ret10d_pct + "%" : "—"}</td></tr>
+          ${ms.vix_pct != null ? `<tr><td>India VIX pctile</td><td>${ms.vix_pct}th</td></tr>` : ""}
+        </tbody></table>
+        <div style="max-width:360px"><b>Action:</b> ${ms.action}</div>
+      </div>
+      ${divWarn}`;
+  }
+
+  let dbHtml = "";
+  if (db) {
+    if (db.fired) {
+      const why = db.trigger === "rsi_oversold"
+        ? `RSI14 ${db.rsi14} (oversold < 35)`
+        : `dip ${db.drop_pct}% from ${fmt(db.high_nd,0)} rolling high`;
+      dbHtml = `
+        <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
+        <div class="warn-note" style="color:var(--good);background:var(--good-bg);border-color:var(--good)">
+          🟢 <b>Dip Buy signal — ACT:</b> ${why} · Buy <b>${db.units} ${db.etf_symbol}</b> ≈ ${inr(db.cost)} (RSI ${db.rsi14}).<br>
+          Exit when NIFTY recovers entry +3% or after 15 trading days.
+        </div>`;
+    } else {
+      dbHtml = `
+        <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
+        <p style="margin:0"><span class="chip wait">○ Dip Buy: waiting</span> NIFTY is <b>${db.drop_pct}%</b> from ${fmt(db.high_nd,0)} rolling high · RSI ${db.rsi14}. Fires on ≥3% dip or RSI < 35.</p>`;
+    }
+  }
+
+  box.innerHTML = msHtml + dbHtml;
 }
 
 function renderBankNifty(st) {
@@ -585,6 +656,7 @@ function wireLogForm() {
   }
   el("asof").textContent = "as of " + s.date;
   renderPlaybook(s, strat);
+  renderMarketContext(strat);
   renderPositions(s, strat);
   renderTiles(s);
   renderBanner(s);

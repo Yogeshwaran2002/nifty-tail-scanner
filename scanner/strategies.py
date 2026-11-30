@@ -5,6 +5,8 @@ the same shape idea: {fired, reasons, ...fields}. `run_strategies` fetches the
 free EOD data once and assembles docs/data/strategies.json for the dashboard.
 
 Strategies:
+  - market_state  : RSI14 + regime + VIX-divergence warning (always shown)
+  - dip_buy       : ETF buy-the-dip trigger (NIFTY drops >=3% from 10d high)
   - credit_spread : premium SELLING (defined risk) — fires when options are rich
   - calendar      : volatility term-structure (front vs next month ATM IV)
   - etf_momentum  : buy-only sector-ETF momentum (lowest capital)
@@ -28,6 +30,175 @@ def _write_json(path: str, obj) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=2, default=str)
+
+
+def _compute_rsi(closes: list, period: int = 14):
+    """Wilder RSI. Returns float or None when insufficient data."""
+    if len(closes) < period + 1:
+        return None
+    deltas = [closes[i] - closes[i - 1] for i in range(1, len(closes))]
+    gains = [max(d, 0.0) for d in deltas]
+    losses = [abs(min(d, 0.0)) for d in deltas]
+    avg_g = sum(gains[:period]) / period
+    avg_l = sum(losses[:period]) / period
+    for i in range(period, len(deltas)):
+        avg_g = (avg_g * (period - 1) + gains[i]) / period
+        avg_l = (avg_l * (period - 1) + losses[i]) / period
+    if avg_l == 0:
+        return 100.0
+    return 100.0 - 100.0 / (1.0 + avg_g / avg_l)
+
+
+# ── Market Context (regime awareness — always shown, never gated) ────────────
+
+def market_state(session, cfg, vix_pct=None) -> dict:
+    """RSI14, SMA50, distance from data-high, VIX-divergence warning.
+    Always shown — not a trade signal, just the daily market context card."""
+    try:
+        hist = nse.yahoo_history(session, nse.YF_NIFTY, "1y")
+    except nse.DataUnavailable as e:
+        return {"ok": False, "reason": str(e)}
+    dates_h = [d for d, _ in hist]
+    closes = [c for _, c in hist]
+    curr = closes[-1]
+
+    rsi14 = _compute_rsi(closes, 14)
+    sma50 = sum(closes[-50:]) / 50 if len(closes) >= 50 else None
+    sma200 = sum(closes[-200:]) / 200 if len(closes) >= 200 else None
+    data_high = max(closes)
+    from_high_pct = (curr / data_high - 1) * 100
+    ret10d = (curr / closes[-10] - 1) * 100 if len(closes) >= 10 else None
+    ret20d = (curr / closes[-20] - 1) * 100 if len(closes) >= 20 else None
+
+    if rsi14 is None:
+        regime = "unknown"
+    elif rsi14 >= 70:
+        regime = "overbought"
+    elif rsi14 >= 55:
+        regime = "uptrend"
+    elif rsi14 >= 45:
+        regime = "neutral"
+    elif rsi14 >= 30:
+        regime = "downtrend"
+    else:
+        regime = "oversold"
+
+    # VIX divergence: at/near data-high but VIX still elevated (institutions hedging)
+    vix_divergence = (from_high_pct > -3.0 and vix_pct is not None and vix_pct >= 65.0)
+
+    above_sma50 = (curr > sma50) if sma50 else None
+
+    if regime == "overbought" and vix_divergence:
+        action = "SET TRAILING STOP — RSI overbought AND institutions hedging (high VIX at ATH)"
+    elif regime == "overbought":
+        action = "HOLD with tight stop — RSI overbought; don't add yet"
+    elif regime == "uptrend" and above_sma50:
+        action = "HOLD ETFs — uptrend intact, above SMA50"
+        if vix_divergence:
+            action += "; high VIX divergence: set a trailing stop just in case"
+    elif regime == "neutral":
+        action = "HOLD with wider stop — trend neutral; watch SMA50 support"
+    elif regime == "downtrend":
+        action = "WAIT for recovery — below SMA50; look for oversold bounce before adding"
+    elif regime == "oversold":
+        action = "STAGED BUY — RSI oversold; consider adding ETF in tranches"
+    else:
+        action = "HOLD — monitor SMA50"
+
+    return {
+        "ok": True,
+        "curr": round(curr),
+        "rsi14": round(rsi14, 1) if rsi14 is not None else None,
+        "regime": regime,
+        "sma50": round(sma50) if sma50 else None,
+        "sma200": round(sma200) if sma200 else None,
+        "above_sma50": above_sma50,
+        "above_sma200": (curr > sma200) if sma200 else None,
+        "from_high_pct": round(from_high_pct, 1),
+        "ret10d_pct": round(ret10d, 1) if ret10d is not None else None,
+        "ret20d_pct": round(ret20d, 1) if ret20d is not None else None,
+        "vix_divergence": vix_divergence,
+        "vix_pct": round(vix_pct) if vix_pct is not None else None,
+        "action": action,
+    }
+
+
+# ── Dip Buy (systematic ETF buy-the-dip) ────────────────────────────────────
+
+def dip_buy(session, cfg, on: date) -> dict:
+    """Fires when NIFTY drops >= min_drop_pct from its N-day rolling high
+    while still above SMA50 (uptrend). Also fires on deep RSI oversold (< 35)
+    even without a 3% drop. Buy-only ETF — lowest possible capital."""
+    d = cfg.get("dip_buy", {})
+    min_drop = d.get("min_drop_pct", 3.0)
+    rsi_floor = d.get("rsi_floor", 30.0)
+    rsi_oversold = d.get("rsi_oversold", 35.0)
+    budget = d.get("budget_inr", 3000)
+    etf_sym = d.get("etf_symbol", "NIFTYBEES")
+    lookback = d.get("lookback_days", 10)
+
+    try:
+        hist = nse.yahoo_history(session, nse.YF_NIFTY, "6mo")
+    except nse.DataUnavailable as e:
+        return {"fired": False, "reasons": [str(e)]}
+    closes = [c for _, c in hist]
+    curr = closes[-1]
+
+    window = closes[-(lookback + 1):-1] if len(closes) > lookback else closes[:-1]
+    high_nd = max(window) if window else curr
+    drop_pct = (curr / high_nd - 1) * 100
+
+    sma50 = sum(closes[-50:]) / 50 if len(closes) >= 50 else None
+    in_uptrend = (curr > sma50) if sma50 is not None else True
+
+    rsi14 = _compute_rsi(closes, 14)
+    not_crash = (rsi14 is None) or (rsi14 >= rsi_floor)
+    deep_oversold = (rsi14 is not None) and (rsi14 <= rsi_oversold) and in_uptrend
+
+    tactical_dip = drop_pct <= -min_drop and in_uptrend and not_crash
+    fired = tactical_dip or deep_oversold
+
+    etf_price = units = cost = None
+    try:
+        etf_price = nse.yahoo_history(session, etf_sym + ".NS", "1mo")[-1][1]
+        units = int(budget // etf_price) if etf_price else 0
+        cost = round(units * etf_price, 2) if units else None
+    except nse.DataUnavailable:
+        pass
+
+    reasons = []
+    if not tactical_dip and not deep_oversold:
+        reasons.append(
+            f"no dip: drop {drop_pct:.1f}% vs -{min_drop}% threshold"
+            + (f"; RSI {rsi14:.1f} above oversold {rsi_oversold}" if rsi14 is not None else "")
+        )
+    if not in_uptrend:
+        reasons.append(f"below SMA50 ({sma50:.0f}) — trend filter: wait for recovery")
+    if not not_crash:
+        reasons.append(f"RSI {rsi14:.1f} < {rsi_floor} crash floor — staged buy only")
+
+    trigger = "tactical_dip" if tactical_dip else ("rsi_oversold" if deep_oversold else None)
+    return {
+        "fired": fired,
+        "trigger": trigger,
+        "drop_pct": round(drop_pct, 1),
+        "high_nd": round(high_nd),
+        "curr": round(curr),
+        "sma50": round(sma50) if sma50 is not None else None,
+        "in_uptrend": in_uptrend,
+        "rsi14": round(rsi14, 1) if rsi14 is not None else None,
+        "etf_symbol": etf_sym,
+        "etf_price": round(etf_price, 2) if etf_price else None,
+        "budget_inr": budget,
+        "units": units,
+        "cost": cost,
+        "reasons": reasons,
+        "note": (
+            f"Buy {etf_sym} when NIFTY dips ≥{min_drop}% from {lookback}-day high (uptrend) "
+            f"or RSI < {rsi_oversold} (oversold). "
+            "Exit when NIFTY recovers to entry + 3% or after 15 trading days. Not advice."
+        ),
+    }
 
 
 # ── Put credit spread (premium selling, defined risk) ───────────────────────
@@ -631,10 +802,31 @@ def run_strategies(cfg, on: date | None = None) -> dict:
     m = cfg["market"]
     r, q = m["risk_free_rate"], m["dividend_yield"]
     out = {"date": on.isoformat(), "generated_at": datetime.utcnow().isoformat() + "Z",
+           "market_state": None, "dip_buy": None,
            "etf_momentum": None, "credit_spread": None, "iron_condor": None,
            "calendar": None, "banknifty": None, "turn_of_month": None, "notes": []}
 
     session = nse.nse_session()
+
+    # VIX percentile (Yahoo — always available; shared across strategies)
+    vix_pct = None
+    try:
+        vh = [v for _, v in nse.get_vix_history(session, cfg["vix"]["lookback_days"])]
+        vix_pct = mx.percentile_rank(vh[-1], vh[-cfg["vix"]["lookback_days"]:])
+    except nse.DataUnavailable:
+        pass
+
+    # Market state (RSI, regime, VIX divergence — always runs, never gated)
+    try:
+        out["market_state"] = market_state(session, cfg, vix_pct)
+    except Exception as e:
+        out["market_state"] = {"ok": False, "reason": f"market_state error: {e}"}
+
+    # Dip buy (ETF-based tactical entry — always runs)
+    try:
+        out["dip_buy"] = dip_buy(session, cfg, on)
+    except Exception as e:
+        out["dip_buy"] = {"fired": False, "reasons": [f"dip_buy error: {e}"]}
 
     # ETF momentum works regardless of NSE option availability (Yahoo only)
     try:
@@ -658,13 +850,8 @@ def run_strategies(cfg, on: date | None = None) -> dict:
     try:
         rows = nse.download_fo_bhavcopy(session, on)
 
-        # vix percentile + realized vol (Yahoo) — shared across underlyings
-        vix_pct = rv = None
-        try:
-            vh = [v for _, v in nse.get_vix_history(session, cfg["vix"]["lookback_days"])]
-            vix_pct = mx.percentile_rank(vh[-1], vh[-cfg["vix"]["lookback_days"]:])
-        except nse.DataUnavailable:
-            pass
+        # realized vol (Yang-Zhang OHLC preferred, close-to-close fallback)
+        rv = None
         try:
             nh = [c for _, c in nse.get_nifty_history(session, cfg["realized_vol"]["window_days"] + 10)]
             rv = mx.realized_vol(nh, cfg["realized_vol"]["window_days"], m["trading_days_year"])
