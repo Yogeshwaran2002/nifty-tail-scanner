@@ -1,39 +1,39 @@
 {
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T01:05:27.658452Z",
+  "generated_at": "2026-12-01T11:42:42.923939Z",
   "market_state": {
     "ok": true,
-    "curr": 25607,
+    "curr": 25893,
     "rsi14": 66.0,
     "regime": "uptrend",
-    "sma50": 23660,
-    "sma200": 24003,
+    "sma50": 23774,
+    "sma200": 24006,
     "above_sma50": true,
     "above_sma200": true,
-    "from_high_pct": -2.7,
-    "ret10d_pct": 1.8,
-    "ret20d_pct": 11.6,
+    "from_high_pct": -1.7,
+    "ret10d_pct": 2.0,
+    "ret20d_pct": 10.5,
     "vix_divergence": true,
-    "vix_pct": 73,
+    "vix_pct": 69,
     "action": "HOLD ETFs \u2014 uptrend intact, above SMA50; high VIX divergence: set a trailing stop just in case"
   },
   "dip_buy": {
     "fired": false,
     "trigger": null,
-    "drop_pct": -1.1,
-    "high_nd": 25884,
-    "curr": 25607,
-    "sma50": 23660,
+    "drop_pct": -1.0,
+    "high_nd": 26151,
+    "curr": 25893,
+    "sma50": 23774,
     "in_uptrend": true,
     "rsi14": 66.0,
     "high_conviction": false,
     "etf_symbol": "NIFTYBEES",
-    "etf_price": 292.0,
+    "etf_price": 296.51,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2920.0,
+    "cost": 2965.1,
     "reasons": [
-      "no dip: drop -1.1% vs -3.0% threshold; RSI 66.0 above oversold 35"
+      "no dip: drop -1.0% vs -3.0% threshold; RSI 66.0 above oversold 35"
     ],
     "note": "Buy NIFTYBEES when NIFTY dips \u22653.0% from 10-day high (uptrend) or RSI < 35 (oversold). Exit when NIFTY recovers to entry + 3% or after 15 trading days. Not advice."
   },
@@ -64,134 +64,134 @@
     "ranked": [
       {
         "symbol": "PHARMABEES",
-        "last": 30.09,
-        "ret_3m_pct": 9.62,
-        "ret_6m_pct": 18.84,
-        "momentum_pct": 14.23,
-        "sma200": 25.74,
+        "last": 30.46,
+        "ret_3m_pct": 10.6,
+        "ret_6m_pct": 21.74,
+        "momentum_pct": 16.169999999999998,
+        "sma200": 25.78,
         "trend": "up",
-        "vol_pct": 16.8
+        "vol_pct": 17.0
       },
       {
         "symbol": "PSUBNKBEES",
-        "last": 105.68,
-        "ret_3m_pct": 10.12,
-        "ret_6m_pct": 15.02,
-        "momentum_pct": 12.57,
-        "sma200": 95.79,
+        "last": 108.01,
+        "ret_3m_pct": 12.42,
+        "ret_6m_pct": 18.43,
+        "momentum_pct": 15.425,
+        "sma200": 95.87,
         "trend": "up",
-        "vol_pct": 21.1
+        "vol_pct": 21.2
       },
       {
         "symbol": "BANKBEES",
-        "last": 653.24,
-        "ret_3m_pct": 9.78,
-        "ret_6m_pct": 14.79,
-        "momentum_pct": 12.285,
-        "sma200": 587.58,
+        "last": 666.79,
+        "ret_3m_pct": 11.73,
+        "ret_6m_pct": 18.79,
+        "momentum_pct": 15.26,
+        "sma200": 588.02,
         "trend": "up",
-        "vol_pct": 17.5
+        "vol_pct": 17.7
       },
       {
         "symbol": "ITBEES",
-        "last": 36.55,
-        "ret_3m_pct": 7.75,
-        "ret_6m_pct": 13.9,
-        "momentum_pct": 10.825,
-        "sma200": 33.37,
+        "last": 37.1,
+        "ret_3m_pct": 10.06,
+        "ret_6m_pct": 14.97,
+        "momentum_pct": 12.515,
+        "sma200": 33.34,
         "trend": "up",
-        "vol_pct": 26.0
+        "vol_pct": 25.9
       },
       {
         "symbol": "NIFTYBEES",
-        "last": 292.0,
-        "ret_3m_pct": 5.44,
-        "ret_6m_pct": 7.82,
-        "momentum_pct": 6.630000000000001,
-        "sma200": 272.79,
+        "last": 296.51,
+        "ret_3m_pct": 7.53,
+        "ret_6m_pct": 10.73,
+        "momentum_pct": 9.13,
+        "sma200": 272.84,
         "trend": "up",
-        "vol_pct": 14.3
+        "vol_pct": 14.5
       },
       {
         "symbol": "CONSUMBEES",
-        "last": 137.56,
-        "ret_3m_pct": 2.83,
-        "ret_6m_pct": 8.11,
-        "momentum_pct": 5.47,
-        "sma200": 127.78,
+        "last": 137.66,
+        "ret_3m_pct": 3.33,
+        "ret_6m_pct": 10.09,
+        "momentum_pct": 6.71,
+        "sma200": 127.81,
         "trend": "up",
-        "vol_pct": 16.0
+        "vol_pct": 15.9
       },
       {
         "symbol": "INFRABEES",
-        "last": 983.64,
-        "ret_3m_pct": 1.6,
-        "ret_6m_pct": 1.41,
-        "momentum_pct": 1.505,
-        "sma200": 953.04,
+        "last": 994.54,
+        "ret_3m_pct": 3.68,
+        "ret_6m_pct": 2.97,
+        "momentum_pct": 3.325,
+        "sma200": 953.15,
         "trend": "up",
         "vol_pct": 15.9
       },
       {
         "symbol": "JUNIORBEES",
-        "last": 786.6,
-        "ret_3m_pct": -2.18,
-        "ret_6m_pct": 2.73,
-        "momentum_pct": 0.2749999999999999,
-        "sma200": 759.54,
+        "last": 799.55,
+        "ret_3m_pct": -0.77,
+        "ret_6m_pct": 4.13,
+        "momentum_pct": 1.68,
+        "sma200": 760.08,
         "trend": "up",
         "vol_pct": 16.3
       },
       {
         "symbol": "MON100",
-        "last": 307.34,
-        "ret_3m_pct": -6.6,
-        "ret_6m_pct": -6.96,
-        "momentum_pct": -6.779999999999999,
-        "sma200": 299.01,
+        "last": 303.31,
+        "ret_3m_pct": -7.23,
+        "ret_6m_pct": -9.76,
+        "momentum_pct": -8.495000000000001,
+        "sma200": 299.79,
         "trend": "up",
-        "vol_pct": 27.3
+        "vol_pct": 27.1
       },
       {
         "symbol": "GOLDBEES",
-        "last": 103.78,
-        "ret_3m_pct": -21.84,
-        "ret_6m_pct": -19.91,
-        "momentum_pct": -20.875,
-        "sma200": 122.57,
+        "last": 102.61,
+        "ret_3m_pct": -21.1,
+        "ret_6m_pct": -20.24,
+        "momentum_pct": -20.67,
+        "sma200": 122.32,
         "trend": "down",
-        "vol_pct": 21.6
+        "vol_pct": 21.0
       }
     ],
     "trade_plan": [
       {
         "symbol": "PHARMABEES",
-        "price": 30.09,
-        "units": 72,
-        "cost": 2166.48,
-        "weight_pct": 36.3,
-        "vol_pct": 16.8,
-        "stop_price": 26.48,
+        "price": 30.46,
+        "units": 71,
+        "cost": 2162.66,
+        "weight_pct": 36.2,
+        "vol_pct": 17.0,
+        "stop_price": 26.8,
         "cash": false
       },
       {
         "symbol": "PSUBNKBEES",
-        "price": 105.68,
+        "price": 108.01,
         "units": 16,
-        "cost": 1690.88,
-        "weight_pct": 28.9,
-        "vol_pct": 21.1,
-        "stop_price": 93.0,
+        "cost": 1728.16,
+        "weight_pct": 29.0,
+        "vol_pct": 21.2,
+        "stop_price": 95.05,
         "cash": false
       },
       {
         "symbol": "BANKBEES",
-        "price": 653.24,
+        "price": 666.79,
         "units": 3,
-        "cost": 1959.72,
+        "cost": 2000.37,
         "weight_pct": 34.8,
-        "vol_pct": 17.5,
-        "stop_price": 574.85,
+        "vol_pct": 17.7,
+        "stop_price": 586.78,
         "cash": false
       }
     ],
@@ -203,51 +203,51 @@
           "symbol": "PSUBNKBEES",
           "units": 1,
           "buy_price": 107.0,
-          "now": 105.68,
+          "now": 108.01,
           "cost": 107.0,
-          "value": 105.68,
-          "pnl": -1.32,
-          "pnl_pct": -1.23,
+          "value": 108.01,
+          "pnl": 1.01,
+          "pnl_pct": 0.94,
           "buy_date": "2026-11-25"
         },
         {
           "symbol": "BANKBEES",
           "units": 1,
           "buy_price": 662.0,
-          "now": 653.24,
+          "now": 666.79,
           "cost": 662.0,
-          "value": 653.24,
-          "pnl": -8.76,
-          "pnl_pct": -1.32,
+          "value": 666.79,
+          "pnl": 4.79,
+          "pnl_pct": 0.72,
           "buy_date": "2026-11-25"
         },
         {
           "symbol": "PHARMABEES",
           "units": 7,
           "buy_price": 29.86,
-          "now": 30.09,
+          "now": 30.46,
           "cost": 209.02,
-          "value": 210.63,
-          "pnl": 1.61,
-          "pnl_pct": 0.77,
+          "value": 213.22,
+          "pnl": 4.2,
+          "pnl_pct": 2.01,
           "buy_date": "2026-11-25"
         },
         {
           "symbol": "NIFTYBEES",
           "units": 10.0,
           "buy_price": 294.55,
-          "now": 292.0,
+          "now": 296.51,
           "cost": 2945.5,
-          "value": 2920.0,
-          "pnl": -25.5,
-          "pnl_pct": -0.87,
+          "value": 2965.1,
+          "pnl": 19.6,
+          "pnl_pct": 0.67,
           "buy_date": "2026-11-30"
         }
       ],
       "total_cost": 3923.52,
-      "total_value": 3889.55,
-      "total_pnl": -33.97,
-      "total_pnl_pct": -0.87,
+      "total_value": 3953.12,
+      "total_pnl": 29.6,
+      "total_pnl_pct": 0.75,
       "note": "REAL money (not paper). Buy prices approximate \u2014 sum to ~\u20b9978. Correct with exact Groww fills if needed."
     },
     "rules": {
@@ -549,23 +549,23 @@
   "turn_of_month": {
     "fired": true,
     "etf": "NIFTYBEES",
-    "etf_price": 292.0,
+    "etf_price": 296.51,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2920.0,
+    "cost": 2965.1,
     "window": "last 1 + first 3 trading days of the month",
-    "in_market_pct": 19.3,
+    "in_market_pct": 19.5,
     "next_window_start": "2026-12-02",
     "backtest": {
-      "days": 491,
+      "days": 493,
       "tom": {
-        "total_return_pct": 15.3,
-        "cagr_pct": 7.6,
+        "total_return_pct": 14.2,
+        "cagr_pct": 7.0,
         "max_drawdown_pct": -3.4
       },
       "buyhold": {
-        "total_return_pct": 5.5,
-        "cagr_pct": 2.8,
+        "total_return_pct": 6.7,
+        "cagr_pct": 3.4,
         "max_drawdown_pct": -15.6
       },
       "equity_curve": [
@@ -1224,6 +1224,10 @@
         {
           "i": 489,
           "equity": 1.1534
+        },
+        {
+          "i": 492,
+          "equity": 1.1534
         }
       ]
     },
@@ -1231,12 +1235,14 @@
     "reasons": []
   },
   "notes": [
-    "Option chain unavailable (holiday/pre-close). ETF + ToM still live."
+    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy.",
+    "Option chain unavailable. Live API + bhavcopy both failed. ETF + ToM still live."
   ],
   "etf_backtest": {
     "ok": false,
     "reason": "etf backtest error: name 'math' is not defined"
   },
+  "chain_source": "cached",
   "spot": 25607.2,
   "disclaimer": "Educational / personal-research tool. NOT investment advice. SEBI FY26 data: ~87.7% of individual F&O traders lost money and option BUYERS lost the most. This strategy is option buying. Trade paper only until results earn trust, and never risk more than the loss budget. EOD data has no live bid-ask spread \u2014 always check the live spread in your broker app before placing any order.\n"
 }
