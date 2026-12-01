@@ -436,9 +436,11 @@ def calendar(all_puts, spot, today, r, q, cfg):
     for p in all_puts:
         by_exp.setdefault(p["expiry"], []).append(p)
     # two nearest expiries with enough strikes, front then next
-    exps = sorted(e for e in by_exp if (e - today).days >= 3)
+    # enforce dte_min so we never pick an expiry-week weekly (1–3 DTE = lottery ticket)
+    cal_min_dte = cfg.get("calendar", {}).get("dte_min", 20)
+    exps = sorted(e for e in by_exp if (e - today).days >= cal_min_dte)
     if len(exps) < 2:
-        return {"fired": False, "reasons": ["Need two future expiries for a calendar."]}
+        return {"fired": False, "reasons": [f"Need two expiries with ≥{cal_min_dte} DTE for a calendar."]}
     front, nxt = exps[0], exps[1]
 
     def atm_iv(exp):

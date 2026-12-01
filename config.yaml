@@ -110,6 +110,7 @@ banknifty:
   width_points: 300           # BankNIFTY strikes are wider; bigger wing
 
 calendar:
+  dte_min: 20                      # front leg must have ≥20 DTE — prevents weekly-expiry traps
   front_rich_threshold_pts: 1.5   # (front ATM IV − next ATM IV) in vol points
 
 # Turn-of-the-Month (ToM) — a documented seasonal effect (Lakonishok & Smidt 1988;

@@ -116,7 +116,12 @@ def format_playbook(sig: dict, st: dict | None) -> str:
 
     L.append(sell_line("Credit spread", cs))
     L.append(sell_line("Iron condor", ic))
-    L.append(f"⚪ Calendar: {'wait' if not cal.get('fired') else 'see dashboard'}")
+    if cal.get("fired"):
+        L.append(f"🟢 <b>Calendar — SELL</b> {cal.get('atm_strike', 0):.0f} PE {cal.get('front_expiry', '')} / BUY {cal.get('next_expiry', '')}\n"
+                 f"   debit ≈ ₹{_fmt(cal.get('est_debit_per_lot'), 0)} · spread {_fmt(cal.get('term_spread_pts'), 1)} vol pts\n"
+                 f"   exit: close ~1 week before {cal.get('front_expiry', '')} expiry")
+    else:
+        L.append(f"⚪ Calendar: wait (spread {_fmt(cal.get('term_spread_pts'), 1)} of {_fmt(cal.get('threshold_pts'), 1)} needed · front {cal.get('front_dte', '?')}d)")
 
     # Dip Buy
     if db.get("fired"):
