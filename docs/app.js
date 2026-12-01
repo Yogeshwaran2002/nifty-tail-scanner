@@ -359,9 +359,11 @@ function equitySVG(curve) {
 }
 
 function pbCard(title, status, action, exitRule) {
-  const chip = status === "ACT" ? `<span class="chip pass">● ACT</span>`
-    : status === "WAIT" ? `<span class="chip wait">○ wait</span>`
-    : `<span class="chip fail">✗ ${status}</span>`;
+  const chip = status === "ACT"    ? `<span class="chip pass">● ACT</span>`
+    : status === "ADD"             ? `<span class="chip pass">▲ ADD</span>`
+    : status === "REDUCE"          ? `<span class="chip" style="background:var(--warning-bg);color:var(--warning);border-color:var(--warning)">▼ REDUCE</span>`
+    : status === "WAIT"            ? `<span class="chip wait">○ wait</span>`
+    :                                `<span class="chip fail">✗ ${status}</span>`;
   return `<div class="card pb"><div class="pb-head"><span class="pb-title">${title}</span>${chip}</div>
     <div class="pb-action">${action}</div>
     <div class="muted pb-exit">Exit: ${exitRule}</div></div>`;
@@ -451,6 +453,20 @@ function renderPlaybook(s, st) {
       `no dip yet — NIFTY ${db.drop_pct}% from ${fmt(db.high_nd,0)} rolling high · RSI ${db.rsi14}`,
       "fires on ≥3% dip from 10d high or RSI < 35 + VIX fear"));
   }
+  // Seasonal action card
+  const ss = st && st.seasonal;
+  if (ss && ss.phase) {
+    const ssIcon = {Q2_POWER:"🌱",Q4_RECOVERY:"🍂",Q1_DANGER:"❄️",PRE_Q1_WARNING:"⚠️",SEPTEMBER_WEAKNESS:"🍃",NEUTRAL:"☀️"}[ss.phase] || "📅";
+    const status = ss.strength === "REDUCE" ? "REDUCE" : ss.strength === "ADD" ? "ADD" : "WAIT";
+    const wins = ss.historical_total ? `${ss.historical_wins}/${ss.historical_total} wins · ` : "";
+    cards.push(pbCard(
+      `${ssIcon} Seasonal — ${ss.month_name}`,
+      status,
+      `<b>${(ss.phase||"").replace(/_/g," ")}</b> · ${wins}avg ${ss.avg_monthly_return_pct > 0 ? "+" : ""}${ss.avg_monthly_return_pct}%/mo<br>${ss.action}`,
+      ss.upcoming || ss.note || "review monthly"
+    ));
+  }
+
   el("playbook").innerHTML = cards.join("");
 }
 
@@ -480,8 +496,8 @@ function renderMarketContext(st) {
   const ms = st && st.market_state;
   const db = st && st.dip_buy;
 
-  const regimeColor = {overbought: "var(--warn)", uptrend: "var(--good)", neutral: "#b8961a",
-    downtrend: "var(--warn)", oversold: "var(--good)", unknown: "var(--ink-muted)"};
+  const regimeColor = {overbought: "var(--critical)", uptrend: "var(--good)", neutral: "#b8961a",
+    downtrend: "var(--warning)", oversold: "var(--good)", unknown: "var(--ink-muted)"};
   const regimeIcon = {overbought: "🔴", uptrend: "🟢", neutral: "🟡", downtrend: "🟠", oversold: "🟣"};
 
   let msHtml = `<p class="muted">Market state unavailable.</p>`;
@@ -538,7 +554,7 @@ function renderMarketContext(st) {
   let ssHtml = "";
   if (ss && ss.phase) {
     const sIcon = {Q2_POWER:"🌱",Q4_RECOVERY:"🍂",Q1_DANGER:"❄️",PRE_Q1_WARNING:"⚠️",SEPTEMBER_WEAKNESS:"🍃",NEUTRAL:"☀️"}[ss.phase] || "📅";
-    const sColor = {Q2_POWER:"var(--good)",Q1_DANGER:"var(--warn)",PRE_Q1_WARNING:"var(--warn)",SEPTEMBER_WEAKNESS:"#b8961a",Q4_RECOVERY:"var(--good)",NEUTRAL:"var(--ink-muted)"}[ss.phase] || "var(--ink)";
+    const sColor = {Q2_POWER:"var(--good)",Q1_DANGER:"var(--critical)",PRE_Q1_WARNING:"var(--warning)",SEPTEMBER_WEAKNESS:"var(--warning)",Q4_RECOVERY:"var(--good)",NEUTRAL:"var(--ink-muted)"}[ss.phase] || "var(--ink)";
     const winRate = ss.historical_total ? `${ss.historical_wins}/${ss.historical_total} wins · ` : "";
     ssHtml = `
       <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
@@ -553,7 +569,82 @@ function renderMarketContext(st) {
       </div>`;
   }
 
-  box.innerHTML = msHtml + dbHtml + ssHtml;
+  const notes = (st && st.notes) || [];
+  const notesHtml = notes.length
+    ? `<div style="border-top:1px solid var(--border);margin:14px 0 0;padding-top:10px">
+        ${notes.map(n => `<div class="muted" style="font-size:12px">ℹ️ ${n}</div>`).join("")}
+       </div>`
+    : "";
+
+  box.innerHTML = msHtml + dbHtml + ssHtml + notesHtml;
+}
+
+function renderSeasonalCalendar(ss) {
+  const box = el("seasonal-calendar");
+  if (!box) return;
+  if (!ss || !ss.month) {
+    box.innerHTML = `<p class="muted">Seasonal data unavailable.</p>`;
+    return;
+  }
+
+  // 3-year historical stats baked in (matches seasonal_signal() in strategies.py)
+  const MONTHS = [
+    {mo:1,  name:"Jan", avg:-1.4, wins:0, total:3, phase:"Q1_DANGER"},
+    {mo:2,  name:"Feb", avg:-1.4, wins:2, total:3, phase:"Q1_DANGER"},
+    {mo:3,  name:"Mar", avg:-1.3, wins:1, total:3, phase:"Q1_DANGER"},
+    {mo:4,  name:"Apr", avg:+3.8, wins:3, total:3, phase:"Q2_POWER"},
+    {mo:5,  name:"May", avg:-0.4, wins:1, total:3, phase:"NEUTRAL"},
+    {mo:6,  name:"Jun", avg:+2.8, wins:3, total:3, phase:"Q2_POWER"},
+    {mo:7,  name:"Jul", avg:+0.6, wins:2, total:3, phase:"NEUTRAL"},
+    {mo:8,  name:"Aug", avg:-0.8, wins:1, total:3, phase:"NEUTRAL"},
+    {mo:9,  name:"Sep", avg:-1.3, wins:1, total:3, phase:"SEPTEMBER_WEAKNESS"},
+    {mo:10, name:"Oct", avg:+0.1, wins:2, total:3, phase:"Q4_RECOVERY"},
+    {mo:11, name:"Nov", avg:+3.8, wins:2, total:2, phase:"Q4_RECOVERY"},
+    {mo:12, name:"Dec", avg:+1.5, wins:1, total:3, phase:"PRE_Q1_WARNING"},
+  ];
+
+  const phaseColor = {
+    Q2_POWER: {bg:"rgba(70,197,134,0.15)", text:"var(--good)", border:"var(--good)"},
+    Q4_RECOVERY: {bg:"rgba(70,197,134,0.08)", text:"var(--good)", border:"var(--border)"},
+    Q1_DANGER: {bg:"rgba(229,115,106,0.15)", text:"var(--critical)", border:"var(--critical)"},
+    PRE_Q1_WARNING: {bg:"rgba(224,169,74,0.12)", text:"var(--warning)", border:"var(--warning)"},
+    SEPTEMBER_WEAKNESS: {bg:"rgba(224,169,74,0.08)", text:"var(--warning)", border:"var(--border)"},
+    NEUTRAL: {bg:"rgba(0,0,0,0.03)", text:"var(--ink-muted)", border:"var(--border)"},
+  };
+
+  const cells = MONTHS.map(m => {
+    const isCurrent = m.mo === ss.month;
+    const c = phaseColor[m.phase] || phaseColor.NEUTRAL;
+    const dots = Array.from({length: m.total}, (_, i) => i < m.wins ? "●" : "○").join("");
+    return `<div style="
+        flex:1;min-width:52px;padding:8px 6px;text-align:center;
+        background:${isCurrent ? c.bg : "transparent"};
+        border:${isCurrent ? `2px solid ${c.border}` : "1px solid var(--border)"};
+        border-radius:7px;
+        ${isCurrent ? "box-shadow:0 0 0 2px " + c.border + "22;" : ""}
+      ">
+      <div style="font-size:11px;font-weight:${isCurrent ? 700 : 500};color:${isCurrent ? c.text : "var(--ink-2)"};text-transform:uppercase;letter-spacing:.04em">${m.name}</div>
+      <div style="font-size:15px;font-weight:700;color:${c.text};margin:3px 0;line-height:1">${m.avg > 0 ? "+" : ""}${m.avg}%</div>
+      <div style="font-size:10px;letter-spacing:.05em;color:${c.text};opacity:0.75">${dots}</div>
+    </div>`;
+  }).join("");
+
+  const phaseKey = [
+    {icon:"❄️", label:"Q1 danger", months:"Jan–Mar"},
+    {icon:"🌱", label:"Q2 power", months:"Apr, Jun"},
+    {icon:"🍃", label:"Sep weak", months:"Sep"},
+    {icon:"🍂", label:"Q4 recovery", months:"Oct–Nov"},
+    {icon:"⚠️", label:"Pre-Q1 warning", months:"Dec"},
+  ].map(k => `<span style="font-size:12px;color:var(--ink-muted)">${k.icon} <b>${k.label}</b> (${k.months})</span>`).join("  ·  ");
+
+  box.innerHTML = `
+    <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:6px">${cells}</div>
+    <div style="margin-top:12px;line-height:2">${phaseKey}</div>
+    <p class="muted" style="font-size:12px;margin:10px 0 0">
+      3-year sample (2024–2026). Current month <b>${ss.month_name}</b>.
+      Q1 avoidance = <b>+18.6% edge</b> over buy-and-hold.
+      April 1 re-entry is the single highest-edge trade of the year.
+    </p>`;
 }
 
 function renderBankNifty(st) {
@@ -682,9 +773,26 @@ function wireLogForm() {
     el("asof").textContent = "no data";
     return;
   }
-  el("asof").textContent = "as of " + s.date;
+  // Chain source badge + time-ago
+  const chainSrc = strat && strat.chain_source;
+  const srcBadge = chainSrc === "live"
+    ? `<span style="background:var(--good-bg);color:var(--good);border:1px solid var(--good);border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600;vertical-align:middle">🟢 LIVE</span>`
+    : chainSrc === "bhavcopy"
+    ? `<span style="background:rgba(90,169,230,0.12);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600;vertical-align:middle">📋 EOD</span>`
+    : chainSrc === "cached"
+    ? `<span style="background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning);border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600;vertical-align:middle">⚠️ CACHED</span>`
+    : "";
+  const genAt = strat && strat.generated_at;
+  let timeAgo = "";
+  if (genAt) {
+    const mins = Math.round((Date.now() - new Date(genAt)) / 60000);
+    timeAgo = mins < 2 ? " · just now" : mins < 60 ? ` · ${mins}m ago` : ` · ${Math.round(mins / 60)}h ago`;
+  }
+  el("asof").innerHTML = `as of ${s.date}${srcBadge ? " " + srcBadge : ""}${timeAgo}`;
+
   renderPlaybook(s, strat);
   renderMarketContext(strat);
+  renderSeasonalCalendar(strat && strat.seasonal);
   renderPositions(s, strat);
   renderTiles(s);
   renderBanner(s);
