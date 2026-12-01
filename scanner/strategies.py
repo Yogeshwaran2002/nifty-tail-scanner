@@ -851,15 +851,19 @@ def etf_momentum_backtest(session, cfg):
 
 # ── Orchestrator ────────────────────────────────────────────────────────────
 
-def _underlying_options(rows, sym, lot, width, cfg, on, r, q, vix_pct, rv):
-    """Run credit spread + iron condor for one underlying (NIFTY/BANKNIFTY)."""
-    chain = nse.extract_options(rows, sym)
+def _underlying_options(rows_or_chain, sym, lot, width, cfg, on, r, q, vix_pct, rv):
+    """Run credit spread + iron condor for one underlying (NIFTY/BANKNIFTY).
+
+    rows_or_chain: either raw bhavcopy rows (list[dict]) or a pre-parsed chain
+    {"spot", "puts", "calls"} from fetch_live_option_chain() — both accepted.
+    """
+    chain = rows_or_chain if isinstance(rows_or_chain, dict) else nse.extract_options(rows_or_chain, sym)
     puts, calls, spot = chain["puts"], chain["calls"], chain["spot"]
     na = lambda why: {"symbol": sym, "lot": lot, "spot": spot,
                       "credit_spread": {"fired": False, "reasons": [why]},
                       "iron_condor": {"fired": False, "reasons": [why]}}
     if spot is None or not puts:
-        return na(f"No {sym} option chain in today's bhavcopy.")
+        return na(f"No {sym} option chain data available.")
     cb = cfg["credit_spread"]
     by_exp = {}
     for p in puts:
@@ -937,11 +941,9 @@ def run_strategies(cfg, on: date | None = None) -> dict:
     except Exception as e:
         out["turn_of_month"] = {"fired": False, "reasons": [f"tom error: {e}"]}
 
-    # Option strategies need the chain
+    # Option strategies — try live chain first (intraday), fall back to bhavcopy (EOD ~18:30 IST)
     try:
-        rows = nse.download_fo_bhavcopy(session, on)
-
-        # realized vol (Yang-Zhang OHLC preferred, close-to-close fallback)
+        # Realized vol (always from Yahoo/NSE historical — independent of option source)
         rv = None
         try:
             nh = [c for _, c in nse.get_nifty_history(session, cfg["realized_vol"]["window_days"] + 10)]
@@ -956,20 +958,38 @@ def run_strategies(cfg, on: date | None = None) -> dict:
         except nse.DataUnavailable:
             pass
 
+        # Fetch option chain: live API first (intraday), bhavcopy fallback (EOD)
+        chain_n = None
+        chain_b = None
+        chain_source = "unknown"
+        bn = cfg.get("banknifty", {})
+        try:
+            chain_n = nse.fetch_live_option_chain(session, m["underlying"])
+            if bn.get("enabled"):
+                chain_b = nse.fetch_live_option_chain(session, bn["symbol"])
+            chain_source = "live"
+        except nse.DataUnavailable as live_err:
+            out["notes"].append(f"Live chain unavailable ({live_err}), using bhavcopy.")
+            rows = nse.download_fo_bhavcopy(session, on)
+            chain_n = nse.extract_options(rows, m["underlying"])
+            if bn.get("enabled"):
+                chain_b = nse.extract_options(rows, bn["symbol"])
+            chain_source = "bhavcopy"
+
+        out["chain_source"] = chain_source
+
         # NIFTY: credit spread + iron condor + calendar
-        nifty = _underlying_options(rows, m["underlying"], m["lot_size"],
+        nifty = _underlying_options(chain_n, m["underlying"], m["lot_size"],
                                     cfg["credit_spread"]["width_points"], cfg, on, r, q, vix_pct, rv)
         if nifty.get("spot") is None:
             raise nse.DataUnavailable("no NIFTY spot in chain")
         out["credit_spread"] = nifty["credit_spread"]
         out["iron_condor"] = nifty["iron_condor"]
         out["spot"] = nifty["spot"]
-        chain_n = nse.extract_options(rows, m["underlying"])
         out["calendar"] = calendar(chain_n["puts"], chain_n["spot"], on, r, q, cfg)
 
         # BankNIFTY: credit spread + iron condor (higher IV, more capital)
-        bn = cfg.get("banknifty", {})
-        if bn.get("enabled"):
+        if bn.get("enabled") and chain_b:
             bn_rv = rv  # BankNIFTY needs its OWN realized vol, not NIFTY's
             try:
                 bbars = [b for b in nse.yahoo_ohlc(session, "%5ENSEBANK", "6mo") if b["date"] <= on]
@@ -978,20 +998,21 @@ def run_strategies(cfg, on: date | None = None) -> dict:
                     bn_rv = yzb
             except nse.DataUnavailable:
                 pass
-            b = _underlying_options(rows, bn["symbol"], bn["lot_size"], bn["width_points"],
+            b = _underlying_options(chain_b, bn["symbol"], bn["lot_size"], bn["width_points"],
                                     cfg, on, r, q, vix_pct, bn_rv)
             out["banknifty"] = {"spot": b.get("spot"), "lot": bn["lot_size"], "rv": bn_rv,
                                 "credit_spread": b["credit_spread"], "iron_condor": b["iron_condor"]}
     except nse.DataUnavailable as e:
-        # Holiday / weekend / pre-close — keep the last good option signals.
+        # Both live chain and bhavcopy unavailable (holiday/weekend/pre-open)
         prev = {}
         try:
             with open(os.path.join(cfg["output"]["dashboard_data_dir"], "strategies.json"), encoding="utf-8") as f:
                 prev = json.load(f)
         except (OSError, json.JSONDecodeError):
             pass
-        msg = "Options data publishes after the NSE close (~18:00 IST) on trading days — showing the last scan."
-        out["notes"].append("Option chain unavailable (holiday/pre-close). ETF + ToM still live.")
+        msg = "Option data unavailable (holiday, pre-open, or NSE down) — showing last scan."
+        out["notes"].append("Option chain unavailable. Live API + bhavcopy both failed. ETF + ToM still live.")
+        out["chain_source"] = "cached"
         out["credit_spread"] = prev.get("credit_spread") or {"fired": False, "reasons": [msg]}
         out["iron_condor"] = prev.get("iron_condor") or {"fired": False, "reasons": [msg]}
         out["calendar"] = prev.get("calendar") or {"fired": False, "reasons": [msg]}

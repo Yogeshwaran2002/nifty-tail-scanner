@@ -30,6 +30,7 @@ FO_BHAV_URL = (
 )
 VIX_HIST_API = NSE_HOME + "/api/historical/vixhistory"
 INDEX_HIST_API = NSE_HOME + "/api/historical/indicesHistory"
+NSE_OC_API = NSE_HOME + "/api/option-chain-indices"
 
 # Yahoo Finance chart API — keyless, datacenter-friendly (works from GitHub
 # Actions runners, unlike NSE's /api/historical/* which anti-bots datacenter IPs).
@@ -297,3 +298,64 @@ def _nifty_history_nse(session: requests.Session, days: int = 40) -> list[tuple[
     if not out:
         raise DataUnavailable("NIFTY index history parsed to zero rows.")
     return out
+
+
+def fetch_live_option_chain(session: requests.Session, symbol: str = "NIFTY") -> dict:
+    """Fetch live/intraday option chain from NSE's real-time API.
+
+    Works during market hours (9:15 AM – 3:30 PM IST). Returns the same
+    {"spot", "puts": [...], "calls": [...]} format as extract_options() so
+    it is a drop-in replacement for the EOD bhavcopy path.
+
+    NSE's option chain API requires browser-like headers including Referer.
+    The session must be primed via nse_session() first.
+    """
+    session.headers.update({
+        "Referer": "https://www.nseindia.com/option-chain",
+        "Accept": "application/json, text/plain, */*",
+    })
+
+    r = _get(session, NSE_OC_API, params={"symbol": symbol})
+
+    try:
+        payload = r.json()
+        records = payload.get("records", {})
+        spot = float(records.get("underlyingValue") or 0)
+        rows = records.get("data") or []
+    except (ValueError, AttributeError, KeyError, TypeError) as e:
+        raise DataUnavailable(f"Option chain JSON parse failed for {symbol}: {e}")
+
+    if not rows:
+        raise DataUnavailable(f"Option chain for {symbol} returned zero rows.")
+    if spot == 0:
+        raise DataUnavailable(f"Option chain for {symbol} returned zero spot (market pre-open?).")
+
+    puts, calls = [], []
+    for row in rows:
+        strike = row.get("strikePrice")
+        expiry_str = row.get("expiryDate")
+        if strike is None or not expiry_str:
+            continue
+        expiry = _parse_date(expiry_str)
+        if expiry is None:
+            continue
+        for opt_type, bucket in (("PE", puts), ("CE", calls)):
+            opt = row.get(opt_type)
+            if not opt:
+                continue
+            close = float(opt.get("lastPrice") or opt.get("close") or 0.0)
+            if close <= 0:
+                continue  # zero LTP = illiquid / not yet traded
+            bucket.append({
+                "expiry": expiry,
+                "strike": float(strike),
+                "close": close,
+                "open_interest": float(opt.get("openInterest") or 0.0),
+                "volume": float(opt.get("totalTradedVolume") or 0.0),
+            })
+
+    if not puts and not calls:
+        raise DataUnavailable(
+            f"Option chain for {symbol}: all rows had zero LTP (market pre-open or holiday).")
+
+    return {"spot": spot, "puts": puts, "calls": calls}
