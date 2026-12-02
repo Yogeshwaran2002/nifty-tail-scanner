@@ -98,6 +98,21 @@ def format_playbook(sig: dict, st: dict | None) -> str:
         L.append(f"\n🤖 <b>AI lean — {me.get('direction','?').upper()} {me.get('lean_pct','?')}%</b> "
                  f"({me.get('confidence','?')} conf) · backtest acc {acc_str} / Brier {_fmt(bt.get('brier'), 3)}")
         L.append(f"   {me.get('verdict','')}")
+
+    # Phase 2: trend regime + RSI-2 swing + debit spread (concise, guarded)
+    sw = st.get("swing") or {}
+    tr = sw.get("trend_regime") or {}
+    if tr.get("regime") and tr.get("regime") != "unknown":
+        first_clause = (tr.get("action", "").split("—")[0]).strip()
+        L.append(f"📈 <b>Trend {tr.get('regime','').replace('_',' ')}</b> ADX {_fmt(tr.get('adx'), 0)} · {first_clause}")
+    r2 = sw.get("rsi2") or {}
+    if r2.get("fired"):
+        L.append(f"🟢 <b>RSI-2 swing — BUY</b> {r2.get('action','')}")
+    lds = st.get("long_debit_spread") or {}
+    if lds.get("fired") and lds.get("feasible") and lds.get("chosen"):
+        c = lds["chosen"]
+        L.append(f"🎯 <b>Debit spread</b> {c.get('kind','')} {c.get('long_strike','?'):.0f}/{c.get('short_strike','?'):.0f} "
+                 f"· cost=maxloss ₹{_fmt(c.get('cost_debit'), 0)} · R:R {c.get('rr','?')}")
     L.append("")
 
     # Tail-risk (buy)

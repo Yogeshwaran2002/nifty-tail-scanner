@@ -477,6 +477,34 @@ function renderPlaybook(s, st) {
       "ML confidence layer · half-Kelly sizing"));
   }
 
+  // Trend regime card
+  const sw = st && st.swing;
+  const tr = sw && sw.trend_regime;
+  if (tr && tr.regime && tr.regime !== "unknown") {
+    const regStatus = tr.regime === "range" ? "WAIT" : "ACT";
+    const regLabel = {trending_up:"📈 Trend UP", trending_down:"📉 Trend DOWN", range:"📊 Range"}[tr.regime] || "📈 Trend";
+    cards.push(pbCard(regLabel, regStatus,
+      `ADX <b>${tr.adx}</b> · ${tr.action}`,
+      "regime gauge — picks which strategy family fits now"));
+  }
+
+  // RSI-2 swing card (only when it fires — the one with a real edge)
+  const r2 = sw && sw.rsi2;
+  if (r2 && r2.fired) {
+    cards.push(pbCard("📈 RSI-2 swing (buy)", "ACT", r2.action,
+      "exit RSI(2) > 70 · modest mean-reversion edge, size small"));
+  }
+
+  // Debit spread card (only when fired AND fundable at our capital)
+  const lds = st && st.long_debit_spread;
+  if (lds && lds.fired && lds.feasible && lds.chosen) {
+    const c = lds.chosen;
+    const kind = c.kind === "bull_call" ? "Bull call" : "Bear put";
+    cards.push(pbCard("🎯 Debit spread (buy)", "ACT",
+      `<b>${kind}</b> ${fmt(c.long_strike,0)}/${fmt(c.short_strike,0)} ${c.expiry} · cost=max loss ${inr(c.cost_debit)} · R:R ${c.rr}`,
+      "cost is your max loss · follows the AI lean · confirm live spread"));
+  }
+
   el("playbook").innerHTML = cards.join("");
 }
 
@@ -731,6 +759,120 @@ function renderSeasonalCalendar(ss) {
     </p>`;
 }
 
+function renderSwing(st, swingBt) {
+  const box = el("swing");
+  if (!box) return;
+  const sw = st && st.swing;
+  if (!sw) { box.innerHTML = `<p class="muted">Swing data unavailable.</p>`; return; }
+
+  // Trend regime headline
+  const tr = sw.trend_regime || {};
+  const regColor = {trending_up:"var(--good)", trending_down:"var(--critical)", range:"var(--ink-muted)", unknown:"var(--ink-muted)"}[tr.regime] || "var(--ink)";
+  const regArrow = {trending_up:"📈", trending_down:"📉", range:"📊", unknown:"❔"}[tr.regime] || "";
+  const regHtml = tr.regime ? `
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+      <div>
+        <div style="font-size:24px;font-weight:700;color:${regColor}">${regArrow} ${(tr.regime||"").replace(/_/g," ").toUpperCase()}</div>
+        <div class="muted" style="font-size:12px;margin-top:2px">ADX ${tr.adx ?? "—"} · close ${fmt(tr.close,0)} vs 200-SMA ${fmt(tr.sma200,0)}</div>
+      </div>
+      <div style="max-width:420px;font-size:14px">${tr.action || ""}</div>
+    </div>` : `<p class="muted">Trend regime unavailable.</p>`;
+
+  // RSI-2 (real edge) and IBS (dead — informational)
+  const r2 = sw.rsi2 || {};
+  const ib = sw.ibs || {};
+  const r2Chip = r2.fired ? `<span class="chip pass">● ACT</span>` : `<span class="chip wait">○ wait</span>`;
+  const r2Html = `<div style="margin-top:4px;${r2.fired ? "color:var(--good)" : ""}">
+    ${r2Chip} <b>RSI-2</b> — ${r2.action || "n/a"}</div>`;
+  const ibHtml = `<div style="margin-top:8px;color:var(--ink-muted)">
+    <span class="chip" style="background:var(--surface-3);color:var(--ink-2);border-color:var(--border)">○ info</span>
+    <b>IBS</b> — ${ib.action || "n/a"}
+    <span style="font-size:11px">⚠ backtest shows ~no edge on NIFTY — informational only</span></div>`;
+
+  // Decay table
+  let decay = "";
+  if (swingBt && swingBt.ok) {
+    const row = (name, b) => {
+      const seg = s => b && b[s] && b[s].trades ? `${b[s].total_return_pct > 0 ? "+" : ""}${b[s].total_return_pct}% <span class="muted">(${b[s].win_rate_pct}% win, ${b[s].trades}t)</span>` : "—";
+      const bh = b && b.full ? `${b.full.buy_hold_pct > 0 ? "+" : ""}${b.full.buy_hold_pct}%` : "—";
+      return `<tr><td><b>${name}</b></td><td>${seg("full")}</td><td>${seg("first_half")}</td><td>${seg("second_half")}</td><td class="muted">${bh}</td></tr>`;
+    };
+    decay = `
+      <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">Edge decay — backtest split in half (${swingBt.window})</div>
+      <table style="margin:0"><thead><tr><th>Strategy</th><th>Full</th><th>First half</th><th>Second half</th><th>Buy &amp; hold</th></tr></thead><tbody>
+        ${row("RSI-2", swingBt.rsi2)}
+        ${row("IBS", swingBt.ibs)}
+      </tbody></table>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">Split in half so edge decay is visible. <b>IBS is dead on NIFTY</b>; RSI-2 holds a modest edge. This is why we lean on neither heavily — they're tactical adds, filtered by the AI lean and sized small.</p>`;
+  }
+
+  box.innerHTML = regHtml +
+    `<div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
+     <div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">Mean-reversion swing signals</div>` +
+    r2Html + ibHtml + decay;
+}
+
+function renderMoreOptions(st) {
+  const box = el("more-options");
+  if (!box) return;
+  const lds = st && st.long_debit_spread;
+  const ifly = st && st.iron_fly;
+  const cc = st && st.chain_context;
+
+  // Long debit spread (fundable)
+  let ldsHtml;
+  if (lds && lds.fired && lds.chosen) {
+    const c = lds.chosen;
+    const kind = c.kind === "bull_call" ? "Bull call" : "Bear put";
+    const feasBadge = lds.feasible
+      ? `<span class="chip pass">fundable ✓</span>`
+      : `<span class="chip" style="background:var(--warning-bg);color:var(--warning);border-color:var(--warning)">cost > capital</span>`;
+    ldsHtml = `<h2 style="margin:0 0 6px">Long debit spread ${feasBadge}</h2>
+      <p style="margin:0"><b>${kind}</b> — buy ${fmt(c.long_strike,0)} / sell ${fmt(c.short_strike,0)} · ${c.expiry} (${c.dte}d)</p>
+      <table style="margin:6px 0 0"><tbody>
+        <tr><td>Cost (= max loss)</td><td><b>${inr(c.cost_debit)}</b></td></tr>
+        <tr><td>Max profit</td><td>${inr(c.max_profit)}</td></tr>
+        <tr><td>Reward : risk</td><td>${c.rr}×</td></tr>
+      </tbody></table>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">Direction follows the AI lean (${lds.ml_direction || "n/a"}). Cost is your entire risk — fundable at your capital. EOD prices; confirm the live spread in the broker.</p>`;
+  } else {
+    ldsHtml = `<h2 style="margin:0 0 6px">Long debit spread ${badge(false)}</h2>
+      <p class="muted" style="font-size:13px;margin:0">No debit-spread setup — needs the published chain (evening scan) and a clear AI lean.</p>`;
+  }
+
+  // Iron fly (signal-only at our capital)
+  let iflyHtml;
+  if (ifly && (ifly.credit != null)) {
+    const flyBadge = ifly.feasible
+      ? `<span class="chip pass">fundable</span>`
+      : `<span class="chip" style="background:var(--warning-bg);color:var(--warning);border-color:var(--warning)">SIGNAL-ONLY</span>`;
+    iflyHtml = `<h2 style="margin:0 0 6px">Iron fly ${flyBadge}</h2>
+      <p style="margin:0">Sell ${fmt(ifly.short_strike,0)} straddle · wings ${(ifly.wings||[]).map(w=>fmt(w,0)).join(" / ")} · ${ifly.expiry||""}</p>
+      <p style="margin:4px 0 0">Credit ${inr(ifly.credit)} · <b>max loss ${inr(ifly.max_loss)}</b></p>
+      <div class="warn-note" style="margin-top:8px">Needs ~${inr(ifly.margin_needed)} margin — <b>educational only at ₹20k</b>, not a trade you can place. Real volatility-premium edge, but undefined until wings; shown for learning.</div>`;
+  } else {
+    iflyHtml = `<h2 style="margin:0 0 6px">Iron fly ${badge(false)}</h2>
+      <p class="muted" style="font-size:13px;margin:0">No iron-fly reading — needs the published option chain (evening scan).</p>`;
+  }
+
+  // Chain context (folklore)
+  let ccHtml;
+  if (cc && (cc.pcr != null || cc.max_pain != null)) {
+    ccHtml = `<div style="padding:12px;border:1px dashed var(--border);border-radius:8px;background:var(--surface-2);color:var(--ink-muted)">
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Chain context — mood gauge only</div>
+      <div style="font-size:14px;color:var(--ink-2)">PCR <b>${cc.pcr ?? "—"}</b> (${cc.pcr_read || "—"}) · Max-pain <b>${fmt(cc.max_pain,0)}</b> vs spot ${fmt(cc.spot,0)}</div>
+      <p style="font-size:11px;margin:8px 0 0">${cc.label || ""}</p>
+    </div>`;
+  } else {
+    ccHtml = "";
+  }
+
+  box.innerHTML = ldsHtml +
+    `<div style="border-top:1px solid var(--border);margin:14px 0"></div>` + iflyHtml +
+    (ccHtml ? `<div style="border-top:1px solid var(--border);margin:14px 0"></div>` + ccHtml : "");
+}
+
 function renderBankNifty(st) {
   const bn = st && st.banknifty;
   const box = el("strat-banknifty");
@@ -851,6 +993,7 @@ function wireLogForm() {
   const s = await getJSON("data/latest.json");
   const bt = await getJSON("data/backtest.json");
   const strat = await getJSON("data/strategies.json");
+  const swingBt = await getJSON("data/swing_backtest.json");
   if (!s) {
     el("banner").className = "banner notrade";
     el("banner").textContent = "No scan data yet. The first daily run will populate this dashboard.";
@@ -878,6 +1021,8 @@ function wireLogForm() {
   renderMarketContext(strat);
   renderEngine(strat);
   renderSeasonalCalendar(strat && strat.seasonal);
+  renderSwing(strat, swingBt);
+  renderMoreOptions(strat);
   renderPositions(s, strat);
   renderTiles(s);
   renderBanner(s);
