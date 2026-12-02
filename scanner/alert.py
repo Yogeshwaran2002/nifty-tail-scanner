@@ -88,6 +88,16 @@ def format_playbook(sig: dict, st: dict | None) -> str:
         L.append(f"   {ss.get('action','')}")
         if ss.get("upcoming"):
             L.append(f"   Next: {ss.get('upcoming')}")
+
+    # AI engine (ML confidence lean)
+    me = st.get("ml_engine") or {}
+    if me.get("ok"):
+        bt = me.get("backtest") or {}
+        acc = bt.get("accuracy")
+        acc_str = f"{acc*100:.0f}%" if acc is not None else "n/a"
+        L.append(f"\n🤖 <b>AI lean — {me.get('direction','?').upper()} {me.get('lean_pct','?')}%</b> "
+                 f"({me.get('confidence','?')} conf) · backtest acc {acc_str} / Brier {_fmt(bt.get('brier'), 3)}")
+        L.append(f"   {me.get('verdict','')}")
     L.append("")
 
     # Tail-risk (buy)

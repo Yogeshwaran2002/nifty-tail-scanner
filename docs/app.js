@@ -467,6 +467,16 @@ function renderPlaybook(s, st) {
     ));
   }
 
+  // AI lean card
+  const m = st && st.ml_engine;
+  if (m && m.ok) {
+    const shortVerdict = m.direction === "up"
+      ? `Lean <b>UP ${m.lean_pct}%</b> (${m.confidence})${m.sizing && m.sizing.rupees > 0 ? ` · deploy ≈ ${inr(m.sizing.rupees)}` : " · edge thin, no size"}`
+      : `Lean <b>DOWN ${m.lean_pct}%</b> (${m.confidence}) · hold cash, don't add longs`;
+    cards.push(pbCard("🤖 AI lean", m.act ? "ACT" : "WAIT", shortVerdict,
+      "ML confidence layer · half-Kelly sizing"));
+  }
+
   el("playbook").innerHTML = cards.join("");
 }
 
@@ -577,6 +587,80 @@ function renderMarketContext(st) {
     : "";
 
   box.innerHTML = msHtml + dbHtml + ssHtml + notesHtml;
+}
+
+function renderEngine(st) {
+  const box = el("ai-engine");
+  if (!box) return;
+  const m = st && st.ml_engine;
+  if (!m || !m.ok) {
+    box.innerHTML = `<p class="muted">AI engine unavailable${m && m.reason ? " — " + m.reason : ""}.</p>`;
+    return;
+  }
+  const up = m.direction === "up";
+  const dirColor = up ? "var(--good)" : "var(--warning)";
+  const arrow = up ? "▲" : "▼";
+  const confChip = m.confidence === "high"
+    ? `<span class="chip pass">● high confidence</span>`
+    : m.confidence === "medium"
+    ? `<span class="chip" style="background:var(--warning-bg);color:var(--warning);border-color:var(--warning)">● medium confidence</span>`
+    : `<span class="chip" style="background:var(--surface-3);color:var(--ink-2);border-color:var(--border)">○ low confidence</span>`;
+
+  const pm = m.per_model || {};
+  const logitPct = pm.logit != null ? (pm.logit * 100).toFixed(0) + "%" : "—";
+  const gbmPct = pm.gbm != null ? (pm.gbm * 100).toFixed(0) + "%" : "—";
+
+  const bt = m.backtest || {};
+  const accPct = bt.accuracy != null ? (bt.accuracy * 100).toFixed(1) + "%" : "—";
+  const edgePct = bt.edge_vs_coinflip != null ? (bt.edge_vs_coinflip * 100).toFixed(1) : "—";
+
+  const sb = m.scoreboard || {};
+  let sbHtml;
+  if (sb.ok) {
+    const liveAccPct = sb.live_accuracy != null ? (sb.live_accuracy * 100).toFixed(1) + "%" : "—";
+    const trustColor = sb.trust >= 1 ? "var(--good)" : sb.trust >= 0.6 ? "var(--warning)" : "var(--critical)";
+    sbHtml = `
+      <table style="margin:0;min-width:240px"><tbody>
+        <tr><td>Live accuracy (last ${sb.n})</td><td><b>${liveAccPct}</b> <span class="muted">vs backtest ${accPct}</span></td></tr>
+        <tr><td>Live Brier</td><td>${sb.live_brier != null ? sb.live_brier.toFixed(3) : "—"} <span class="muted">vs ${sb.backtest_brier != null ? sb.backtest_brier.toFixed(3) : "—"}</span></td></tr>
+        <tr><td>Trust multiplier</td><td style="color:${trustColor}"><b>${sb.trust != null ? sb.trust.toFixed(2) + "×" : "—"}</b></td></tr>
+      </tbody></table>`;
+  } else {
+    sbHtml = `<p class="muted" style="font-size:13px;margin:0">Scoreboard warming up — predictions resolve after ${m.horizon_days} trading days (${sb.reason || "none yet"}).</p>`;
+  }
+
+  const szr = m.sizing || {};
+  const sizingHtml = (szr.rupees > 0)
+    ? `<div class="warn-note" style="color:var(--good);background:var(--good-bg);border-color:var(--good)">Suggested deploy: <b>${inr(szr.rupees)}</b> (${(szr.fraction * 100).toFixed(1)}% of capital — half-Kelly × confidence × live-trust, capped at ${(szr.capped_at * 100).toFixed(0)}%).</div>`
+    : `<p class="muted" style="font-size:13px;margin:8px 0 0">No size — ${up ? "edge too thin to deploy; wait for a clearer read." : "a down lean is a stay-out, not a short. Hold cash / don't add longs."}</p>`;
+
+  box.innerHTML = `
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div>
+        <div style="font-size:28px;font-weight:700;color:${dirColor}">${arrow} LEAN ${m.direction.toUpperCase()} ${m.lean_pct}%</div>
+        <div style="margin-top:6px">${confChip}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">P(up ${m.horizon_days}d) = ${(m.prob_up * 100).toFixed(1)}%</div>
+      </div>
+      <table style="margin:0;min-width:240px"><tbody>
+        <tr><td>Model agreement</td><td>logit ${logitPct} vs gbm ${gbmPct} <span class="muted">(spread ${(m.model_spread * 100).toFixed(1)})</span></td></tr>
+        <tr><td>Trained on</td><td>${m.n_train} days</td></tr>
+      </tbody></table>
+    </div>
+    <div style="margin-top:12px;font-size:14px"><b>Verdict:</b> ${m.verdict}</div>
+    ${sizingHtml}
+    <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">Honest scorecard — out-of-sample walk-forward backtest</div>
+    <table style="margin:0"><tbody>
+      <tr><td>Accuracy</td><td><b>${accPct}</b> <span class="muted">vs 50.0% coin-flip</span></td></tr>
+      <tr><td>Edge over coin-flip</td><td>${edgePct > 0 ? "+" : ""}${edgePct} pts</td></tr>
+      <tr><td>AUC</td><td>${bt.auc != null ? bt.auc.toFixed(3) : "—"} <span class="muted">(0.5 = no skill)</span></td></tr>
+      <tr><td>Brier score</td><td>${bt.brier != null ? bt.brier.toFixed(3) : "—"} <span class="muted">(0.25 = useless, lower is better)</span></td></tr>
+      <tr><td>Out-of-sample predictions</td><td>${bt.n_oos ?? "—"}</td></tr>
+    </tbody></table>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">This is a <b>weak directional lean</b>, not a crystal ball. Its value is sizing discipline + filtering rule signals, not standalone prediction.</p>
+    <div style="border-top:1px solid var(--border);margin:14px 0 10px"></div>
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">Live scoreboard — tracking real predictions vs outcomes</div>
+    ${sbHtml}`;
 }
 
 function renderSeasonalCalendar(ss) {
@@ -792,6 +876,7 @@ function wireLogForm() {
 
   renderPlaybook(s, strat);
   renderMarketContext(strat);
+  renderEngine(strat);
   renderSeasonalCalendar(strat && strat.seasonal);
   renderPositions(s, strat);
   renderTiles(s);
