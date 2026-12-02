@@ -9,6 +9,9 @@ gate.
 
 > 📘 **New here? Read the step-by-step [Operator Guide (DOCS.md)](DOCS.md)** —
 > architecture, every strategy, what to check where, and your daily/monthly routine.
+>
+> 🧭 **Reading the dashboard? See [How to Read the Dashboard (DASHBOARD_GUIDE.md)](DASHBOARD_GUIDE.md)** —
+> a panel-by-panel field guide to the AI engine, swing/regime, and every card.
 
 ## ⭐ My routine (what to do each day)
 
