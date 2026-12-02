@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-12-02",
+  "horizon": 5,
+  "n_oos": 722,
+  "accuracy": 0.5263,
+  "auc": 0.5481,
+  "brier": 0.2541,
+  "edge_vs_coinflip": 0.0263,
+  "edge_vs_base_rate": 0.0263,
+  "reliability": [
+    {
+      "bucket": "0.00\u20130.40",
+      "n": 34,
+      "pred_mean": 0.369,
+      "realized_up": 0.412
+    },
+    {
+      "bucket": "0.40\u20130.45",
+      "n": 36,
+      "pred_mean": 0.426,
+      "realized_up": 0.472
+    },
+    {
+      "bucket": "0.45\u20130.50",
+      "n": 63,
+      "pred_mean": 0.483,
+      "realized_up": 0.413
+    },
+    {
+      "bucket": "0.50\u20130.55",
+      "n": 209,
+      "pred_mean": 0.526,
+      "realized_up": 0.445
+    },
+    {
+      "bucket": "0.55\u20130.60",
+      "n": 130,
+      "pred_mean": 0.578,
+      "realized_up": 0.623
+    },
+    {
+      "bucket": "0.60\u20131.01",
+      "n": 250,
+      "pred_mean": 0.645,
+      "realized_up": 0.52
+    }
+  ]
+}

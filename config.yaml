@@ -58,6 +58,19 @@ paper:
   loss_budget: 20000          # cumulative realized loss that LOCKS the journal
   default_lots_per_trade: 1   # position sizing kept tiny by design
 
+# ML confidence layer — a calibrated directional lean, NOT a predictor that can't
+# lose. Honest ceiling ~52–55% daily accuracy (proven by walk-forward in
+# scripts/backtest_ml.py). Used only to weight sizing + filter rule signals.
+ml:
+  enabled: true
+  horizon: 5                  # label/prediction horizon in trading days
+
+# Position sizing & risk — where the account actually survives or dies.
+sizing:
+  capital: 20000              # ₹ the engine sizes against (your tradeable capital)
+  kelly_mult: 0.5             # half-Kelly (full Kelly is too volatile on noisy edges)
+  max_fraction: 0.25          # hard cap: never risk more than 25% of capital on one lean
+
 # Costs (so backtest/paper P&L is honest)
 costs:
   stt_sell_pct: 0.15          # % of premium on SELL (since Apr 2026)

@@ -893,7 +893,7 @@ def run_strategies(cfg, on: date | None = None) -> dict:
     out = {"date": on.isoformat(), "generated_at": datetime.utcnow().isoformat() + "Z",
            "market_state": None, "dip_buy": None, "seasonal": None,
            "etf_momentum": None, "credit_spread": None, "iron_condor": None,
-           "calendar": None, "banknifty": None, "turn_of_month": None, "notes": []}
+           "calendar": None, "banknifty": None, "turn_of_month": None, "ml_engine": None, "notes": []}
 
     session = nse.nse_session()
 
@@ -1022,5 +1022,15 @@ def run_strategies(cfg, on: date | None = None) -> dict:
             out["spot"] = prev["spot"]
 
     out["disclaimer"] = cfg.get("disclaimer")
+
+    # ML confidence engine (calibrated lean + sizing + live scoreboard). Never
+    # fatal — the rest of the scan stands on its own if this fails.
+    if cfg.get("ml", {}).get("enabled"):
+        try:
+            from scanner.engine import run_ml_engine
+            out["ml_engine"] = run_ml_engine(cfg, session, on)
+        except Exception as e:
+            out["ml_engine"] = {"ok": False, "reason": f"engine error: {e}"}
+
     _write_json(os.path.join(cfg["output"]["dashboard_data_dir"], "strategies.json"), out)
     return out

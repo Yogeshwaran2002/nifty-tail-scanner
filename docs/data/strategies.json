@@ -70,7 +70,7 @@
         "momentum_pct": 15.465,
         "sma200": 25.82,
         "trend": "up",
-        "vol_pct": 17.0
+        "vol_pct": 16.9
       },
       {
         "symbol": "PSUBNKBEES",
@@ -160,7 +160,7 @@
         "momentum_pct": -21.285,
         "sma200": 122.32,
         "trend": "down",
-        "vol_pct": 21.0
+        "vol_pct": 21.3
       }
     ],
     "trade_plan": [
