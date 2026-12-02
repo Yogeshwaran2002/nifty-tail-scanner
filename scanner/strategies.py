@@ -471,6 +471,114 @@ def calendar(all_puts, spot, today, r, q, cfg):
     }
 
 
+# ── Phase 2 option additions: long debit spread, iron fly, chain context ─────
+
+def _nearest_expiry(legs, today, dte_min=20, dte_max=45):
+    exps = sorted({l["expiry"] for l in legs if dte_min <= (l["expiry"] - today).days <= dte_max})
+    return exps[0] if exps else None
+
+
+def long_debit_spread(puts, calls, spot, today, lot, cfg, ml_direction=None):
+    """A FUNDABLE directional options bet: buy a near-ATM option, sell one a width
+    out. Cost = net debit = max loss (small), so it fits a ₹20k account. Direction
+    follows the ML lean when available (bull call spread if up, bear put spread if
+    down), else reports both. Not backtestable (no free chain history) — signal
+    only, verify live in the broker."""
+    width = cfg.get("credit_spread", {}).get("width_points", 100)
+    exp = _nearest_expiry(puts + calls, today)
+    if exp is None or spot is None:
+        return {"fired": False, "reasons": ["no monthly expiry in 20–45 DTE window"]}
+    dte = (exp - today).days
+
+    def vertical(legs, long_strike, short_strike, kind):
+        lo = min(legs, key=lambda x: abs(x["strike"] - long_strike)) if legs else None
+        so = min(legs, key=lambda x: abs(x["strike"] - short_strike)) if legs else None
+        if not lo or not so or lo["close"] <= 0 or so["close"] <= 0:
+            return None
+        debit = (lo["close"] - so["close"]) * lot
+        if debit <= 0:
+            return None
+        max_profit = (abs(lo["strike"] - so["strike"]) * lot) - debit
+        return {"kind": kind, "expiry": exp.isoformat(), "dte": dte,
+                "long_strike": lo["strike"], "short_strike": so["strike"],
+                "cost_debit": round(debit, 0), "max_loss": round(debit, 0),
+                "max_profit": round(max_profit, 0),
+                "rr": round(max_profit / debit, 2) if debit else None}
+
+    atm = round(spot / 50) * 50
+    bull = vertical(calls, atm, atm + width, "bull_call")       # profits if up
+    bear = vertical(puts, atm, atm - width, "bear_put")         # profits if down
+    pick = None
+    if ml_direction == "up" and bull:
+        pick = bull
+    elif ml_direction == "down" and bear:
+        pick = bear
+    chosen = pick or bull or bear
+    return {
+        "fired": chosen is not None,
+        "chosen": chosen, "bull_call": bull, "bear_put": bear,
+        "ml_direction": ml_direction,
+        "feasible": (chosen is not None and chosen["cost_debit"] <= cfg.get("sizing", {}).get("capital", 20000)),
+        "note": "Debit spread: cost = max loss, fundable at ₹20k. Direction set by the "
+                "AI lean when present. EOD prices — confirm live spread in the broker.",
+    }
+
+
+def iron_fly(puts, calls, spot, today, lot, cfg):
+    """Sell the ATM straddle, buy wings = defined-risk volatility harvest. Real VRP
+    edge but needs ~₹60–70k margin, so it's SIGNAL-ONLY at ₹20k — badged, not a
+    trade you can place. Fires only when options are rich (VRP positive)."""
+    width = cfg.get("iron_condor", {}).get("width_points", 100)
+    exp = _nearest_expiry(puts + calls, today)
+    if exp is None or spot is None:
+        return {"fired": False, "reasons": ["no monthly expiry in window"]}
+    atm = round(spot / 50) * 50
+    def leg(legs, strike):
+        return min(legs, key=lambda x: abs(x["strike"] - strike)) if legs else None
+    sp, sc = leg(puts, atm), leg(calls, atm)
+    lp, lc = leg(puts, atm - width), leg(calls, atm + width)
+    if not all([sp, sc, lp, lc]) or min(sp["close"], sc["close"]) <= 0:
+        return {"fired": False, "reasons": ["ATM straddle/wings not priced in chain"]}
+    credit = (sp["close"] + sc["close"] - lp["close"] - lc["close"]) * lot
+    max_loss = (width * lot) - credit
+    cap = cfg.get("sizing", {}).get("capital", 20000)
+    return {
+        "fired": credit > 0, "expiry": exp.isoformat(),
+        "short_strike": atm, "wings": [atm - width, atm + width],
+        "credit": round(credit, 0), "max_loss": round(max_loss, 0),
+        "margin_needed": 65000, "feasible": cap >= 65000, "badge": "signal-only" if cap < 65000 else "fundable",
+        "note": "Iron fly = defined-risk ATM straddle sell. Needs ~₹65k margin — "
+                "SIGNAL-ONLY at your capital. Shown for learning, not placement.",
+    }
+
+
+def chain_context(puts, calls, spot):
+    """PCR + max-pain as CONTEXT GAUGES, explicitly folklore. Research: neither has
+    robust predictive power — max-pain especially. Shown as a mood read, NEVER a
+    trigger. Honesty label travels with the data."""
+    put_oi = sum(p["open_interest"] for p in puts)
+    call_oi = sum(c["open_interest"] for c in calls)
+    pcr = round(put_oi / call_oi, 2) if call_oi else None
+    # Max pain: strike minimizing total option-writer payout
+    strikes = sorted({l["strike"] for l in puts + calls})
+    max_pain = None
+    if strikes:
+        def pain(k):
+            cp = sum(max(0, k - p["strike"]) * p["open_interest"] for p in puts)
+            cc = sum(max(0, c["strike"] - k) * c["open_interest"] for c in calls)
+            return cp + cc
+        max_pain = min(strikes, key=pain)
+    return {
+        "pcr": pcr, "max_pain": max_pain, "spot": spot,
+        "pcr_read": (None if pcr is None else
+                     "high (>1.3) — heavy put OI, weak contrarian bullish tilt at extremes" if pcr > 1.3
+                     else "low (<0.7) — heavy call OI, weak contrarian bearish tilt" if pcr < 0.7
+                     else "neutral"),
+        "label": "FOLKLORE / CONTEXT ONLY — PCR & max-pain have no robust predictive edge "
+                 "(researched). A mood gauge, never a signal to act on.",
+    }
+
+
 # ── ETF sector momentum (buy-only) ──────────────────────────────────────────
 
 def etf_momentum(session, cfg):
@@ -893,7 +1001,9 @@ def run_strategies(cfg, on: date | None = None) -> dict:
     out = {"date": on.isoformat(), "generated_at": datetime.utcnow().isoformat() + "Z",
            "market_state": None, "dip_buy": None, "seasonal": None,
            "etf_momentum": None, "credit_spread": None, "iron_condor": None,
-           "calendar": None, "banknifty": None, "turn_of_month": None, "ml_engine": None, "notes": []}
+           "calendar": None, "banknifty": None, "turn_of_month": None,
+           "swing": None, "long_debit_spread": None, "iron_fly": None,
+           "chain_context": None, "ml_engine": None, "notes": []}
 
     session = nse.nse_session()
 
@@ -922,6 +1032,35 @@ def run_strategies(cfg, on: date | None = None) -> dict:
         out["seasonal"] = seasonal_signal(cfg, on)
     except Exception as e:
         out["seasonal"] = {"phase": "unknown", "action": f"seasonal error: {e}"}
+
+    # Shared 5y history (fetched ONCE, reused by swing + ML engine)
+    nifty_bars_5y, vix_5y = None, None
+    try:
+        nifty_bars_5y = nse.yahoo_ohlc(session, nse.YF_NIFTY, "5y")
+        vix_5y = nse.yahoo_history(session, nse.YF_VIX, "5y")
+    except nse.DataUnavailable:
+        pass
+
+    # Phase 2 swing strategies + trend regime (daily OHLC; honest, decay-aware)
+    if nifty_bars_5y:
+        try:
+            from scanner import swing as _swing
+            out["swing"] = {
+                "ibs": _swing.ibs_signal(nifty_bars_5y, cfg),
+                "rsi2": _swing.rsi2_signal(nifty_bars_5y, cfg),
+                "trend_regime": _swing.trend_regime(nifty_bars_5y, cfg),
+            }
+        except Exception as e:
+            out["swing"] = {"error": str(e)}
+
+    # ML confidence engine (computed BEFORE options so the debit spread can follow
+    # the lean). Never fatal — the rest of the scan stands on its own.
+    if cfg.get("ml", {}).get("enabled") and nifty_bars_5y:
+        try:
+            from scanner.engine import run_ml_engine
+            out["ml_engine"] = run_ml_engine(cfg, session, on, bars=nifty_bars_5y, vix=vix_5y)
+        except Exception as e:
+            out["ml_engine"] = {"ok": False, "reason": f"engine error: {e}"}
 
     # ETF momentum works regardless of NSE option availability (Yahoo only)
     try:
@@ -988,6 +1127,17 @@ def run_strategies(cfg, on: date | None = None) -> dict:
         out["spot"] = nifty["spot"]
         out["calendar"] = calendar(chain_n["puts"], chain_n["spot"], on, r, q, cfg)
 
+        # Phase 2 option additions (chain-derived; not backtestable = signal only)
+        ml_dir = (out.get("ml_engine") or {}).get("direction") if (out.get("ml_engine") or {}).get("ok") else None
+        try:
+            out["long_debit_spread"] = long_debit_spread(
+                chain_n["puts"], chain_n["calls"], chain_n["spot"], on, m["lot_size"], cfg, ml_dir)
+            out["iron_fly"] = iron_fly(
+                chain_n["puts"], chain_n["calls"], chain_n["spot"], on, m["lot_size"], cfg)
+            out["chain_context"] = chain_context(chain_n["puts"], chain_n["calls"], chain_n["spot"])
+        except Exception as e:
+            out["notes"].append(f"option-additions error: {e}")
+
         # BankNIFTY: credit spread + iron condor (higher IV, more capital)
         if bn.get("enabled") and chain_b:
             bn_rv = rv  # BankNIFTY needs its OWN realized vol, not NIFTY's
@@ -1022,15 +1172,6 @@ def run_strategies(cfg, on: date | None = None) -> dict:
             out["spot"] = prev["spot"]
 
     out["disclaimer"] = cfg.get("disclaimer")
-
-    # ML confidence engine (calibrated lean + sizing + live scoreboard). Never
-    # fatal — the rest of the scan stands on its own if this fails.
-    if cfg.get("ml", {}).get("enabled"):
-        try:
-            from scanner.engine import run_ml_engine
-            out["ml_engine"] = run_ml_engine(cfg, session, on)
-        except Exception as e:
-            out["ml_engine"] = {"ok": False, "reason": f"engine error: {e}"}
 
     _write_json(os.path.join(cfg["output"]["dashboard_data_dir"], "strategies.json"), out)
     return out

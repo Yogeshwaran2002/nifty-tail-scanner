@@ -31,17 +31,20 @@ def _load_backtest() -> dict:
     return {}
 
 
-def run_ml_engine(cfg: dict, session, on: date) -> dict:
+def run_ml_engine(cfg: dict, session, on: date, bars=None, vix=None) -> dict:
     """Produce the ML confidence + sizing block for today. Never raises — on any
     failure returns {ok: False, reason}. Honest by construction: calibrated
-    probability, live-tracked, small sizing."""
+    probability, live-tracked, small sizing. `bars`/`vix` may be passed in to avoid
+    re-fetching 5y history when the caller already has it."""
     sz = cfg.get("sizing", {})
     horizon = cfg.get("ml", {}).get("horizon", 5)
     capital = sz.get("capital", cfg.get("paper", {}).get("starting_capital", 20000))
 
     try:
-        bars = nse.yahoo_ohlc(session, nse.YF_NIFTY, "5y")
-        vix = nse.yahoo_history(session, nse.YF_VIX, "5y")
+        if bars is None:
+            bars = nse.yahoo_ohlc(session, nse.YF_NIFTY, "5y")
+        if vix is None:
+            vix = nse.yahoo_history(session, nse.YF_VIX, "5y")
     except nse.DataUnavailable as e:
         return {"ok": False, "reason": f"history unavailable: {e}"}
 

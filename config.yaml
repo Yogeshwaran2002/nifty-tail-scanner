@@ -58,6 +58,18 @@ paper:
   loss_budget: 20000          # cumulative realized loss that LOCKS the journal
   default_lots_per_trade: 1   # position sizing kept tiny by design
 
+# Phase 2 swing strategies — mean-reversion (documented but DECAYED edges; see
+# scripts/backtest_swing.py which splits the window to show the decay). Daily data,
+# long-only, one position at a time. Trade via the index ETF (NIFTYBEES).
+ibs:
+  buy_below: 0.2          # Internal Bar Strength (C-L)/(H-L) below this = closed near low
+  exit_above: 0.8         # exit when IBS closes near the high
+rsi2:
+  buy_below: 10           # Connors RSI(2) oversold entry (only above 200-SMA)
+  exit_above: 70          # exit when RSI(2) rebounds
+trend:
+  adx_trend: 25           # ADX ≥ this = trending; below = range (mean-reversion regime)
+
 # ML confidence layer — a calibrated directional lean, NOT a predictor that can't
 # lose. Honest ceiling ~52–55% daily accuracy (proven by walk-forward in
 # scripts/backtest_ml.py). Used only to weight sizing + filter rule signals.

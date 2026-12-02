@@ -1,0 +1,87 @@
+{
+  "as_of": "2026-12-02",
+  "ok": true,
+  "window": "2022-09-20 \u2192 2026-12-02",
+  "rows": 1036,
+  "ibs": {
+    "full": {
+      "trades": 85,
+      "win_rate_pct": 58.8,
+      "avg_trade_pct": 0.022,
+      "total_return_pct": 1.0,
+      "buy_hold_pct": 43.9,
+      "best_pct": 3.16,
+      "worst_pct": -5.6
+    },
+    "first_half": {
+      "trades": 52,
+      "win_rate_pct": 61.5,
+      "avg_trade_pct": 0.04,
+      "total_return_pct": 1.7,
+      "buy_hold_pct": 35.7,
+      "best_pct": 2.02,
+      "worst_pct": -3.17
+    },
+    "second_half": {
+      "trades": 33,
+      "win_rate_pct": 54.5,
+      "avg_trade_pct": -0.042,
+      "total_return_pct": -1.8,
+      "buy_hold_pct": 5.3,
+      "best_pct": 3.16,
+      "worst_pct": -5.6
+    }
+  },
+  "rsi2": {
+    "full": {
+      "trades": 35,
+      "win_rate_pct": 68.6,
+      "avg_trade_pct": 0.461,
+      "total_return_pct": 17.2,
+      "buy_hold_pct": 43.9,
+      "best_pct": 3.45,
+      "worst_pct": -2.06
+    },
+    "first_half": {
+      "trades": 21,
+      "win_rate_pct": 66.7,
+      "avg_trade_pct": 0.465,
+      "total_return_pct": 10.0,
+      "buy_hold_pct": 35.7,
+      "best_pct": 3.45,
+      "worst_pct": -2.3
+    },
+    "second_half": {
+      "trades": 14,
+      "win_rate_pct": 71.4,
+      "avg_trade_pct": 0.373,
+      "total_return_pct": 5.3,
+      "buy_hold_pct": 5.3,
+      "best_pct": 1.59,
+      "worst_pct": -2.06
+    }
+  },
+  "trend_regime": {
+    "regime": "trending_up",
+    "adx": 48.6,
+    "above_sma200": true,
+    "close": 25632.5,
+    "sma200": 24006.1,
+    "action": "Trend UP (ADX strong, above 200-SMA) \u2014 momentum/ETF longs favoured; let winners run.",
+    "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
+  },
+  "ibs_signal": {
+    "fired": false,
+    "ibs": 0.345,
+    "above_sma200": true,
+    "action": "wait \u2014 IBS 0.35 (fires < 0.2 while above 200-SMA)",
+    "note": "Internal Bar Strength mean-reversion. Documented edge, DECAYED since ~2013 and weaker in strong uptrends \u2014 treat as a small tactical add, not a core bet."
+  },
+  "rsi2_signal": {
+    "fired": false,
+    "rsi2": 26.8,
+    "above_sma200": true,
+    "action": "wait \u2014 RSI(2) 27 (fires < 10 above 200-SMA)",
+    "note": "Connors RSI-2 mean-reversion. Famous but heavily in-sample-mined; edge faded post-2010. Best as a FILTER/confirmation, not a standalone trigger."
+  }
+}
