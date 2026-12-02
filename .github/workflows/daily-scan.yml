@@ -1,17 +1,13 @@
 name: daily-scan
 
-# Scans every 2 hours during NSE market hours (Mon–Fri, 9 AM–4 PM IST) plus two
-# evening sessions once the NSE bhavcopy publishes (~18:00 IST). Options strategies
-# only get fresh data on the evening runs; intraday runs update VIX/spot/dip-buy/
-# seasonal signals via Yahoo in real time. A Telegram alert fires on the day's
-# first scan and whenever a strategy flips to ACT. Runs are idempotent.
+# Three reliable daily slots (Mon–Fri). GitHub's cron scheduler is best-effort
+# and drops queued runs when too many entries pile up — keep it lean.
+# Morning: Yahoo VIX/spot/dip-buy; Evening: full scan with fresh NSE bhavcopy.
+# Use the dashboard "▶ Run scan now" button for ad-hoc intraday checks.
 on:
   schedule:
-    - cron: "30 3 * * 1-5"    # 09:00 IST — market open
-    - cron: "30 5 * * 1-5"    # 11:00 IST
-    - cron: "30 7 * * 1-5"    # 13:00 IST
-    - cron: "30 9 * * 1-5"    # 15:00 IST — 1 hour before close
-    - cron: "15 13 * * 1-5"   # 18:45 IST — evening (fresh bhavcopy)
+    - cron: "30 3 * * 1-5"    # 09:00 IST — market open, intraday signals
+    - cron: "15 13 * * 1-5"   # 18:45 IST — evening (fresh bhavcopy + options)
     - cron: "0 15 * * 1-5"    # 20:30 IST — evening backup
   workflow_dispatch:
     inputs:
