@@ -306,7 +306,8 @@ function renderJournal(s) {
 }
 
 function renderBacktest(bt) {
-  const body = el("backtestbody");
+  const body = el("backtestcard");
+  if (!body) return;
   if (!bt || !bt.ok) {
     body.innerHTML = `<p class="muted">${bt ? bt.reason : "No backtest yet — it grows as the daily scan archives more days."}</p>`;
     return;
@@ -1017,23 +1018,26 @@ function wireLogForm() {
   }
   el("asof").innerHTML = `as of ${s.date}${srcBadge ? " " + srcBadge : ""}${timeAgo}`;
 
-  renderPlaybook(s, strat);
-  renderMarketContext(strat);
-  renderEngine(strat);
-  renderSeasonalCalendar(strat && strat.seasonal);
-  renderSwing(strat, swingBt);
-  renderMoreOptions(strat);
-  renderPositions(s, strat);
-  renderTiles(s);
-  renderBanner(s);
-  renderVix(s);
-  renderSkew(s);
-  renderCandidates(s);
-  renderStrategies(strat);
-  renderCondor(strat);
-  renderBankNifty(strat);
-  renderTom(strat);
-  renderBacktest(bt);
-  el("disclaimer").textContent = s.disclaimer ||
+  // Each panel renders independently — a failure in one must never blank the rest.
+  const safe = (label, fn) => { try { fn(); } catch (e) { console.warn("render " + label + " failed:", e); } };
+  safe("playbook", () => renderPlaybook(s, strat));
+  safe("marketContext", () => renderMarketContext(strat));
+  safe("engine", () => renderEngine(strat));
+  safe("seasonal", () => renderSeasonalCalendar(strat && strat.seasonal));
+  safe("swing", () => renderSwing(strat, swingBt));
+  safe("moreOptions", () => renderMoreOptions(strat));
+  safe("positions", () => renderPositions(s, strat));
+  safe("tiles", () => renderTiles(s));
+  safe("banner", () => renderBanner(s));
+  safe("vix", () => renderVix(s));
+  safe("skew", () => renderSkew(s));
+  safe("candidates", () => renderCandidates(s));
+  safe("strategies", () => renderStrategies(strat));
+  safe("condor", () => renderCondor(strat));
+  safe("bankNifty", () => renderBankNifty(strat));
+  safe("tom", () => renderTom(strat));
+  safe("backtest", () => renderBacktest(bt));
+  const disc = el("disclaimer");
+  if (disc) disc.textContent = s.disclaimer ||
     "Educational only. Not investment advice. SEBI FY26: ~87.7% of F&O traders lost money; option buyers lost most. Paper-trade until results earn trust.";
 })();
