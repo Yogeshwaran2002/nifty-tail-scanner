@@ -1,2 +1,2 @@
 {"date": "2026-12-02", "horizon": 5, "prob_up": 0.4549, "spot_at_pred": 25670.0, "logged_at": "2026-12-02T12:49:35.296530Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
-{"date": "2026-12-03", "horizon": 5, "prob_up": 0.4984, "spot_at_pred": 25648.5, "logged_at": "2026-12-03T10:05:17.692152Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
+{"date": "2026-12-03", "horizon": 5, "prob_up": 0.4913, "spot_at_pred": 25648.5, "logged_at": "2026-12-03T15:55:18.991194Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
