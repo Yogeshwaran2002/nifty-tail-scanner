@@ -122,7 +122,37 @@ export default {
         return new Response(JSON.stringify({ ok, status: r.status, detail: ok ? "trade logged — dashboard updates in ~1 min" : await r.text() }),
           { status: 200, headers: cors });
       }
-      return new Response("nifty-tail-bot up — /setup /check /try /scan /log (all need ?key=<WEBHOOK_SECRET>)", { status: 200 });
+      // GET /prices?symbols=NIFTYBEES,BANKBEES — live ETF quotes for the dashboard.
+      // Yahoo blocks browser CORS, so the Worker fetches server-side and returns
+      // with CORS headers. No key needed (public market data, read-only).
+      if (url.pathname === "/prices") {
+        const cors = { "access-control-allow-origin": "*", "content-type": "application/json", "cache-control": "no-store" };
+        const symbols = (url.searchParams.get("symbols") || "")
+          .split(",").map(s => s.trim().toUpperCase()).filter(Boolean).slice(0, 25);
+        if (!symbols.length) {
+          return new Response(JSON.stringify({ ok: false, error: "pass ?symbols=NIFTYBEES,BANKBEES" }), { status: 200, headers: cors });
+        }
+        const prices = {};
+        await Promise.all(symbols.map(async (sym) => {
+          try {
+            const y = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}.NS?range=1d&interval=1d`;
+            const r = await fetch(y, { headers: { "user-agent": "Mozilla/5.0" } });
+            if (!r.ok) return;
+            const j = await r.json();
+            const meta = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
+            if (meta && typeof meta.regularMarketPrice === "number") {
+              prices[sym] = {
+                price: meta.regularMarketPrice,
+                prev_close: (meta.chartPreviousClose ?? meta.previousClose ?? null),
+                ts: (meta.regularMarketTime ?? null),
+              };
+            }
+          } catch (e) { /* skip this symbol, keep the rest */ }
+        }));
+        return new Response(JSON.stringify({ ok: true, prices, as_of: Math.floor(Date.now() / 1000) }),
+          { status: 200, headers: cors });
+      }
+      return new Response("nifty-tail-bot up — /setup /check /try /scan /log /prices (/prices is open; others need ?key=<WEBHOOK_SECRET>)", { status: 200 });
     }
 
     // CORS preflight for the dashboard button

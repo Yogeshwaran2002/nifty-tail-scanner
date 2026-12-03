@@ -907,33 +907,70 @@ function renderTom(st) {
     <p class="muted" style="font-size:12px;margin-top:8px">${t.note}</p>`;
 }
 
+function holdingsHtml(h, genIso, live) {
+  const hr = h.rows.map(x => {
+    const col = x.pnl == null ? "" : x.pnl >= 0 ? "color:var(--good)" : "color:var(--critical)";
+    const dot = x._live ? ' <span style="color:var(--good)">●</span>' : "";
+    return `<tr><td>${x.symbol}${dot}</td><td>${x.units}</td><td>${inr(x.buy_price)}</td><td>${x.now==null?"n/a":inr(x.now)}</td><td>${x.value==null?"n/a":inr(x.value)}</td><td style="${col}">${x.pnl==null?"n/a":inr(x.pnl)+" ("+fmt(x.pnl_pct,1)+"%)"}</td></tr>`;
+  }).join("");
+  const tCol = h.total_pnl >= 0 ? "color:var(--good)" : "color:var(--critical)";
+  let stamp = "";
+  if (live && live.as_of) {
+    const t = new Date(live.as_of * 1000).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    stamp = `<div style="font-size:12px;margin-top:4px;color:var(--good);font-weight:600">● LIVE — ${t} IST (live quotes via Yahoo; reload to refresh). Still verify in Groww before trading.</div>`;
+  } else {
+    const gen = genIso ? new Date(genIso) : null;
+    if (gen) {
+      const mins = Math.round((Date.now() - gen) / 60000);
+      const ageStr = mins < 60 ? `${mins} min ago` : `${Math.round(mins / 60)}h ago`;
+      const hhmm = gen.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short" });
+      const stale = mins > 90;
+      stamp = `<div style="font-size:12px;margin-top:4px;${stale ? "color:var(--critical);font-weight:600" : "color:var(--ink-muted)"}">`
+        + `${stale ? "⚠️ " : ""}Snapshot ${hhmm} IST (${ageStr}) — fetching live prices…</div>`;
+    }
+  }
+  return `<div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">ETF holdings (real money)</div>
+    <table><thead><tr><th>ETF</th><th>Qty</th><th>Buy</th><th>Now</th><th>Value</th><th>P&L</th></tr></thead><tbody>${hr}</tbody></table>
+    <div style="margin-top:8px;font-size:14px">Invested <b>${inr(h.total_cost)}</b> · now <b>${inr(h.total_value)}</b> · <b style="${tCol}">${inr(h.total_pnl)} (${fmt(h.total_pnl_pct,1)}%)</b></div>
+    ${stamp}`;
+}
+
+async function refreshLivePnl(h) {
+  const box = el("holdings-block");
+  if (!box || !h || !h.rows || !h.rows.length) return;
+  try {
+    const syms = h.rows.map(r => r.symbol).join(",");
+    const r = await fetch(`${WORKER_BASE}/prices?symbols=${encodeURIComponent(syms)}`);
+    const d = await r.json();
+    if (!d || !d.ok || !d.prices) return;
+    let totalCost = 0, totalVal = 0, any = false;
+    const rows = h.rows.map(x => {
+      const p = d.prices[x.symbol];
+      const now = p ? p.price : x.now;
+      const cost = x.buy_price * x.units;
+      const val = now == null ? null : now * x.units;
+      totalCost += cost;
+      totalVal += (val == null ? (x.value || 0) : val);
+      if (p) any = true;
+      const pnl = val == null ? x.pnl : val - cost;
+      const pnlPct = (val != null && cost) ? (pnl / cost * 100) : x.pnl_pct;
+      return { ...x, now, value: val, pnl, pnl_pct: pnlPct, _live: !!p };
+    });
+    if (!any) return;  // keep snapshot if the proxy gave nothing
+    const totalPnl = totalVal - totalCost;
+    const live = { ...h, rows, total_cost: totalCost, total_value: totalVal,
+                   total_pnl: totalPnl, total_pnl_pct: totalCost ? totalPnl / totalCost * 100 : 0 };
+    box.innerHTML = holdingsHtml(live, null, { as_of: d.as_of });
+  } catch (e) { /* keep the snapshot on any failure */ }
+}
+
 function renderPositions(s, st) {
   const parts = [];
   const syms = ((st && st.etf_momentum && st.etf_momentum.ranked) || []).map(r => r.symbol);
   const symOptions = syms.map(x => `<option value="${x}">`).join("");
   const h = st && st.etf_momentum && st.etf_momentum.holdings;
   if (h && h.rows && h.rows.length) {
-    const hr = h.rows.map(x => {
-      const col = x.pnl === null ? "" : x.pnl >= 0 ? "color:var(--good)" : "color:var(--critical)";
-      return `<tr><td>${x.symbol}</td><td>${x.units}</td><td>${inr(x.buy_price)}</td><td>${x.now===null?"n/a":inr(x.now)}</td><td>${x.value===null?"n/a":inr(x.value)}</td><td style="${col}">${x.pnl===null?"n/a":inr(x.pnl)+" ("+fmt(x.pnl_pct,1)+"%)"}</td></tr>`;
-    }).join("");
-    const tCol = h.total_pnl >= 0 ? "color:var(--good)" : "color:var(--critical)";
-    // Honest freshness stamp — these prices are from the last scan, NOT live.
-    let fresh = "";
-    const gen = st && st.generated_at ? new Date(st.generated_at) : null;
-    if (gen) {
-      const mins = Math.round((Date.now() - gen) / 60000);
-      const ageStr = mins < 60 ? `${mins} min ago` : `${Math.round(mins / 60)}h ago`;
-      const hhmm = gen.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short" });
-      const stale = mins > 90;
-      fresh = `<div style="font-size:12px;margin-top:4px;${stale ? "color:var(--critical);font-weight:600" : "color:var(--ink-muted)"}">`
-        + `${stale ? "⚠️ " : ""}Prices captured ${hhmm} IST (${ageStr}) — snapshot from the last scan, <b>not live</b>. `
-        + `${stale ? "Market has likely moved; check Groww for current P&L." : "Refreshes each scan."}</div>`;
-    }
-    parts.push(`<div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">ETF holdings (real money)</div>
-      <table><thead><tr><th>ETF</th><th>Qty</th><th>Buy</th><th>Now</th><th>Value</th><th>P&L</th></tr></thead><tbody>${hr}</tbody></table>
-      <div style="margin-top:8px;font-size:14px">Invested <b>${inr(h.total_cost)}</b> · now <b>${inr(h.total_value)}</b> · <b style="${tCol}">${inr(h.total_pnl)} (${fmt(h.total_pnl_pct,1)}%)</b></div>
-      ${fresh}`);
+    parts.push(`<div id="holdings-block">${holdingsHtml(h, st && st.generated_at, null)}</div>`);
   } else {
     parts.push(`<p class="muted" style="font-size:13px">No ETF holdings logged yet.</p>`);
   }
@@ -971,6 +1008,7 @@ function renderPositions(s, st) {
     </div>`);
   el("positions").innerHTML = parts.join('<hr style="border:none;border-top:1px solid var(--border);margin:14px 0">');
   wireLogForm();
+  if (h && h.rows && h.rows.length) refreshLivePnl(h);  // upgrade snapshot → live quotes
 }
 
 function wireLogForm() {
