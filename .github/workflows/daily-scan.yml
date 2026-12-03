@@ -1,12 +1,13 @@
 name: daily-scan
 
-# Three reliable daily slots (Mon–Fri). GitHub's cron scheduler is best-effort
-# and drops queued runs when too many entries pile up — keep it lean.
-# Morning: Yahoo VIX/spot/dip-buy; Evening: full scan with fresh NSE bhavcopy.
-# Use the dashboard "▶ Run scan now" button for ad-hoc intraday checks.
+# Market-hours refreshes (so holdings P&L / signals don't freeze mid-session) plus
+# two evening slots for the bhavcopy option scan. GitHub cron is best-effort and
+# may skip under load — the dashboard "▶ Run scan now" button forces one anytime.
 on:
   schedule:
-    - cron: "30 3 * * 1-5"    # 09:00 IST — market open, intraday signals
+    - cron: "45 3 * * 1-5"    # 09:15 IST — open
+    - cron: "45 6 * * 1-5"    # 12:15 IST — midday
+    - cron: "45 9 * * 1-5"    # 15:15 IST — near close
     - cron: "15 13 * * 1-5"   # 18:45 IST — evening (fresh bhavcopy + options)
     - cron: "0 15 * * 1-5"    # 20:30 IST — evening backup
   workflow_dispatch:

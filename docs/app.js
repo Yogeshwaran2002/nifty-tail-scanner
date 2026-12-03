@@ -918,9 +918,22 @@ function renderPositions(s, st) {
       return `<tr><td>${x.symbol}</td><td>${x.units}</td><td>${inr(x.buy_price)}</td><td>${x.now===null?"n/a":inr(x.now)}</td><td>${x.value===null?"n/a":inr(x.value)}</td><td style="${col}">${x.pnl===null?"n/a":inr(x.pnl)+" ("+fmt(x.pnl_pct,1)+"%)"}</td></tr>`;
     }).join("");
     const tCol = h.total_pnl >= 0 ? "color:var(--good)" : "color:var(--critical)";
+    // Honest freshness stamp — these prices are from the last scan, NOT live.
+    let fresh = "";
+    const gen = st && st.generated_at ? new Date(st.generated_at) : null;
+    if (gen) {
+      const mins = Math.round((Date.now() - gen) / 60000);
+      const ageStr = mins < 60 ? `${mins} min ago` : `${Math.round(mins / 60)}h ago`;
+      const hhmm = gen.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short" });
+      const stale = mins > 90;
+      fresh = `<div style="font-size:12px;margin-top:4px;${stale ? "color:var(--critical);font-weight:600" : "color:var(--ink-muted)"}">`
+        + `${stale ? "⚠️ " : ""}Prices captured ${hhmm} IST (${ageStr}) — snapshot from the last scan, <b>not live</b>. `
+        + `${stale ? "Market has likely moved; check Groww for current P&L." : "Refreshes each scan."}</div>`;
+    }
     parts.push(`<div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">ETF holdings (real money)</div>
       <table><thead><tr><th>ETF</th><th>Qty</th><th>Buy</th><th>Now</th><th>Value</th><th>P&L</th></tr></thead><tbody>${hr}</tbody></table>
-      <div style="margin-top:8px;font-size:14px">Invested <b>${inr(h.total_cost)}</b> · now <b>${inr(h.total_value)}</b> · <b style="${tCol}">${inr(h.total_pnl)} (${fmt(h.total_pnl_pct,1)}%)</b></div>`);
+      <div style="margin-top:8px;font-size:14px">Invested <b>${inr(h.total_cost)}</b> · now <b>${inr(h.total_value)}</b> · <b style="${tCol}">${inr(h.total_pnl)} (${fmt(h.total_pnl_pct,1)}%)</b></div>
+      ${fresh}`);
   } else {
     parts.push(`<p class="muted" style="font-size:13px">No ETF holdings logged yet.</p>`);
   }
