@@ -490,6 +490,8 @@ def long_debit_spread(puts, calls, spot, today, lot, cfg, ml_direction=None):
         return {"fired": False, "reasons": ["no monthly expiry in 20–45 DTE window"]}
     dte = (exp - today).days
 
+    min_rr = cfg.get("credit_spread", {}).get("min_rr_debit", 0.25)
+
     def vertical(legs, long_strike, short_strike, kind):
         lo = min(legs, key=lambda x: abs(x["strike"] - long_strike)) if legs else None
         so = min(legs, key=lambda x: abs(x["strike"] - short_strike)) if legs else None
@@ -499,11 +501,17 @@ def long_debit_spread(puts, calls, spot, today, lot, cfg, ml_direction=None):
         if debit <= 0:
             return None
         max_profit = (abs(lo["strike"] - so["strike"]) * lot) - debit
+        # Debit must be less than the spread width — otherwise the trade can never profit
+        if max_profit <= 0:
+            return None
+        rr = round(max_profit / debit, 2)
+        if rr < min_rr:
+            return None
         return {"kind": kind, "expiry": exp.isoformat(), "dte": dte,
                 "long_strike": lo["strike"], "short_strike": so["strike"],
                 "cost_debit": round(debit, 0), "max_loss": round(debit, 0),
                 "max_profit": round(max_profit, 0),
-                "rr": round(max_profit / debit, 2) if debit else None}
+                "rr": rr}
 
     atm = round(spot / 50) * 50
     bull = vertical(calls, atm, atm + width, "bull_call")       # profits if up
@@ -514,11 +522,13 @@ def long_debit_spread(puts, calls, spot, today, lot, cfg, ml_direction=None):
     elif ml_direction == "down" and bear:
         pick = bear
     chosen = pick or bull or bear
+    cap = cfg.get("sizing", {}).get("capital", 20000)
+    feasible = chosen is not None and chosen["cost_debit"] <= cap
     return {
-        "fired": chosen is not None,
+        "fired": chosen is not None and feasible,
         "chosen": chosen, "bull_call": bull, "bear_put": bear,
         "ml_direction": ml_direction,
-        "feasible": (chosen is not None and chosen["cost_debit"] <= cfg.get("sizing", {}).get("capital", 20000)),
+        "feasible": feasible,
         "note": "Debit spread: cost = max loss, fundable at ₹20k. Direction set by the "
                 "AI lean when present. EOD prices — confirm live spread in the broker.",
     }
