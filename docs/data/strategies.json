@@ -1,39 +1,39 @@
 {
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T16:59:04.794404Z",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T13:50:13.533980Z",
   "market_state": {
     "ok": true,
-    "curr": 25648,
-    "rsi14": 61.4,
+    "curr": 25699,
+    "rsi14": 62.0,
     "regime": "uptrend",
-    "sma50": 23868,
-    "sma200": 24005,
+    "sma50": 23914,
+    "sma200": 24004,
     "above_sma50": true,
     "above_sma200": true,
-    "from_high_pct": -2.6,
-    "ret10d_pct": 0.5,
-    "ret20d_pct": 7.0,
+    "from_high_pct": -2.4,
+    "ret10d_pct": -0.4,
+    "ret20d_pct": 4.7,
     "vix_divergence": false,
-    "vix_pct": 62,
+    "vix_pct": 60,
     "action": "HOLD ETFs \u2014 uptrend intact, above SMA50"
   },
   "dip_buy": {
     "fired": false,
     "trigger": null,
-    "drop_pct": -1.9,
+    "drop_pct": -1.7,
     "high_nd": 26151,
-    "curr": 25648,
-    "sma50": 23868,
+    "curr": 25699,
+    "sma50": 23914,
     "in_uptrend": true,
-    "rsi14": 61.4,
+    "rsi14": 62.0,
     "high_conviction": false,
     "etf_symbol": "NIFTYBEES",
-    "etf_price": 292.68,
+    "etf_price": 293.94,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2926.8,
+    "cost": 2939.4,
     "reasons": [
-      "no dip: drop -1.9% vs -3.0% threshold; RSI 61.4 above oversold 35"
+      "no dip: drop -1.7% vs -3.0% threshold; RSI 62.0 above oversold 35"
     ],
     "note": "Buy NIFTYBEES when NIFTY dips \u22653.0% from 10-day high (uptrend) or RSI < 35 (oversold). Exit when NIFTY recovers to entry + 3% or after 15 trading days. Not advice."
   },
@@ -64,101 +64,101 @@
     "ranked": [
       {
         "symbol": "PHARMABEES",
-        "last": 30.68,
-        "ret_3m_pct": 11.16,
-        "ret_6m_pct": 24.36,
-        "momentum_pct": 17.759999999999998,
-        "sma200": 25.86,
+        "last": 30.79,
+        "ret_3m_pct": 11.84,
+        "ret_6m_pct": 24.35,
+        "momentum_pct": 18.095,
+        "sma200": 25.9,
         "trend": "up",
         "vol_pct": 17.0
       },
       {
         "symbol": "BANKBEES",
-        "last": 653.88,
-        "ret_3m_pct": 9.79,
-        "ret_6m_pct": 17.62,
-        "momentum_pct": 13.705,
-        "sma200": 588.36,
+        "last": 665.97,
+        "ret_3m_pct": 12.16,
+        "ret_6m_pct": 18.99,
+        "momentum_pct": 15.575,
+        "sma200": 588.56,
         "trend": "up",
-        "vol_pct": 18.0
+        "vol_pct": 18.4
       },
       {
         "symbol": "PSUBNKBEES",
-        "last": 105.01,
-        "ret_3m_pct": 10.34,
-        "ret_6m_pct": 16.54,
-        "momentum_pct": 13.44,
-        "sma200": 95.93,
+        "last": 107.39,
+        "ret_3m_pct": 13.46,
+        "ret_6m_pct": 17.21,
+        "momentum_pct": 15.335,
+        "sma200": 95.95,
         "trend": "up",
-        "vol_pct": 21.6
+        "vol_pct": 22.0
       },
       {
         "symbol": "NIFTYBEES",
-        "last": 292.68,
-        "ret_3m_pct": 6.48,
-        "ret_6m_pct": 10.02,
-        "momentum_pct": 8.25,
+        "last": 293.94,
+        "ret_3m_pct": 7.57,
+        "ret_6m_pct": 10.69,
+        "momentum_pct": 9.129999999999999,
         "sma200": 272.85,
         "trend": "up",
-        "vol_pct": 14.7
+        "vol_pct": 14.8
+      },
+      {
+        "symbol": "ITBEES",
+        "last": 36.65,
+        "ret_3m_pct": 5.35,
+        "ret_6m_pct": 12.29,
+        "momentum_pct": 8.82,
+        "sma200": 33.29,
+        "trend": "up",
+        "vol_pct": 26.6
       },
       {
         "symbol": "CONSUMBEES",
-        "last": 136.09,
-        "ret_3m_pct": 3.25,
-        "ret_6m_pct": 9.49,
-        "momentum_pct": 6.37,
-        "sma200": 127.86,
+        "last": 136.05,
+        "ret_3m_pct": 3.5,
+        "ret_6m_pct": 9.82,
+        "momentum_pct": 6.66,
+        "sma200": 127.88,
         "trend": "up",
         "vol_pct": 16.1
       },
       {
-        "symbol": "ITBEES",
-        "last": 36.0,
-        "ret_3m_pct": 4.9,
-        "ret_6m_pct": 4.26,
-        "momentum_pct": 4.58,
-        "sma200": 33.3,
-        "trend": "up",
-        "vol_pct": 26.4
-      },
-      {
-        "symbol": "INFRABEES",
-        "last": 977.41,
-        "ret_3m_pct": 2.54,
-        "ret_6m_pct": 2.48,
-        "momentum_pct": 2.51,
-        "sma200": 953.05,
-        "trend": "up",
-        "vol_pct": 16.5
-      },
-      {
         "symbol": "JUNIORBEES",
-        "last": 792.71,
-        "ret_3m_pct": -0.14,
-        "ret_6m_pct": 4.67,
-        "momentum_pct": 2.265,
-        "sma200": 760.56,
+        "last": 794.12,
+        "ret_3m_pct": 0.75,
+        "ret_6m_pct": 5.35,
+        "momentum_pct": 3.05,
+        "sma200": 760.77,
         "trend": "up",
         "vol_pct": 16.4
       },
       {
+        "symbol": "INFRABEES",
+        "last": 977.55,
+        "ret_3m_pct": 2.86,
+        "ret_6m_pct": 2.52,
+        "momentum_pct": 2.69,
+        "sma200": 952.97,
+        "trend": "up",
+        "vol_pct": 16.5
+      },
+      {
         "symbol": "MON100",
-        "last": 298.72,
-        "ret_3m_pct": -10.08,
-        "ret_6m_pct": -11.46,
-        "momentum_pct": -10.77,
-        "sma200": 300.48,
+        "last": 297.99,
+        "ret_3m_pct": -9.51,
+        "ret_6m_pct": -12.19,
+        "momentum_pct": -10.85,
+        "sma200": 300.81,
         "trend": "down",
         "vol_pct": 27.0
       },
       {
         "symbol": "GOLDBEES",
-        "last": 103.63,
-        "ret_3m_pct": -18.61,
-        "ret_6m_pct": -19.46,
-        "momentum_pct": -19.035,
-        "sma200": 122.09,
+        "last": 102.56,
+        "ret_3m_pct": -18.17,
+        "ret_6m_pct": -19.65,
+        "momentum_pct": -18.91,
+        "sma200": 121.96,
         "trend": "down",
         "vol_pct": 20.5
       }
@@ -166,32 +166,32 @@
     "trade_plan": [
       {
         "symbol": "PHARMABEES",
-        "price": 30.68,
-        "units": 71,
-        "cost": 2178.28,
-        "weight_pct": 36.6,
+        "price": 30.79,
+        "units": 72,
+        "cost": 2216.88,
+        "weight_pct": 37.1,
         "vol_pct": 17.0,
-        "stop_price": 27.0,
+        "stop_price": 27.1,
         "cash": false
       },
       {
         "symbol": "BANKBEES",
-        "price": 653.88,
+        "price": 665.97,
         "units": 3,
-        "cost": 1961.64,
-        "weight_pct": 34.6,
-        "vol_pct": 18.0,
-        "stop_price": 575.41,
+        "cost": 1997.91,
+        "weight_pct": 34.3,
+        "vol_pct": 18.4,
+        "stop_price": 586.05,
         "cash": false
       },
       {
         "symbol": "PSUBNKBEES",
-        "price": 105.01,
+        "price": 107.39,
         "units": 16,
-        "cost": 1680.16,
-        "weight_pct": 28.8,
-        "vol_pct": 21.6,
-        "stop_price": 92.41,
+        "cost": 1718.24,
+        "weight_pct": 28.7,
+        "vol_pct": 22.0,
+        "stop_price": 94.5,
         "cash": false
       }
     ],
@@ -200,54 +200,21 @@
     "holdings": {
       "rows": [
         {
-          "symbol": "PSUBNKBEES",
-          "units": 1,
-          "buy_price": 107.0,
-          "now": 105.01,
-          "cost": 107.0,
-          "value": 105.01,
-          "pnl": -1.99,
-          "pnl_pct": -1.86,
-          "buy_date": "2026-11-25"
-        },
-        {
-          "symbol": "BANKBEES",
-          "units": 1,
-          "buy_price": 662.0,
-          "now": 653.88,
-          "cost": 662.0,
-          "value": 653.88,
-          "pnl": -8.12,
-          "pnl_pct": -1.23,
-          "buy_date": "2026-11-25"
-        },
-        {
           "symbol": "PHARMABEES",
           "units": 7,
           "buy_price": 29.86,
-          "now": 30.68,
+          "now": 30.79,
           "cost": 209.02,
-          "value": 214.76,
-          "pnl": 5.74,
-          "pnl_pct": 2.75,
+          "value": 215.53,
+          "pnl": 6.51,
+          "pnl_pct": 3.11,
           "buy_date": "2026-11-25"
-        },
-        {
-          "symbol": "NIFTYBEES",
-          "units": 10.0,
-          "buy_price": 294.55,
-          "now": 292.68,
-          "cost": 2945.5,
-          "value": 2926.8,
-          "pnl": -18.7,
-          "pnl_pct": -0.63,
-          "buy_date": "2026-11-30"
         }
       ],
-      "total_cost": 3923.52,
-      "total_value": 3900.45,
-      "total_pnl": -23.07,
-      "total_pnl_pct": -0.59,
+      "total_cost": 209.02,
+      "total_value": 215.53,
+      "total_pnl": 6.51,
+      "total_pnl_pct": 3.11,
       "note": "REAL money (not paper). Buy prices approximate \u2014 sum to ~\u20b9978. Correct with exact Groww fills if needed."
     },
     "rules": {
@@ -265,305 +232,307 @@
   "credit_spread": {
     "fired": false,
     "expiry": "2026-12-29",
-    "dte": 26,
-    "short_strike": 25050.0,
-    "long_strike": 24950.0,
-    "short_premium": 128.45,
-    "long_premium": 108.65,
-    "short_delta": -0.227,
+    "dte": 25,
+    "short_strike": 25100.0,
+    "long_strike": 25000.0,
+    "short_premium": 119.05,
+    "long_premium": 101.45,
+    "short_delta": -0.22,
     "width": 100.0,
-    "credit": 19.8,
-    "max_profit": 1287.0,
-    "max_loss": 5213.0,
-    "capital_at_risk": 5213.0,
-    "breakeven": 25030.2,
-    "prob_profit_pct": 77.3,
-    "vrp": -2.4090455629356438,
-    "iv_rv_ratio": 0.846,
+    "credit": 17.6,
+    "max_profit": 1144.0,
+    "max_loss": 5356.0,
+    "capital_at_risk": 5356.0,
+    "breakeven": 25082.4,
+    "prob_profit_pct": 78.0,
+    "vrp": -3.2640539446339547,
+    "iv_rv_ratio": 0.794,
     "gates": [
       {
         "name": "vrp",
         "passed": false,
-        "value": -2.4090455629356438,
+        "value": -3.2640539446339547,
         "threshold": 2.0,
         "detail": "Only sell when options are genuinely rich (ATM IV \u2212 realized vol)"
       },
       {
         "name": "iv_rv_ratio",
         "passed": false,
-        "value": 0.8464259892825451,
+        "value": 0.7938822279655865,
         "threshold": 1.1,
         "detail": "Options must be rich vs realized to collect premium"
       },
       {
         "name": "credit_to_width",
-        "passed": true,
-        "value": 0.198,
+        "passed": false,
+        "value": 0.176,
         "threshold": 0.18,
         "detail": "Reward/risk floor: credit \u00f7 width"
       },
       {
         "name": "short_liquidity",
         "passed": true,
-        "value": 93535.0,
+        "value": 1191190.0,
         "threshold": 500,
         "detail": "Short leg must be liquid"
       },
       {
         "name": "dte",
         "passed": true,
-        "value": 26,
+        "value": 25,
         "threshold": 45,
         "detail": "Days-to-expiry window"
       },
       {
         "name": "positive_credit",
         "passed": true,
-        "value": 19.8,
+        "value": 17.6,
         "threshold": 0,
         "detail": "Spread must take in net credit"
       }
     ],
     "reasons": [
-      "vrp: -2.41 vs 2.0",
-      "iv_rv_ratio: 0.85 vs 1.1"
+      "vrp: -3.26 vs 2.0",
+      "iv_rv_ratio: 0.79 vs 1.1",
+      "credit_to_width: 0.18 vs 0.18"
     ]
   },
   "iron_condor": {
     "fired": false,
     "expiry": "2026-12-29",
-    "dte": 26,
-    "short_put": 24950.0,
-    "long_put": 24850.0,
-    "short_call": 26550.0,
-    "long_call": 26650.0,
-    "credit": 35.05,
-    "max_profit": 2278.25,
-    "max_loss": 4221.75,
-    "capital_at_risk": 4221.75,
-    "lower_breakeven": 24914.95,
-    "upper_breakeven": 26585.05,
-    "prob_profit_pct": 59.5,
-    "vrp": -2.4090455629356438,
+    "dte": 25,
+    "short_put": 25050.0,
+    "long_put": 24950.0,
+    "short_call": 26600.0,
+    "long_call": 26700.0,
+    "credit": 36.85,
+    "max_profit": 2395.25,
+    "max_loss": 4104.75,
+    "capital_at_risk": 4104.75,
+    "lower_breakeven": 25013.15,
+    "upper_breakeven": 26636.85,
+    "prob_profit_pct": 59.1,
+    "vrp": -3.2640539446339547,
     "gates": [
       {
         "name": "vrp",
         "passed": false,
-        "value": -2.4090455629356438,
+        "value": -3.2640539446339547,
         "threshold": 1.5,
         "detail": "Only sell when options are genuinely rich"
       },
       {
         "name": "credit_to_width",
         "passed": true,
-        "value": 0.35,
+        "value": 0.369,
         "threshold": 0.18,
         "detail": "Reward/risk floor: credit \u00f7 wing width"
       },
       {
         "name": "put_liquidity",
         "passed": true,
-        "value": 104780.0,
+        "value": 86060.0,
         "threshold": 500,
         "detail": "Short put must be liquid"
       },
       {
         "name": "call_liquidity",
         "passed": true,
-        "value": 68445.0,
+        "value": 612365.0,
         "threshold": 500,
         "detail": "Short call must be liquid"
       },
       {
         "name": "dte",
         "passed": true,
-        "value": 26,
+        "value": 25,
         "threshold": 45,
         "detail": "Days-to-expiry window"
       },
       {
         "name": "positive_credit",
         "passed": true,
-        "value": 35.05,
+        "value": 36.85,
         "threshold": 0,
         "detail": "Must take in net credit"
       }
     ],
     "reasons": [
-      "vrp: -2.41 vs 1.5"
+      "vrp: -3.26 vs 1.5"
     ]
   },
   "calendar": {
     "fired": false,
     "front_expiry": "2026-12-29",
     "next_expiry": "2027-01-05",
-    "front_dte": 26,
-    "next_dte": 33,
-    "front_atm_iv": 0.1328,
-    "next_atm_iv": 0.1331,
-    "term_spread_pts": -0.03,
+    "front_dte": 25,
+    "next_dte": 32,
+    "front_atm_iv": 0.1257,
+    "next_atm_iv": 0.1284,
+    "term_spread_pts": -0.26,
     "threshold_pts": 1.5,
-    "atm_strike": 25650.0,
-    "est_debit_per_lot": 2239.25,
+    "atm_strike": 25700.0,
+    "est_debit_per_lot": 2583.75,
     "reasons": [
-      "term_spread -0.03 < 1.5 pts (front not rich enough)"
+      "term_spread -0.26 < 1.5 pts (front not rich enough)"
     ]
   },
   "banknifty": {
-    "spot": 63275.7,
+    "spot": 64118.75,
     "lot": 35,
-    "rv": 0.19446094507419276,
+    "rv": 0.202169608123276,
     "credit_spread": {
       "fired": false,
       "expiry": "2026-12-29",
-      "dte": 26,
-      "short_strike": 61300.0,
-      "long_strike": 61000.0,
-      "short_premium": 371.45,
-      "long_premium": 316.9,
-      "short_delta": -0.216,
+      "dte": 25,
+      "short_strike": 62300.0,
+      "long_strike": 62000.0,
+      "short_premium": 372.15,
+      "long_premium": 319.4,
+      "short_delta": -0.224,
       "width": 300.0,
-      "credit": 54.55,
-      "max_profit": 1909.25,
-      "max_loss": 8590.75,
-      "capital_at_risk": 8590.75,
-      "breakeven": 61245.45,
-      "prob_profit_pct": 78.4,
-      "vrp": -3.1073437836931617,
-      "iv_rv_ratio": 0.84,
+      "credit": 52.75,
+      "max_profit": 1846.25,
+      "max_loss": 8653.75,
+      "capital_at_risk": 8653.75,
+      "breakeven": 62247.25,
+      "prob_profit_pct": 77.6,
+      "vrp": -5.042458997885846,
+      "iv_rv_ratio": 0.751,
       "gates": [
         {
           "name": "vrp",
           "passed": false,
-          "value": -3.1073437836931617,
+          "value": -5.042458997885846,
           "threshold": 2.0,
           "detail": "Only sell when options are genuinely rich (ATM IV \u2212 realized vol)"
         },
         {
           "name": "iv_rv_ratio",
           "passed": false,
-          "value": 0.8402073083359943,
+          "value": 0.7505827386868589,
           "threshold": 1.1,
           "detail": "Options must be rich vs realized to collect premium"
         },
         {
           "name": "credit_to_width",
-          "passed": true,
-          "value": 0.182,
+          "passed": false,
+          "value": 0.176,
           "threshold": 0.18,
           "detail": "Reward/risk floor: credit \u00f7 width"
         },
         {
           "name": "short_liquidity",
           "passed": true,
-          "value": 24360.0,
+          "value": 31110.0,
           "threshold": 500,
           "detail": "Short leg must be liquid"
         },
         {
           "name": "dte",
           "passed": true,
-          "value": 26,
+          "value": 25,
           "threshold": 45,
           "detail": "Days-to-expiry window"
         },
         {
           "name": "positive_credit",
           "passed": true,
-          "value": 54.55,
+          "value": 52.75,
           "threshold": 0,
           "detail": "Spread must take in net credit"
         }
       ],
       "reasons": [
-        "vrp: -3.11 vs 2.0",
-        "iv_rv_ratio: 0.84 vs 1.1"
+        "vrp: -5.04 vs 2.0",
+        "iv_rv_ratio: 0.75 vs 1.1",
+        "credit_to_width: 0.18 vs 0.18"
       ]
     },
     "iron_condor": {
       "fired": false,
       "expiry": "2026-12-29",
-      "dte": 26,
-      "short_put": 61100.0,
-      "long_put": 60800.0,
-      "short_call": 66000.0,
-      "long_call": 66300.0,
-      "credit": 98.55,
-      "max_profit": 3449.25,
-      "max_loss": 7050.75,
-      "capital_at_risk": 7050.75,
-      "lower_breakeven": 61001.45,
-      "upper_breakeven": 66098.55,
-      "prob_profit_pct": 60.4,
-      "vrp": -3.1073437836931617,
+      "dte": 25,
+      "short_put": 62000.0,
+      "long_put": 61700.0,
+      "short_call": 66900.0,
+      "long_call": 67200.0,
+      "credit": 98.2,
+      "max_profit": 3437.0,
+      "max_loss": 7063.0,
+      "capital_at_risk": 7063.0,
+      "lower_breakeven": 61901.8,
+      "upper_breakeven": 66998.2,
+      "prob_profit_pct": 60.8,
+      "vrp": -5.042458997885846,
       "gates": [
         {
           "name": "vrp",
           "passed": false,
-          "value": -3.1073437836931617,
+          "value": -5.042458997885846,
           "threshold": 1.5,
           "detail": "Only sell when options are genuinely rich"
         },
         {
           "name": "credit_to_width",
           "passed": true,
-          "value": 0.329,
+          "value": 0.327,
           "threshold": 0.18,
           "detail": "Reward/risk floor: credit \u00f7 wing width"
         },
         {
           "name": "put_liquidity",
           "passed": true,
-          "value": 26370.0,
+          "value": 722220.0,
           "threshold": 500,
           "detail": "Short put must be liquid"
         },
         {
           "name": "call_liquidity",
           "passed": true,
-          "value": 1697910.0,
+          "value": 33180.0,
           "threshold": 500,
           "detail": "Short call must be liquid"
         },
         {
           "name": "dte",
           "passed": true,
-          "value": 26,
+          "value": 25,
           "threshold": 45,
           "detail": "Days-to-expiry window"
         },
         {
           "name": "positive_credit",
           "passed": true,
-          "value": 98.55,
+          "value": 98.2,
           "threshold": 0,
           "detail": "Must take in net credit"
         }
       ],
       "reasons": [
-        "vrp: -3.11 vs 1.5"
+        "vrp: -5.04 vs 1.5"
       ]
     }
   },
   "turn_of_month": {
-    "fired": true,
+    "fired": false,
     "etf": "NIFTYBEES",
-    "etf_price": 292.68,
+    "etf_price": 293.94,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2926.8,
+    "cost": 2939.4,
     "window": "last 1 + first 3 trading days of the month",
-    "in_market_pct": 19.8,
+    "in_market_pct": 20.0,
     "next_window_start": "2026-12-31",
     "backtest": {
       "days": 494,
       "tom": {
-        "total_return_pct": 12.2,
+        "total_return_pct": 12.1,
         "cagr_pct": 6.0,
         "max_drawdown_pct": -3.4
       },
       "buyhold": {
-        "total_return_pct": 4.9,
+        "total_return_pct": 5.0,
         "cagr_pct": 2.5,
         "max_drawdown_pct": -15.6
       },
@@ -574,764 +543,736 @@
         },
         {
           "i": 3,
-          "equity": 1.009
+          "equity": 1.0062
         },
         {
           "i": 6,
-          "equity": 1.009
+          "equity": 1.0062
         },
         {
           "i": 9,
-          "equity": 1.009
+          "equity": 1.0062
         },
         {
           "i": 12,
-          "equity": 1.009
+          "equity": 1.0062
         },
         {
           "i": 15,
-          "equity": 1.009
+          "equity": 1.0062
         },
         {
           "i": 18,
-          "equity": 1.009
+          "equity": 1.0062
         },
         {
           "i": 21,
-          "equity": 1.0322
+          "equity": 1.0215
         },
         {
           "i": 24,
-          "equity": 1.0078
+          "equity": 1.005
         },
         {
           "i": 27,
-          "equity": 1.0078
+          "equity": 1.005
         },
         {
           "i": 30,
-          "equity": 1.0078
+          "equity": 1.005
         },
         {
           "i": 33,
-          "equity": 1.0078
+          "equity": 1.005
         },
         {
           "i": 36,
-          "equity": 1.0078
+          "equity": 1.005
         },
         {
           "i": 39,
-          "equity": 1.0078
+          "equity": 1.005
         },
         {
           "i": 42,
-          "equity": 1.0078
+          "equity": 1.0038
         },
         {
           "i": 45,
-          "equity": 1.0177
+          "equity": 1.013
         },
         {
           "i": 48,
-          "equity": 1.0159
+          "equity": 1.013
         },
         {
           "i": 51,
-          "equity": 1.0159
+          "equity": 1.013
         },
         {
           "i": 54,
-          "equity": 1.0159
+          "equity": 1.013
         },
         {
           "i": 57,
-          "equity": 1.0159
+          "equity": 1.013
         },
         {
           "i": 60,
-          "equity": 1.0159
+          "equity": 1.013
         },
         {
           "i": 63,
-          "equity": 1.0156
+          "equity": 1.0111
         },
         {
           "i": 66,
-          "equity": 1.0351
+          "equity": 1.0322
         },
         {
           "i": 69,
-          "equity": 1.0351
+          "equity": 1.0322
         },
         {
           "i": 72,
-          "equity": 1.0351
+          "equity": 1.0322
         },
         {
           "i": 75,
-          "equity": 1.0351
+          "equity": 1.0322
         },
         {
           "i": 78,
-          "equity": 1.0351
+          "equity": 1.0322
         },
         {
           "i": 81,
-          "equity": 1.0351
+          "equity": 1.0167
         },
         {
           "i": 84,
-          "equity": 1.0233
+          "equity": 1.0052
         },
         {
           "i": 87,
-          "equity": 1.0081
+          "equity": 1.0052
         },
         {
           "i": 90,
-          "equity": 1.0081
+          "equity": 1.0052
         },
         {
           "i": 93,
-          "equity": 1.0081
+          "equity": 1.0052
         },
         {
           "i": 96,
-          "equity": 1.0081
+          "equity": 1.0052
         },
         {
           "i": 99,
-          "equity": 1.0081
+          "equity": 1.0052
         },
         {
           "i": 102,
-          "equity": 1.0133
+          "equity": 1.0071
         },
         {
           "i": 105,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 108,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 111,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 114,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 117,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 120,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 123,
-          "equity": 1.0029
+          "equity": 1.0032
         },
         {
           "i": 126,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 129,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 132,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 135,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 138,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 141,
-          "equity": 1.0114
+          "equity": 1.0086
         },
         {
           "i": 144,
-          "equity": 1.0089
+          "equity": 1.0042
         },
         {
           "i": 147,
-          "equity": 1.0092
+          "equity": 1.0064
         },
         {
           "i": 150,
-          "equity": 1.0092
+          "equity": 1.0064
         },
         {
           "i": 153,
-          "equity": 1.0092
+          "equity": 1.0064
         },
         {
           "i": 156,
-          "equity": 1.0092
+          "equity": 1.0064
         },
         {
           "i": 159,
-          "equity": 1.0092
+          "equity": 1.0064
         },
         {
           "i": 162,
-          "equity": 1.0092
+          "equity": 1.0064
         },
         {
           "i": 165,
-          "equity": 1.0092
+          "equity": 0.9981
         },
         {
           "i": 168,
-          "equity": 1.0043
+          "equity": 0.9985
         },
         {
           "i": 171,
-          "equity": 1.0013
+          "equity": 0.9985
         },
         {
           "i": 174,
-          "equity": 1.0013
+          "equity": 0.9985
         },
         {
           "i": 177,
-          "equity": 1.0013
+          "equity": 0.9985
         },
         {
           "i": 180,
-          "equity": 1.0013
+          "equity": 0.9985
         },
         {
           "i": 183,
-          "equity": 1.0013
+          "equity": 0.9985
         },
         {
           "i": 186,
-          "equity": 1.0075
+          "equity": 1.0102
         },
         {
           "i": 189,
-          "equity": 1.0139
+          "equity": 1.011
         },
         {
           "i": 192,
-          "equity": 1.0139
+          "equity": 1.011
         },
         {
           "i": 195,
-          "equity": 1.0139
+          "equity": 1.011
         },
         {
           "i": 198,
-          "equity": 1.0139
+          "equity": 1.011
         },
         {
           "i": 201,
-          "equity": 1.0139
+          "equity": 1.011
         },
         {
           "i": 204,
-          "equity": 1.0139
+          "equity": 1.011
         },
         {
           "i": 207,
-          "equity": 1.0231
+          "equity": 1.0227
         },
         {
           "i": 210,
-          "equity": 1.0344
+          "equity": 1.0315
         },
         {
           "i": 213,
-          "equity": 1.0344
+          "equity": 1.0315
         },
         {
           "i": 216,
-          "equity": 1.0344
+          "equity": 1.0315
         },
         {
           "i": 219,
-          "equity": 1.0344
+          "equity": 1.0315
         },
         {
           "i": 222,
-          "equity": 1.0344
+          "equity": 1.0315
         },
         {
           "i": 225,
-          "equity": 1.0344
+          "equity": 1.0315
         },
         {
           "i": 228,
-          "equity": 1.036
+          "equity": 1.0265
         },
         {
           "i": 231,
-          "equity": 1.0251
+          "equity": 1.0222
         },
         {
           "i": 234,
-          "equity": 1.0251
+          "equity": 1.0222
         },
         {
           "i": 237,
-          "equity": 1.0251
+          "equity": 1.0222
         },
         {
           "i": 240,
-          "equity": 1.0251
+          "equity": 1.0222
         },
         {
           "i": 243,
-          "equity": 1.0251
+          "equity": 1.0222
         },
         {
           "i": 246,
-          "equity": 1.0251
+          "equity": 1.0212
         },
         {
           "i": 249,
-          "equity": 1.0166
+          "equity": 1.0156
         },
         {
           "i": 252,
-          "equity": 1.0185
+          "equity": 1.0156
         },
         {
           "i": 255,
-          "equity": 1.0185
+          "equity": 1.0156
         },
         {
           "i": 258,
-          "equity": 1.0185
+          "equity": 1.0156
         },
         {
           "i": 261,
-          "equity": 1.0185
+          "equity": 1.0156
         },
         {
           "i": 264,
-          "equity": 1.0185
+          "equity": 1.0156
         },
         {
           "i": 267,
-          "equity": 1.0185
+          "equity": 1.0156
         },
         {
           "i": 270,
-          "equity": 1.0262
+          "equity": 1.0203
         },
         {
           "i": 273,
-          "equity": 1.0204
+          "equity": 1.0175
         },
         {
           "i": 276,
-          "equity": 1.0204
+          "equity": 1.0175
         },
         {
           "i": 279,
-          "equity": 1.0204
+          "equity": 1.0175
         },
         {
           "i": 282,
-          "equity": 1.0204
+          "equity": 1.0175
         },
         {
           "i": 285,
-          "equity": 1.0204
+          "equity": 1.0175
         },
         {
           "i": 288,
-          "equity": 1.0204
+          "equity": 1.0082
         },
         {
           "i": 291,
-          "equity": 1.0388
+          "equity": 1.0305
         },
         {
           "i": 294,
-          "equity": 1.0334
+          "equity": 1.0305
         },
         {
           "i": 297,
-          "equity": 1.0334
+          "equity": 1.0305
         },
         {
           "i": 300,
-          "equity": 1.0334
+          "equity": 1.0305
         },
         {
           "i": 303,
-          "equity": 1.0334
+          "equity": 1.0305
         },
         {
           "i": 306,
-          "equity": 1.0334
+          "equity": 1.0305
         },
         {
           "i": 309,
-          "equity": 1.0205
+          "equity": 1.0019
         },
         {
           "i": 312,
-          "equity": 1.0035
+          "equity": 1.0007
         },
         {
           "i": 315,
-          "equity": 1.0035
+          "equity": 1.0007
         },
         {
           "i": 318,
-          "equity": 1.0035
+          "equity": 1.0007
         },
         {
           "i": 321,
-          "equity": 1.0035
+          "equity": 1.0007
         },
         {
           "i": 324,
-          "equity": 1.0035
+          "equity": 1.0007
         },
         {
           "i": 327,
-          "equity": 1.0035
+          "equity": 1.0163
         },
         {
           "i": 330,
-          "equity": 1.0321
+          "equity": 1.0362
         },
         {
           "i": 333,
-          "equity": 1.0391
+          "equity": 1.0362
         },
         {
           "i": 336,
-          "equity": 1.0391
+          "equity": 1.0362
         },
         {
           "i": 339,
-          "equity": 1.0391
+          "equity": 1.0362
         },
         {
           "i": 342,
-          "equity": 1.0391
+          "equity": 1.0362
         },
         {
           "i": 345,
-          "equity": 1.0391
+          "equity": 1.0362
         },
         {
           "i": 348,
-          "equity": 1.0444
+          "equity": 1.0377
         },
         {
           "i": 351,
-          "equity": 1.0534
+          "equity": 1.0504
         },
         {
           "i": 354,
-          "equity": 1.0534
+          "equity": 1.0504
         },
         {
           "i": 357,
-          "equity": 1.0534
+          "equity": 1.0504
         },
         {
           "i": 360,
-          "equity": 1.0534
+          "equity": 1.0504
         },
         {
           "i": 363,
-          "equity": 1.0534
+          "equity": 1.0504
         },
         {
           "i": 366,
-          "equity": 1.0534
+          "equity": 1.043
         },
         {
           "i": 369,
-          "equity": 1.047
+          "equity": 1.0446
         },
         {
           "i": 372,
-          "equity": 1.0475
+          "equity": 1.0446
         },
         {
           "i": 375,
-          "equity": 1.0475
+          "equity": 1.0446
         },
         {
           "i": 378,
-          "equity": 1.0475
+          "equity": 1.0446
         },
         {
           "i": 381,
-          "equity": 1.0475
+          "equity": 1.0446
         },
         {
           "i": 384,
-          "equity": 1.0475
+          "equity": 1.0446
         },
         {
           "i": 387,
-          "equity": 1.0475
+          "equity": 1.0507
         },
         {
           "i": 390,
-          "equity": 1.0653
+          "equity": 1.0693
         },
         {
           "i": 393,
-          "equity": 1.0723
+          "equity": 1.0693
         },
         {
           "i": 396,
-          "equity": 1.0723
+          "equity": 1.0693
         },
         {
           "i": 399,
-          "equity": 1.0723
+          "equity": 1.0693
         },
         {
           "i": 402,
-          "equity": 1.0723
+          "equity": 1.0693
         },
         {
           "i": 405,
-          "equity": 1.0723
+          "equity": 1.0693
         },
         {
           "i": 408,
-          "equity": 1.0723
+          "equity": 1.0693
         },
         {
           "i": 411,
-          "equity": 1.0894
+          "equity": 1.0794
         },
         {
           "i": 414,
-          "equity": 1.0834
+          "equity": 1.0803
         },
         {
           "i": 417,
-          "equity": 1.0834
+          "equity": 1.0803
         },
         {
           "i": 420,
-          "equity": 1.0834
+          "equity": 1.0803
         },
         {
           "i": 423,
-          "equity": 1.0834
+          "equity": 1.0803
         },
         {
           "i": 426,
-          "equity": 1.0834
+          "equity": 1.0803
         },
         {
           "i": 429,
-          "equity": 1.0834
+          "equity": 1.0803
         },
         {
           "i": 432,
-          "equity": 1.0823
+          "equity": 1.0729
         },
         {
           "i": 435,
-          "equity": 1.0751
+          "equity": 1.0721
         },
         {
           "i": 438,
-          "equity": 1.0751
+          "equity": 1.0721
         },
         {
           "i": 441,
-          "equity": 1.0751
+          "equity": 1.0721
         },
         {
           "i": 444,
-          "equity": 1.0751
+          "equity": 1.0721
         },
         {
           "i": 447,
-          "equity": 1.0751
+          "equity": 1.0721
         },
         {
           "i": 450,
-          "equity": 1.0751
+          "equity": 1.0721
         },
         {
           "i": 453,
-          "equity": 1.0657
+          "equity": 1.0691
         },
         {
           "i": 456,
-          "equity": 1.0743
+          "equity": 1.0713
         },
         {
           "i": 459,
-          "equity": 1.0743
+          "equity": 1.0713
         },
         {
           "i": 462,
-          "equity": 1.0743
+          "equity": 1.0713
         },
         {
           "i": 465,
-          "equity": 1.0743
+          "equity": 1.0713
         },
         {
           "i": 468,
-          "equity": 1.0743
+          "equity": 1.0713
         },
         {
           "i": 471,
-          "equity": 1.0743
+          "equity": 1.0713
         },
         {
           "i": 474,
-          "equity": 1.1096
+          "equity": 1.1135
         },
         {
           "i": 477,
-          "equity": 1.1435
+          "equity": 1.1402
         },
         {
           "i": 480,
-          "equity": 1.1435
+          "equity": 1.1402
         },
         {
           "i": 483,
-          "equity": 1.1435
+          "equity": 1.1402
         },
         {
           "i": 486,
-          "equity": 1.1435
+          "equity": 1.1402
         },
         {
           "i": 489,
-          "equity": 1.1435
+          "equity": 1.1402
         },
         {
           "i": 492,
-          "equity": 1.1322
+          "equity": 1.1193
         }
       ]
     },
     "note": "Hold the index ETF only in the window, cash otherwise. ToM is a documented global seasonal effect (Lakonishok & Smidt 1988); this backtest is PRICE-ONLY on real NIFTY (no assumed cash yield). On NIFTY, in-window days average ~+0.14%/day vs ~-0.02% out. \u26a0\ufe0f It trades ~24\u00d7/year \u2014 round-trip cost (brokerage \u22480.1% whichever-lower + 0.2% delivery STT + charges) is ~\u20b925-30/window, so on tiny capital (~\u20b96k) it's a ~5%/yr drag; works better with more capital. Verify exact charges on your Groww order screen. In market ~20% of days. In-sample 2y \u2014 a hypothesis, not a promise. Not advice.",
-    "reasons": []
+    "reasons": [
+      "outside the window; next starts 2026-12-31"
+    ]
   },
   "swing": {
     "ibs": {
       "fired": false,
-      "ibs": 0.494,
+      "ibs": 0.7,
       "above_sma200": true,
-      "action": "wait \u2014 IBS 0.49 (fires < 0.2 while above 200-SMA)",
+      "action": "wait \u2014 IBS 0.70 (fires < 0.2 while above 200-SMA)",
       "note": "Internal Bar Strength mean-reversion. Documented edge, DECAYED since ~2013 and weaker in strong uptrends \u2014 treat as a small tactical add, not a core bet."
     },
     "rsi2": {
       "fired": false,
-      "rsi2": 26.6,
+      "rsi2": 45.2,
       "above_sma200": true,
-      "action": "wait \u2014 RSI(2) 27 (fires < 10 above 200-SMA)",
+      "action": "wait \u2014 RSI(2) 45 (fires < 10 above 200-SMA)",
       "note": "Connors RSI-2 mean-reversion. Famous but heavily in-sample-mined; edge faded post-2010. Best as a FILTER/confirmation, not a standalone trigger."
     },
     "trend_regime": {
       "regime": "trending_up",
-      "adx": 47.3,
+      "adx": 46.0,
       "above_sma200": true,
-      "close": 25648.5,
-      "sma200": 24005.2,
+      "close": 25698.9,
+      "sma200": 24004.0,
       "action": "Trend UP (ADX strong, above 200-SMA) \u2014 momentum/ETF longs favoured; let winners run.",
       "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
     }
   },
   "long_debit_spread": {
-    "fired": true,
-    "chosen": {
-      "kind": "bear_put",
-      "expiry": "2026-12-29",
-      "dte": 26,
-      "long_strike": 25650.0,
-      "short_strike": 25550.0,
-      "cost_debit": 14908.0,
-      "max_loss": 14908.0,
-      "max_profit": -8408.0,
-      "rr": -0.56
-    },
-    "bull_call": {
-      "kind": "bull_call",
-      "expiry": "2026-12-29",
-      "dte": 26,
-      "long_strike": 25650.0,
-      "short_strike": 25750.0,
-      "cost_debit": 23774.0,
-      "max_loss": 23774.0,
-      "max_profit": -17274.0,
-      "rr": -0.73
-    },
-    "bear_put": {
-      "kind": "bear_put",
-      "expiry": "2026-12-29",
-      "dte": 26,
-      "long_strike": 25650.0,
-      "short_strike": 25550.0,
-      "cost_debit": 14908.0,
-      "max_loss": 14908.0,
-      "max_profit": -8408.0,
-      "rr": -0.56
-    },
-    "ml_direction": "down",
-    "feasible": true,
+    "fired": false,
+    "chosen": null,
+    "bull_call": null,
+    "bear_put": null,
+    "ml_direction": "up",
+    "feasible": false,
     "note": "Debit spread: cost = max loss, fundable at \u20b920k. Direction set by the AI lean when present. EOD prices \u2014 confirm live spread in the broker."
   },
   "iron_fly": {
     "fired": true,
     "expiry": "2026-12-29",
-    "short_strike": 25650,
+    "short_strike": 25700,
     "wings": [
-      25550,
-      25750
+      25600,
+      25800
     ],
-    "credit": 38682.0,
-    "max_loss": -32182.0,
+    "credit": 7774.0,
+    "max_loss": -1274.0,
     "margin_needed": 65000,
     "feasible": false,
     "badge": "signal-only",
     "note": "Iron fly = defined-risk ATM straddle sell. Needs ~\u20b965k margin \u2014 SIGNAL-ONLY at your capital. Shown for learning, not placement."
   },
   "chain_context": {
-    "pcr": 0.89,
-    "max_pain": 25800.0,
-    "spot": 25648.5,
+    "pcr": 0.99,
+    "max_pain": 25700.0,
+    "spot": 25698.9,
     "pcr_read": "neutral",
     "label": "FOLKLORE / CONTEXT ONLY \u2014 PCR & max-pain have no robust predictive edge (researched). A mood gauge, never a signal to act on."
   },
   "ml_engine": {
     "ok": true,
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-04",
     "horizon_days": 5,
-    "prob_up": 0.4913,
-    "direction": "down",
-    "lean_pct": 50.9,
+    "prob_up": 0.5058,
+    "direction": "up",
+    "lean_pct": 50.6,
     "confidence": "low",
     "per_model": {
-      "logit": 0.5105,
-      "gbm": 0.472
+      "logit": 0.5121,
+      "gbm": 0.4994
     },
-    "model_spread": 0.0385,
+    "model_spread": 0.0127,
     "n_train": 979,
     "backtest": {
       "accuracy": 0.5263,
@@ -1347,12 +1288,12 @@
       "n": 0
     },
     "sizing": {
-      "fraction": 0.0,
-      "rupees": 0.0,
-      "kelly_full": 0.0,
+      "fraction": 0.0017,
+      "rupees": 35.0,
+      "kelly_full": 0.0116,
       "capped_at": 0.25,
       "inputs": {
-        "prob_up": 0.4913,
+        "prob_up": 0.5058,
         "confidence": "low",
         "trust": 1.0,
         "payoff_ratio": 1.0
@@ -1360,17 +1301,17 @@
       "note": "Half-Kelly \u00d7 confidence \u00d7 live-trust, capped. Noisy edge \u21d2 small size by design."
     },
     "act": false,
-    "verdict": "Lean DOWN (50.9%), low confidence \u2014 hold cash / don't add longs; a down lean is a stay-out, not a short.",
+    "verdict": "Lean UP (50.6%) but low confidence / low trust \u2014 edge too thin to size; wait for a clearer read.",
     "note": "ML is a calibrated lean (~52\u201355% ceiling), not a prophecy. Size stays small by design; live-trust shrinks it if the model decays."
   },
   "notes": [
-    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 403), using bhavcopy."
+    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy."
   ],
   "etf_backtest": {
     "ok": false,
     "reason": "etf backtest error: name 'math' is not defined"
   },
   "chain_source": "bhavcopy",
-  "spot": 25648.5,
+  "spot": 25698.9,
   "disclaimer": "Educational / personal-research tool. NOT investment advice. SEBI FY26 data: ~87.7% of individual F&O traders lost money and option BUYERS lost the most. This strategy is option buying. Trade paper only until results earn trust, and never risk more than the loss budget. EOD data has no live bid-ask spread \u2014 always check the live spread in your broker app before placing any order.\n"
 }
