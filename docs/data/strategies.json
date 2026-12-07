@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T20:15:12.422644Z",
+  "generated_at": "2026-12-07T23:20:40.815793Z",
   "market_state": {
     "ok": true,
     "curr": 25699,
@@ -1319,7 +1319,7 @@
     "note": "ML is a calibrated lean (~52\u201355% ceiling), not a prophecy. Size stays small by design; live-trust shrinks it if the model decays."
   },
   "notes": [
-    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy."
+    "Live chain unavailable (Option chain JSON parse failed for NIFTY: Expecting value: line 2 column 1 (char 1)), using bhavcopy."
   ],
   "etf_backtest": {
     "ok": false,
