@@ -1,11 +1,11 @@
 {
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T14:55:25.664267Z",
+  "generated_at": "2026-12-08T19:05:58.969535Z",
   "fired": false,
   "spot": 25935.35,
   "vix": 14.432499885559082,
   "vix_percentile": 57.142857142857146,
-  "realized_vol": 0.141649779122481,
+  "realized_vol": 0.14666272202485042,
   "expiry": "2027-01-25",
   "candidates": [],
   "reasons": [
@@ -24,7 +24,7 @@
       "iv": 0.14640419954508546,
       "atm_iv": 0.12242191218473017,
       "skew": 2.398228736035529,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 15015.0,
       "volume": 16.0,
       "cost_per_lot": 5216.25,
@@ -49,7 +49,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -85,7 +85,7 @@
       "iv": 0.15445241650864477,
       "atm_iv": 0.12242191218473017,
       "skew": 3.2030504323914606,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 107185.0,
       "volume": 1396.0,
       "cost_per_lot": 3623.75,
@@ -110,7 +110,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -146,7 +146,7 @@
       "iv": 0.16129703487567604,
       "atm_iv": 0.12242191218473017,
       "skew": 3.8875122690945867,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 72085.0,
       "volume": 471.0,
       "cost_per_lot": 2245.75,
@@ -171,7 +171,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -207,7 +207,7 @@
       "iv": 0.16365660518482328,
       "atm_iv": 0.12242191218473017,
       "skew": 4.123469300009311,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 5720.0,
       "volume": 21.0,
       "cost_per_lot": 2210.0,
@@ -232,7 +232,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -268,7 +268,7 @@
       "iv": 0.16984431899897756,
       "atm_iv": 0.12242191218473017,
       "skew": 4.7422406814247395,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 23920.0,
       "volume": 139.0,
       "cost_per_lot": 2424.5,
@@ -293,7 +293,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -329,7 +329,7 @@
       "iv": 0.17567396507114172,
       "atm_iv": 0.12242191218473017,
       "skew": 5.325205288641155,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 4225.0,
       "volume": 0.0,
       "cost_per_lot": 2619.5,
@@ -354,7 +354,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -390,7 +390,7 @@
       "iv": 0.16975882529653613,
       "atm_iv": 0.12242191218473017,
       "skew": 4.733691311180596,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 589095.0,
       "volume": 6418.0,
       "cost_per_lot": 1732.25,
@@ -415,7 +415,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -451,7 +451,7 @@
       "iv": 0.15972791810557246,
       "atm_iv": 0.12242191218473017,
       "skew": 3.7306005920842296,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 1100710.0,
       "volume": 12870.0,
       "cost_per_lot": 3003.0,
@@ -476,7 +476,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -512,7 +512,7 @@
       "iv": 0.16914446270801126,
       "atm_iv": 0.12242191218473017,
       "skew": 4.672255052328109,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 27170.0,
       "volume": 187.0,
       "cost_per_lot": 2015.0,
@@ -537,7 +537,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -573,7 +573,7 @@
       "iv": 0.1475679476456717,
       "atm_iv": 0.12242191218473017,
       "skew": 2.514603546094152,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 5200.0,
       "volume": 45.0,
       "cost_per_lot": 4572.75,
@@ -598,7 +598,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -634,7 +634,7 @@
       "iv": 0.1913413286432624,
       "atm_iv": 0.12242191218473017,
       "skew": 6.8919416458532226,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 1235.0,
       "volume": 0.0,
       "cost_per_lot": 2483.0,
@@ -659,7 +659,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -695,7 +695,7 @@
       "iv": 0.15902469049431384,
       "atm_iv": 0.12242191218473017,
       "skew": 3.660277830958367,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 8125.0,
       "volume": 5.0,
       "cost_per_lot": 3198.0,
@@ -720,7 +720,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -756,7 +756,7 @@
       "iv": 0.17350657864473756,
       "atm_iv": 0.12242191218473017,
       "skew": 5.108466646000739,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 30355.0,
       "volume": 17.0,
       "cost_per_lot": 1638.0,
@@ -781,7 +781,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -817,7 +817,7 @@
       "iv": 0.156615220919624,
       "atm_iv": 0.12242191218473017,
       "skew": 3.4193308734893817,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 41990.0,
       "volume": 358.0,
       "cost_per_lot": 3256.5,
@@ -842,7 +842,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -878,7 +878,7 @@
       "iv": 0.148999985787645,
       "atm_iv": 0.12242191218473017,
       "skew": 2.657807360291484,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 741780.0,
       "volume": 12015.0,
       "cost_per_lot": 5118.75,
@@ -903,7 +903,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -939,7 +939,7 @@
       "iv": 0.14898449820298706,
       "atm_iv": 0.12242191218473017,
       "skew": 2.6562586018256895,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 5395.0,
       "volume": 13.0,
       "cost_per_lot": 4026.75,
@@ -964,7 +964,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1000,7 +1000,7 @@
       "iv": 0.1903682650260627,
       "atm_iv": 0.12242191218473017,
       "skew": 6.794635284133252,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 975.0,
       "volume": 0.0,
       "cost_per_lot": 2808.0,
@@ -1025,7 +1025,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1061,7 +1061,7 @@
       "iv": 0.16028675635270778,
       "atm_iv": 0.12242191218473017,
       "skew": 3.7864844167977614,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 29185.0,
       "volume": 470.0,
       "cost_per_lot": 2583.75,
@@ -1086,7 +1086,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1122,7 +1122,7 @@
       "iv": 0.1537396709710359,
       "atm_iv": 0.12242191218473017,
       "skew": 3.1317758786305743,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 69550.0,
       "volume": 1074.0,
       "cost_per_lot": 4179.5,
@@ -1147,7 +1147,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1183,7 +1183,7 @@
       "iv": 0.17250304276235395,
       "atm_iv": 0.12242191218473017,
       "skew": 5.008113057762379,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 3770.0,
       "volume": 24.0,
       "cost_per_lot": 2044.25,
@@ -1208,7 +1208,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1244,7 +1244,7 @@
       "iv": 0.14773725870344792,
       "atm_iv": 0.12242191218473017,
       "skew": 2.531534651871775,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 95940.0,
       "volume": 2176.0,
       "cost_per_lot": 5807.75,
@@ -1269,7 +1269,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1305,7 +1305,7 @@
       "iv": 0.16114975846931334,
       "atm_iv": 0.12242191218473017,
       "skew": 3.872784628458317,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 2015.0,
       "volume": 9.0,
       "cost_per_lot": 2434.25,
@@ -1330,7 +1330,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1366,7 +1366,7 @@
       "iv": 0.1599899684105069,
       "atm_iv": 0.12242191218473017,
       "skew": 3.756805622577672,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 2860.0,
       "volume": 28.0,
       "cost_per_lot": 2785.25,
@@ -1391,7 +1391,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1427,7 +1427,7 @@
       "iv": 0.1556441409798339,
       "atm_iv": 0.12242191218473017,
       "skew": 3.3222228795103725,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 3835.0,
       "volume": 14.0,
       "cost_per_lot": 3445.0,
@@ -1452,7 +1452,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1488,7 +1488,7 @@
       "iv": 0.15169381970986723,
       "atm_iv": 0.12242191218473017,
       "skew": 2.927190752513706,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 4030.0,
       "volume": 15.0,
       "cost_per_lot": 3662.75,
@@ -1513,7 +1513,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1549,7 +1549,7 @@
       "iv": 0.15083631228655578,
       "atm_iv": 0.12242191218473017,
       "skew": 2.841440010182561,
-      "iv_rv_ratio": 0.8642576991163186,
+      "iv_rv_ratio": 0.8347173057649039,
       "open_interest": 63180.0,
       "volume": 1230.0,
       "cost_per_lot": 4566.25,
@@ -1574,7 +1574,7 @@
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8642576991163186,
+          "value": 0.8347173057649039,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1605,7 +1605,7 @@
   ],
   "atm_iv": 0.12242191218473017,
   "atm_strike": 25950.0,
-  "vrp": -1.922786693775083,
+  "vrp": -2.424080984012025,
   "skew_curve": [
     {
       "strike": 20950.0,
