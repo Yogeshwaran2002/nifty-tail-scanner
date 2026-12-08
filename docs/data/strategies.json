@@ -1,9 +1,9 @@
 {
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T03:55:54.355327Z",
+  "generated_at": "2026-12-08T14:55:27.446157Z",
   "market_state": {
     "ok": true,
-    "curr": 25933,
+    "curr": 25935,
     "rsi14": 64.9,
     "regime": "uptrend",
     "sma50": 24016,
@@ -12,7 +12,7 @@
     "above_sma200": true,
     "from_high_pct": -1.5,
     "ret10d_pct": 0.4,
-    "ret20d_pct": 3.5,
+    "ret20d_pct": 3.6,
     "vix_divergence": false,
     "vix_pct": 56,
     "action": "HOLD ETFs \u2014 uptrend intact, above SMA50"
@@ -22,16 +22,16 @@
     "trigger": null,
     "drop_pct": -0.8,
     "high_nd": 26151,
-    "curr": 25933,
+    "curr": 25935,
     "sma50": 24016,
     "in_uptrend": true,
     "rsi14": 64.9,
     "high_conviction": false,
     "etf_symbol": "NIFTYBEES",
-    "etf_price": 295.85,
+    "etf_price": 296.29,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2958.5,
+    "cost": 2962.9,
     "reasons": [
       "no dip: drop -0.8% vs -3.0% threshold; RSI 64.9 above oversold 35"
     ],
@@ -58,140 +58,140 @@
     "in_cash_slots": 0,
     "hold": [
       "PHARMABEES",
-      "PSUBNKBEES",
-      "BANKBEES"
+      "ITBEES",
+      "PSUBNKBEES"
     ],
     "ranked": [
       {
         "symbol": "PHARMABEES",
-        "last": 31.16,
-        "ret_3m_pct": 13.85,
-        "ret_6m_pct": 25.14,
-        "momentum_pct": 19.495,
+        "last": 31.2,
+        "ret_3m_pct": 13.99,
+        "ret_6m_pct": 25.3,
+        "momentum_pct": 19.645,
         "sma200": 25.98,
         "trend": "up",
         "vol_pct": 17.0
       },
       {
-        "symbol": "PSUBNKBEES",
-        "last": 109.57,
-        "ret_3m_pct": 15.62,
-        "ret_6m_pct": 18.99,
-        "momentum_pct": 17.305,
-        "sma200": 95.99,
+        "symbol": "ITBEES",
+        "last": 38.63,
+        "ret_3m_pct": 12.66,
+        "ret_6m_pct": 19.78,
+        "momentum_pct": 16.22,
+        "sma200": 33.3,
         "trend": "up",
-        "vol_pct": 22.1
+        "vol_pct": 27.6
+      },
+      {
+        "symbol": "PSUBNKBEES",
+        "last": 108.13,
+        "ret_3m_pct": 13.01,
+        "ret_6m_pct": 17.18,
+        "momentum_pct": 15.094999999999999,
+        "sma200": 96.01,
+        "trend": "up",
+        "vol_pct": 21.8
       },
       {
         "symbol": "BANKBEES",
-        "last": 669.06,
-        "ret_3m_pct": 12.87,
-        "ret_6m_pct": 19.2,
-        "momentum_pct": 16.035,
-        "sma200": 588.77,
+        "last": 666.01,
+        "ret_3m_pct": 11.74,
+        "ret_6m_pct": 18.28,
+        "momentum_pct": 15.010000000000002,
+        "sma200": 588.93,
         "trend": "up",
-        "vol_pct": 18.3
-      },
-      {
-        "symbol": "ITBEES",
-        "last": 37.93,
-        "ret_3m_pct": 10.29,
-        "ret_6m_pct": 16.49,
-        "momentum_pct": 13.389999999999999,
-        "sma200": 33.29,
-        "trend": "up",
-        "vol_pct": 27.0
+        "vol_pct": 18.2
       },
       {
         "symbol": "NIFTYBEES",
-        "last": 295.95,
-        "ret_3m_pct": 8.58,
-        "ret_6m_pct": 11.43,
-        "momentum_pct": 10.004999999999999,
-        "sma200": 272.87,
+        "last": 296.29,
+        "ret_3m_pct": 8.68,
+        "ret_6m_pct": 11.66,
+        "momentum_pct": 10.17,
+        "sma200": 272.88,
         "trend": "up",
-        "vol_pct": 14.7
+        "vol_pct": 14.6
       },
       {
         "symbol": "CONSUMBEES",
-        "last": 137.22,
-        "ret_3m_pct": 5.54,
-        "ret_6m_pct": 10.28,
-        "momentum_pct": 7.91,
-        "sma200": 127.91,
+        "last": 137.47,
+        "ret_3m_pct": 5.73,
+        "ret_6m_pct": 10.48,
+        "momentum_pct": 8.105,
+        "sma200": 127.92,
         "trend": "up",
-        "vol_pct": 16.1
+        "vol_pct": 16.2
       },
       {
         "symbol": "JUNIORBEES",
-        "last": 800.06,
-        "ret_3m_pct": 1.48,
-        "ret_6m_pct": 5.82,
-        "momentum_pct": 3.6500000000000004,
-        "sma200": 761.0,
+        "last": 797.05,
+        "ret_3m_pct": 1.05,
+        "ret_6m_pct": 5.19,
+        "momentum_pct": 3.12,
+        "sma200": 761.21,
         "trend": "up",
-        "vol_pct": 16.4
+        "vol_pct": 16.3
       },
       {
         "symbol": "INFRABEES",
-        "last": 979.89,
-        "ret_3m_pct": 2.76,
-        "ret_6m_pct": 2.91,
-        "momentum_pct": 2.835,
-        "sma200": 952.88,
+        "last": 975.65,
+        "ret_3m_pct": 2.24,
+        "ret_6m_pct": 2.85,
+        "momentum_pct": 2.545,
+        "sma200": 952.75,
         "trend": "up",
         "vol_pct": 16.4
       },
       {
         "symbol": "MON100",
-        "last": 296.78,
-        "ret_3m_pct": -9.75,
-        "ret_6m_pct": -13.22,
-        "momentum_pct": -11.485,
-        "sma200": 301.12,
+        "last": 298.33,
+        "ret_3m_pct": -7.88,
+        "ret_6m_pct": -12.91,
+        "momentum_pct": -10.395,
+        "sma200": 301.45,
         "trend": "down",
-        "vol_pct": 25.9
+        "vol_pct": 25.3
       },
       {
         "symbol": "GOLDBEES",
-        "last": 105.86,
-        "ret_3m_pct": -14.3,
-        "ret_6m_pct": -17.62,
-        "momentum_pct": -15.96,
-        "sma200": 121.84,
+        "last": 105.64,
+        "ret_3m_pct": -16.31,
+        "ret_6m_pct": -17.33,
+        "momentum_pct": -16.82,
+        "sma200": 121.73,
         "trend": "down",
-        "vol_pct": 21.6
+        "vol_pct": 21.7
       }
     ],
     "trade_plan": [
       {
         "symbol": "PHARMABEES",
-        "price": 31.16,
-        "units": 71,
-        "cost": 2212.36,
-        "weight_pct": 37.1,
+        "price": 31.2,
+        "units": 80,
+        "cost": 2496.0,
+        "weight_pct": 41.7,
         "vol_pct": 17.0,
-        "stop_price": 27.42,
+        "stop_price": 27.46,
+        "cash": false
+      },
+      {
+        "symbol": "ITBEES",
+        "price": 38.63,
+        "units": 39,
+        "cost": 1506.57,
+        "weight_pct": 25.7,
+        "vol_pct": 27.6,
+        "stop_price": 33.99,
         "cash": false
       },
       {
         "symbol": "PSUBNKBEES",
-        "price": 109.57,
-        "units": 15,
-        "cost": 1643.55,
-        "weight_pct": 28.5,
-        "vol_pct": 22.1,
-        "stop_price": 96.42,
-        "cash": false
-      },
-      {
-        "symbol": "BANKBEES",
-        "price": 669.06,
-        "units": 3,
-        "cost": 2007.18,
-        "weight_pct": 34.4,
-        "vol_pct": 18.3,
-        "stop_price": 588.77,
+        "price": 108.13,
+        "units": 18,
+        "cost": 1946.34,
+        "weight_pct": 32.5,
+        "vol_pct": 21.8,
+        "stop_price": 95.15,
         "cash": false
       }
     ],
@@ -203,18 +203,18 @@
           "symbol": "PHARMABEES",
           "units": 7,
           "buy_price": 29.86,
-          "now": 31.16,
+          "now": 31.2,
           "cost": 209.02,
-          "value": 218.12,
-          "pnl": 9.1,
-          "pnl_pct": 4.35,
+          "value": 218.4,
+          "pnl": 9.38,
+          "pnl_pct": 4.49,
           "buy_date": "2026-11-25"
         }
       ],
       "total_cost": 209.02,
-      "total_value": 218.12,
-      "total_pnl": 9.1,
-      "total_pnl_pct": 4.35,
+      "total_value": 218.4,
+      "total_pnl": 9.38,
+      "total_pnl_pct": 4.49,
       "note": "REAL money (not paper). Buy prices approximate \u2014 sum to ~\u20b9978. Correct with exact Groww fills if needed."
     },
     "rules": {
@@ -232,293 +232,295 @@
   "credit_spread": {
     "fired": false,
     "expiry": "2026-12-29",
-    "dte": 22,
-    "short_strike": 25300.0,
-    "long_strike": 25200.0,
-    "short_premium": 119.35,
-    "long_premium": 99.7,
-    "short_delta": -0.218,
+    "dte": 21,
+    "short_strike": 25400.0,
+    "long_strike": 25300.0,
+    "short_premium": 108.8,
+    "long_premium": 91.95,
+    "short_delta": -0.223,
     "width": 100.0,
-    "credit": 19.65,
-    "max_profit": 1277.25,
-    "max_loss": 5222.75,
-    "capital_at_risk": 5222.75,
-    "breakeven": 25280.35,
-    "prob_profit_pct": 78.2,
-    "vrp": -2.0146486977633575,
-    "iv_rv_ratio": 0.873,
+    "credit": 16.85,
+    "max_profit": 1095.25,
+    "max_loss": 5404.75,
+    "capital_at_risk": 5404.75,
+    "breakeven": 25383.15,
+    "prob_profit_pct": 77.7,
+    "vrp": -2.332327604980194,
+    "iv_rv_ratio": 0.835,
     "gates": [
       {
         "name": "vrp",
         "passed": false,
-        "value": -2.0146486977633575,
+        "value": -2.332327604980194,
         "threshold": 2.0,
         "detail": "Only sell when options are genuinely rich (ATM IV \u2212 realized vol)"
       },
       {
         "name": "iv_rv_ratio",
         "passed": false,
-        "value": 0.8727794000777201,
+        "value": 0.8353454823982825,
         "threshold": 1.1,
         "detail": "Options must be rich vs realized to collect premium"
       },
       {
         "name": "credit_to_width",
-        "passed": true,
-        "value": 0.196,
+        "passed": false,
+        "value": 0.168,
         "threshold": 0.18,
         "detail": "Reward/risk floor: credit \u00f7 width"
       },
       {
         "name": "short_liquidity",
         "passed": true,
-        "value": 937755.0,
+        "value": 1415635.0,
         "threshold": 500,
         "detail": "Short leg must be liquid"
       },
       {
         "name": "dte",
         "passed": true,
-        "value": 22,
+        "value": 21,
         "threshold": 45,
         "detail": "Days-to-expiry window"
       },
       {
         "name": "positive_credit",
         "passed": true,
-        "value": 19.65,
+        "value": 16.85,
         "threshold": 0,
         "detail": "Spread must take in net credit"
       }
     ],
     "reasons": [
-      "vrp: -2.01 vs 2.0",
-      "iv_rv_ratio: 0.87 vs 1.1"
+      "vrp: -2.33 vs 2.0",
+      "iv_rv_ratio: 0.84 vs 1.1",
+      "credit_to_width: 0.17 vs 0.18"
     ]
   },
   "iron_condor": {
     "fired": false,
     "expiry": "2026-12-29",
-    "dte": 22,
-    "short_put": 25250.0,
-    "long_put": 25150.0,
-    "short_call": 26700.0,
-    "long_call": 26800.0,
-    "credit": 36.2,
-    "max_profit": 2353.0,
-    "max_loss": 4147.0,
-    "capital_at_risk": 4147.0,
-    "lower_breakeven": 25213.8,
-    "upper_breakeven": 26736.2,
-    "prob_profit_pct": 59.2,
-    "vrp": -2.0146486977633575,
+    "dte": 21,
+    "short_put": 25350.0,
+    "long_put": 25250.0,
+    "short_call": 26750.0,
+    "long_call": 26850.0,
+    "credit": 35.4,
+    "max_profit": 2301.0,
+    "max_loss": 4199.0,
+    "capital_at_risk": 4199.0,
+    "lower_breakeven": 25314.6,
+    "upper_breakeven": 26785.4,
+    "prob_profit_pct": 58.7,
+    "vrp": -2.332327604980194,
     "gates": [
       {
         "name": "vrp",
         "passed": false,
-        "value": -2.0146486977633575,
+        "value": -2.332327604980194,
         "threshold": 1.5,
         "detail": "Only sell when options are genuinely rich"
       },
       {
         "name": "credit_to_width",
         "passed": true,
-        "value": 0.362,
+        "value": 0.354,
         "threshold": 0.18,
         "detail": "Reward/risk floor: credit \u00f7 wing width"
       },
       {
         "name": "put_liquidity",
         "passed": true,
-        "value": 79430.0,
+        "value": 67535.0,
         "threshold": 500,
         "detail": "Short put must be liquid"
       },
       {
         "name": "call_liquidity",
         "passed": true,
-        "value": 557765.0,
+        "value": 79560.0,
         "threshold": 500,
         "detail": "Short call must be liquid"
       },
       {
         "name": "dte",
         "passed": true,
-        "value": 22,
+        "value": 21,
         "threshold": 45,
         "detail": "Days-to-expiry window"
       },
       {
         "name": "positive_credit",
         "passed": true,
-        "value": 36.2,
+        "value": 35.4,
         "threshold": 0,
         "detail": "Must take in net credit"
       }
     ],
     "reasons": [
-      "vrp: -2.01 vs 1.5"
+      "vrp: -2.33 vs 1.5"
     ]
   },
   "calendar": {
     "fired": false,
     "front_expiry": "2026-12-29",
     "next_expiry": "2027-01-05",
-    "front_dte": 22,
-    "next_dte": 29,
-    "front_atm_iv": 0.1382,
-    "next_atm_iv": 0.1364,
-    "term_spread_pts": 0.18,
+    "front_dte": 21,
+    "next_dte": 28,
+    "front_atm_iv": 0.1183,
+    "next_atm_iv": 0.1187,
+    "term_spread_pts": -0.04,
     "threshold_pts": 1.5,
-    "atm_strike": 25900.0,
-    "est_debit_per_lot": 2219.75,
+    "atm_strike": 25950.0,
+    "est_debit_per_lot": 2197.0,
     "reasons": [
-      "term_spread 0.18 < 1.5 pts (front not rich enough)"
+      "term_spread -0.04 < 1.5 pts (front not rich enough)"
     ]
   },
   "banknifty": {
-    "spot": 64265.6,
+    "spot": 64155.65,
     "lot": 35,
-    "rv": 0.202169608123276,
+    "rv": 0.1802469881122407,
     "credit_spread": {
       "fired": false,
       "expiry": "2026-12-29",
-      "dte": 22,
+      "dte": 21,
       "short_strike": 62400.0,
       "long_strike": 62100.0,
-      "short_premium": 375.8,
-      "long_premium": 321.25,
-      "short_delta": -0.224,
+      "short_premium": 322.3,
+      "long_premium": 276.65,
+      "short_delta": -0.215,
       "width": 300.0,
-      "credit": 54.55,
-      "max_profit": 1909.25,
-      "max_loss": 8590.75,
-      "capital_at_risk": 8590.75,
-      "breakeven": 62345.45,
-      "prob_profit_pct": 77.6,
-      "vrp": -3.314502751599213,
-      "iv_rv_ratio": 0.836,
+      "credit": 45.65,
+      "max_profit": 1597.75,
+      "max_loss": 8902.25,
+      "capital_at_risk": 8902.25,
+      "breakeven": 62354.35,
+      "prob_profit_pct": 78.5,
+      "vrp": -3.2131382523331475,
+      "iv_rv_ratio": 0.822,
       "gates": [
         {
           "name": "vrp",
           "passed": false,
-          "value": -3.314502751599213,
+          "value": -3.2131382523331475,
           "threshold": 2.0,
           "detail": "Only sell when options are genuinely rich (ATM IV \u2212 realized vol)"
         },
         {
           "name": "iv_rv_ratio",
           "passed": false,
-          "value": 0.8360533622057503,
+          "value": 0.8217369240959349,
           "threshold": 1.1,
           "detail": "Options must be rich vs realized to collect premium"
         },
         {
           "name": "credit_to_width",
-          "passed": true,
-          "value": 0.182,
+          "passed": false,
+          "value": 0.152,
           "threshold": 0.18,
           "detail": "Reward/risk floor: credit \u00f7 width"
         },
         {
           "name": "short_liquidity",
           "passed": true,
-          "value": 31980.0,
+          "value": 28170.0,
           "threshold": 500,
           "detail": "Short leg must be liquid"
         },
         {
           "name": "dte",
           "passed": true,
-          "value": 22,
+          "value": 21,
           "threshold": 45,
           "detail": "Days-to-expiry window"
         },
         {
           "name": "positive_credit",
           "passed": true,
-          "value": 54.55,
+          "value": 45.65,
           "threshold": 0,
           "detail": "Spread must take in net credit"
         }
       ],
       "reasons": [
-        "vrp: -3.31 vs 2.0",
-        "iv_rv_ratio: 0.84 vs 1.1"
+        "vrp: -3.21 vs 2.0",
+        "iv_rv_ratio: 0.82 vs 1.1",
+        "credit_to_width: 0.15 vs 0.18"
       ]
     },
     "iron_condor": {
       "fired": false,
       "expiry": "2026-12-29",
-      "dte": 22,
-      "short_put": 62100.0,
-      "long_put": 61800.0,
+      "dte": 21,
+      "short_put": 62200.0,
+      "long_put": 61900.0,
       "short_call": 66700.0,
       "long_call": 67000.0,
-      "credit": 96.55,
-      "max_profit": 3379.25,
-      "max_loss": 7120.75,
-      "capital_at_risk": 7120.75,
-      "lower_breakeven": 62003.45,
-      "upper_breakeven": 66796.55,
-      "prob_profit_pct": 60.3,
-      "vrp": -3.314502751599213,
+      "credit": 93.25,
+      "max_profit": 3263.75,
+      "max_loss": 7236.25,
+      "capital_at_risk": 7236.25,
+      "lower_breakeven": 62106.75,
+      "upper_breakeven": 66793.25,
+      "prob_profit_pct": 60.6,
+      "vrp": -3.2131382523331475,
       "gates": [
         {
           "name": "vrp",
           "passed": false,
-          "value": -3.314502751599213,
+          "value": -3.2131382523331475,
           "threshold": 1.5,
           "detail": "Only sell when options are genuinely rich"
         },
         {
           "name": "credit_to_width",
           "passed": true,
-          "value": 0.322,
+          "value": 0.311,
           "threshold": 0.18,
           "detail": "Reward/risk floor: credit \u00f7 wing width"
         },
         {
           "name": "put_liquidity",
           "passed": true,
-          "value": 22800.0,
+          "value": 28380.0,
           "threshold": 500,
           "detail": "Short put must be liquid"
         },
         {
           "name": "call_liquidity",
           "passed": true,
-          "value": 27540.0,
+          "value": 31530.0,
           "threshold": 500,
           "detail": "Short call must be liquid"
         },
         {
           "name": "dte",
           "passed": true,
-          "value": 22,
+          "value": 21,
           "threshold": 45,
           "detail": "Days-to-expiry window"
         },
         {
           "name": "positive_credit",
           "passed": true,
-          "value": 96.55,
+          "value": 93.25,
           "threshold": 0,
           "detail": "Must take in net credit"
         }
       ],
       "reasons": [
-        "vrp: -3.31 vs 1.5"
+        "vrp: -3.21 vs 1.5"
       ]
     }
   },
   "turn_of_month": {
     "fired": false,
     "etf": "NIFTYBEES",
-    "etf_price": 295.85,
+    "etf_price": 296.29,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2958.5,
+    "cost": 2962.9,
     "window": "last 1 + first 3 trading days of the month",
     "in_market_pct": 20.1,
     "next_window_start": "2026-12-31",
@@ -1205,44 +1207,72 @@
   "swing": {
     "ibs": {
       "fired": false,
-      "ibs": 0.843,
+      "ibs": 0.229,
       "above_sma200": true,
-      "action": "wait \u2014 IBS 0.84 (fires < 0.2 while above 200-SMA)",
+      "action": "wait \u2014 IBS 0.23 (fires < 0.2 while above 200-SMA)",
       "note": "Internal Bar Strength mean-reversion. Documented edge, DECAYED since ~2013 and weaker in strong uptrends \u2014 treat as a small tactical add, not a core bet."
     },
     "rsi2": {
       "fired": false,
-      "rsi2": 84.2,
+      "rsi2": 84.4,
       "above_sma200": true,
       "action": "wait \u2014 RSI(2) 84 (fires < 10 above 200-SMA)",
       "note": "Connors RSI-2 mean-reversion. Famous but heavily in-sample-mined; edge faded post-2010. Best as a FILTER/confirmation, not a standalone trigger."
     },
     "trend_regime": {
       "regime": "trending_up",
-      "adx": 44.2,
+      "adx": 44.7,
       "above_sma200": true,
-      "close": 25933.1,
+      "close": 25935.3,
       "sma200": 24004.5,
       "action": "Trend UP (ADX strong, above 200-SMA) \u2014 momentum/ETF longs favoured; let winners run.",
       "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
     }
   },
-  "long_debit_spread": null,
-  "iron_fly": null,
-  "chain_context": null,
+  "long_debit_spread": {
+    "fired": false,
+    "chosen": null,
+    "bull_call": null,
+    "bear_put": null,
+    "ml_direction": "down",
+    "feasible": false,
+    "note": "Debit spread: cost = max loss, fundable at \u20b920k. Direction set by the AI lean when present. EOD prices \u2014 confirm live spread in the broker."
+  },
+  "iron_fly": {
+    "fired": true,
+    "expiry": "2026-12-29",
+    "short_strike": 25950,
+    "wings": [
+      25850,
+      26050
+    ],
+    "credit": 23283.0,
+    "max_loss": -16783.0,
+    "margin_needed": 65000,
+    "feasible": false,
+    "badge": "signal-only",
+    "note": "Iron fly = defined-risk ATM straddle sell. Needs ~\u20b965k margin \u2014 SIGNAL-ONLY at your capital. Shown for learning, not placement."
+  },
+  "chain_context": {
+    "pcr": 0.95,
+    "max_pain": 25950.0,
+    "spot": 25935.35,
+    "pcr_read": "neutral",
+    "label": "FOLKLORE / CONTEXT ONLY \u2014 PCR & max-pain have no robust predictive edge (researched). A mood gauge, never a signal to act on."
+  },
   "ml_engine": {
     "ok": true,
     "as_of": "2026-12-08",
     "horizon_days": 5,
-    "prob_up": 0.4969,
+    "prob_up": 0.485,
     "direction": "down",
-    "lean_pct": 50.3,
+    "lean_pct": 51.5,
     "confidence": "low",
     "per_model": {
-      "logit": 0.5436,
-      "gbm": 0.4503
+      "logit": 0.5283,
+      "gbm": 0.4416
     },
-    "model_spread": 0.0933,
+    "model_spread": 0.0867,
     "n_train": 979,
     "backtest": {
       "accuracy": 0.5166,
@@ -1263,7 +1293,7 @@
       "kelly_full": 0.0,
       "capped_at": 0.25,
       "inputs": {
-        "prob_up": 0.4969,
+        "prob_up": 0.485,
         "confidence": "low",
         "trust": 1.0,
         "payoff_ratio": 1.0
@@ -1271,18 +1301,17 @@
       "note": "Half-Kelly \u00d7 confidence \u00d7 live-trust, capped. Noisy edge \u21d2 small size by design."
     },
     "act": false,
-    "verdict": "Lean DOWN (50.3%), low confidence \u2014 hold cash / don't add longs; a down lean is a stay-out, not a short.",
+    "verdict": "Lean DOWN (51.5%), low confidence \u2014 hold cash / don't add longs; a down lean is a stay-out, not a short.",
     "note": "ML is a calibrated lean (~52\u201355% ceiling), not a prophecy. Size stays small by design; live-trust shrinks it if the model decays."
   },
   "notes": [
-    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy.",
-    "Option chain unavailable. Live API + bhavcopy both failed. ETF + ToM still live."
+    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy."
   ],
   "etf_backtest": {
     "ok": false,
     "reason": "etf backtest error: name 'math' is not defined"
   },
-  "chain_source": "cached",
-  "spot": 25921.2,
+  "chain_source": "bhavcopy",
+  "spot": 25935.35,
   "disclaimer": "Educational / personal-research tool. NOT investment advice. SEBI FY26 data: ~87.7% of individual F&O traders lost money and option BUYERS lost the most. This strategy is option buying. Trade paper only until results earn trust, and never risk more than the loss budget. EOD data has no live bid-ask spread \u2014 always check the live spread in your broker app before placing any order.\n"
 }
