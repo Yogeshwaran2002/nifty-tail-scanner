@@ -1,15 +1,16 @@
 {
-  "date": "2026-12-08",
-  "generated_at": "2026-12-08T19:05:58.969535Z",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T17:23:56.094384Z",
   "fired": false,
-  "spot": 25935.35,
+  "spot": 25963.35,
   "vix": 14.432499885559082,
   "vix_percentile": 57.142857142857146,
-  "realized_vol": 0.14666272202485042,
+  "realized_vol": 0.1397433564776729,
   "expiry": "2027-01-25",
   "candidates": [],
   "reasons": [
-    "vix_percentile: 57.14 vs limit 30.0 (VIX must sit in the calmer part of its 1-year range)"
+    "vix_percentile: 57.14 vs limit 30.0 (VIX must sit in the calmer part of its 1-year range)",
+    "volume: 4.00 vs limit 100 (Traded-volume floor)"
   ],
   "exit_signals": [],
   "errors": [],
@@ -17,20 +18,20 @@
   "rv_method": "yang-zhang",
   "all_evaluated": [
     {
-      "strike": 24550.0,
+      "strike": 24350.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 80.25,
-      "iv": 0.14640419954508546,
-      "atm_iv": 0.12242191218473017,
-      "skew": 2.398228736035529,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 15015.0,
-      "volume": 16.0,
-      "cost_per_lot": 5216.25,
+      "dte": 47,
+      "premium": 71.85,
+      "iv": 0.15824116585664455,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.932117816051469,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 5460.0,
+      "volume": 4.0,
+      "cost_per_lot": 4670.25,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 24469.75,
-      "breakeven_move_pct": 5.6509744422188195,
+      "breakeven": 24278.15,
+      "breakeven_move_pct": 6.490687834967357,
       "gates": [
         {
           "name": "vix_percentile",
@@ -42,35 +43,157 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 2.398228736035529,
+          "value": 2.932117816051469,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 15015.0,
+          "value": 5460.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": false,
-          "value": 16.0,
+          "value": 4.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": false,
-          "value": 5216.25,
+          "value": 4670.25,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24500.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 80.65,
+      "iv": 0.15316769202519204,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.4247704329062176,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 775125.0,
+      "volume": 5989.0,
+      "cost_per_lot": 5242.25,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 24419.35,
+      "breakeven_move_pct": 5.946844301679098,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 2.4247704329062176,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 775125.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": true,
+          "value": 5989.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 5242.25,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24550.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 85.5,
+      "iv": 0.15235223297514022,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.343224527901036,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 15145.0,
+      "volume": 51.0,
+      "cost_per_lot": 5557.5,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 24464.5,
+      "breakeven_move_pct": 5.7729453248521425,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 2.343224527901036,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 15145.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 51.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 5557.5,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -80,18 +203,18 @@
     {
       "strike": 24200.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 55.75,
-      "iv": 0.15445241650864477,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.2030504323914606,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 107185.0,
-      "volume": 1396.0,
-      "cost_per_lot": 3623.75,
+      "dte": 47,
+      "premium": 61.0,
+      "iv": 0.16114616363607348,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.2226175939943618,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 184405.0,
+      "volume": 2868.0,
+      "cost_per_lot": 3965.0,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 24144.25,
-      "breakeven_move_pct": 6.906018233800579,
+      "breakeven": 24139.0,
+      "breakeven_move_pct": 7.0266356229069,
       "gates": [
         {
           "name": "vix_percentile",
@@ -103,35 +226,35 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 3.2030504323914606,
+          "value": 3.2226175939943618,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 107185.0,
+          "value": 184405.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": true,
-          "value": 1396.0,
+          "value": 2868.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": false,
-          "value": 3623.75,
+          "value": 3965.0,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -141,18 +264,18 @@
     {
       "strike": 23800.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 34.55,
-      "iv": 0.16129703487567604,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.8875122690945867,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 72085.0,
-      "volume": 471.0,
-      "cost_per_lot": 2245.75,
+      "dte": 47,
+      "premium": 36.75,
+      "iv": 0.16644276858046653,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.7522780884336666,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 64285.0,
+      "volume": 526.0,
+      "cost_per_lot": 2388.75,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 23765.45,
-      "breakeven_move_pct": 8.36657303641554,
+      "breakeven": 23763.25,
+      "breakeven_move_pct": 8.473867971583015,
       "gates": [
         {
           "name": "vix_percentile",
@@ -164,35 +287,35 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 3.8875122690945867,
+          "value": 3.7522780884336666,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 72085.0,
+          "value": 64285.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": true,
-          "value": 471.0,
+          "value": 526.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": true,
-          "value": 2245.75,
+          "value": 2388.75,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -202,18 +325,18 @@
     {
       "strike": 23750.0,
       "expiry": "2027-01-25",
-      "dte": 48,
+      "dte": 47,
       "premium": 34.0,
-      "iv": 0.16365660518482328,
-      "atm_iv": 0.12242191218473017,
-      "skew": 4.123469300009311,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 5720.0,
-      "volume": 21.0,
+      "iv": 0.16665061699561773,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.773062929948787,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 5590.0,
+      "volume": 12.0,
       "cost_per_lot": 2210.0,
       "vix_percentile": 57.142857142857146,
       "breakeven": 23716.0,
-      "breakeven_move_pct": 8.557239443462297,
+      "breakeven_move_pct": 8.655855272913545,
       "gates": [
         {
           "name": "vix_percentile",
@@ -225,28 +348,28 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 4.123469300009311,
+          "value": 3.773062929948787,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 5720.0,
+          "value": 5590.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": false,
-          "value": 21.0,
+          "value": 12.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
@@ -263,18 +386,18 @@
     {
       "strike": 23700.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 37.3,
-      "iv": 0.16984431899897756,
-      "atm_iv": 0.12242191218473017,
-      "skew": 4.7422406814247395,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 23920.0,
-      "volume": 139.0,
-      "cost_per_lot": 2424.5,
+      "dte": 47,
+      "premium": 32.1,
+      "iv": 0.16758007696196436,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.8660089265834503,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 24700.0,
+      "volume": 141.0,
+      "cost_per_lot": 2086.5,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 23662.7,
-      "breakeven_move_pct": 8.762750454495496,
+      "breakeven": 23667.9,
+      "breakeven_move_pct": 8.84111641987647,
       "gates": [
         {
           "name": "vix_percentile",
@@ -286,35 +409,35 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 4.7422406814247395,
+          "value": 3.8660089265834503,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 23920.0,
+          "value": 24700.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": true,
-          "value": 139.0,
+          "value": 141.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": true,
-          "value": 2424.5,
+          "value": 2086.5,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -324,18 +447,18 @@
     {
       "strike": 23650.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 40.3,
-      "iv": 0.17567396507114172,
-      "atm_iv": 0.12242191218473017,
-      "skew": 5.325205288641155,
-      "iv_rv_ratio": 0.8347173057649039,
+      "dte": 47,
+      "premium": 30.0,
+      "iv": 0.1681685120485723,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.924852435244244,
+      "iv_rv_ratio": 0.9225482409013677,
       "open_interest": 4225.0,
-      "volume": 0.0,
-      "cost_per_lot": 2619.5,
+      "volume": 4.0,
+      "cost_per_lot": 1950.0,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 23609.7,
-      "breakeven_move_pct": 8.967104743140146,
+      "breakeven": 23620.0,
+      "breakeven_move_pct": 9.025607250220016,
       "gates": [
         {
           "name": "vix_percentile",
@@ -347,14 +470,14 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 5.325205288641155,
+          "value": 3.924852435244244,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -368,14 +491,14 @@
         {
           "name": "volume",
           "passed": false,
-          "value": 0.0,
+          "value": 4.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": true,
-          "value": 2619.5,
+          "value": 1950.0,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -385,18 +508,18 @@
     {
       "strike": 23500.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 26.65,
-      "iv": 0.16975882529653613,
-      "atm_iv": 0.12242191218473017,
-      "skew": 4.733691311180596,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 589095.0,
-      "volume": 6418.0,
-      "cost_per_lot": 1732.25,
+      "dte": 47,
+      "premium": 27.2,
+      "iv": 0.1734391522388905,
+      "atm_iv": 0.12891998769612986,
+      "skew": 4.4519164542760645,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 601575.0,
+      "volume": 3111.0,
+      "cost_per_lot": 1768.0,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 23473.35,
-      "breakeven_move_pct": 9.492835068738229,
+      "breakeven": 23472.8,
+      "breakeven_move_pct": 9.592560282089945,
       "gates": [
         {
           "name": "vix_percentile",
@@ -408,35 +531,35 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 4.733691311180596,
+          "value": 4.4519164542760645,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 589095.0,
+          "value": 601575.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": true,
-          "value": 6418.0,
+          "value": 3111.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": true,
-          "value": 1732.25,
+          "value": 1768.0,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -444,20 +567,20 @@
       "passed": false
     },
     {
-      "strike": 24000.0,
+      "strike": 24400.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 46.2,
-      "iv": 0.15972791810557246,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.7306005920842296,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 1100710.0,
-      "volume": 12870.0,
-      "cost_per_lot": 3003.0,
+      "dte": 47,
+      "premium": 73.6,
+      "iv": 0.1559298091528937,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.7009821456763836,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 67340.0,
+      "volume": 384.0,
+      "cost_per_lot": 4784.0,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 23953.8,
-      "breakeven_move_pct": 7.640344163468006,
+      "breakeven": 24326.4,
+      "breakeven_move_pct": 6.304848950539885,
       "gates": [
         {
           "name": "vix_percentile",
@@ -469,35 +592,35 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 3.7306005920842296,
+          "value": 2.7009821456763836,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 1100710.0,
+          "value": 67340.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": true,
-          "value": 12870.0,
+          "value": 384.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": false,
-          "value": 3003.0,
+          "value": 4784.0,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -505,20 +628,20 @@
       "passed": false
     },
     {
-      "strike": 23600.0,
+      "strike": 23850.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 31.0,
-      "iv": 0.16914446270801126,
-      "atm_iv": 0.12242191218473017,
-      "skew": 4.672255052328109,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 27170.0,
-      "volume": 187.0,
-      "cost_per_lot": 2015.0,
+      "dte": 47,
+      "premium": 37.8,
+      "iv": 0.16447406653836372,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.5554078842233854,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 2015.0,
+      "volume": 13.0,
+      "cost_per_lot": 2457.0,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 23569.0,
-      "breakeven_move_pct": 9.12403341385406,
+      "breakeven": 23812.2,
+      "breakeven_move_pct": 8.28533297898768,
       "gates": [
         {
           "name": "vix_percentile",
@@ -530,448 +653,21 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 4.672255052328109,
+          "value": 3.5554078842233854,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
-          "passed": true,
-          "value": 27170.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": true,
-          "value": 187.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
           "passed": true,
           "value": 2015.0,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 24450.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 70.35,
-      "iv": 0.1475679476456717,
-      "atm_iv": 0.12242191218473017,
-      "skew": 2.514603546094152,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 5200.0,
-      "volume": 45.0,
-      "cost_per_lot": 4572.75,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 24379.65,
-      "breakeven_move_pct": 5.998376732914718,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 2.514603546094152,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 5200.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": false,
-          "value": 45.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": false,
-          "value": 4572.75,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 23350.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 38.2,
-      "iv": 0.1913413286432624,
-      "atm_iv": 0.12242191218473017,
-      "skew": 6.8919416458532226,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 1235.0,
-      "volume": 0.0,
-      "cost_per_lot": 2483.0,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 23311.8,
-      "breakeven_move_pct": 10.115730074974888,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": false,
-          "value": 6.8919416458532226,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 1235.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": false,
-          "value": 0.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": true,
-          "value": 2483.0,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 24050.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 49.2,
-      "iv": 0.15902469049431384,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.660277830958367,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 8125.0,
-      "volume": 5.0,
-      "cost_per_lot": 3198.0,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 24000.8,
-      "breakeven_move_pct": 7.459124322594449,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 3.660277830958367,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 8125.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": false,
-          "value": 5.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": false,
-          "value": 3198.0,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 23400.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 25.2,
-      "iv": 0.17350657864473756,
-      "atm_iv": 0.12242191218473017,
-      "skew": 5.108466646000739,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 30355.0,
-      "volume": 17.0,
-      "cost_per_lot": 1638.0,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 23374.8,
-      "breakeven_move_pct": 9.872818373378418,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 5.108466646000739,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 30355.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": false,
-          "value": 17.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": true,
-          "value": 1638.0,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 24100.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 50.1,
-      "iv": 0.156615220919624,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.4193308734893817,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 41990.0,
-      "volume": 358.0,
-      "cost_per_lot": 3256.5,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 24049.9,
-      "breakeven_move_pct": 7.269807425001002,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 3.4193308734893817,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 41990.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": true,
-          "value": 358.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": false,
-          "value": 3256.5,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 24500.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 78.75,
-      "iv": 0.148999985787645,
-      "atm_iv": 0.12242191218473017,
-      "skew": 2.657807360291484,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 741780.0,
-      "volume": 12015.0,
-      "cost_per_lot": 5118.75,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 24421.25,
-      "breakeven_move_pct": 5.8379778950351495,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 2.657807360291484,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 741780.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": true,
-          "value": 12015.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": false,
-          "value": 5118.75,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 24350.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 61.95,
-      "iv": 0.14898449820298706,
-      "atm_iv": 0.12242191218473017,
-      "skew": 2.6562586018256895,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 5395.0,
-      "volume": 13.0,
-      "cost_per_lot": 4026.75,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 24288.05,
-      "breakeven_move_pct": 6.351562635553403,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 2.6562586018256895,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 5395.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
@@ -984,374 +680,8 @@
         },
         {
           "name": "cost_per_lot",
-          "passed": false,
-          "value": 4026.75,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 23450.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 43.2,
-      "iv": 0.1903682650260627,
-      "atm_iv": 0.12242191218473017,
-      "skew": 6.794635284133252,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 975.0,
-      "volume": 0.0,
-      "cost_per_lot": 2808.0,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 23406.8,
-      "breakeven_move_pct": 9.749434651932592,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": false,
-          "value": 6.794635284133252,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 975.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": false,
-          "value": 0.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": true,
-          "value": 2808.0,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 23900.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 39.75,
-      "iv": 0.16028675635270778,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.7864844167977614,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 29185.0,
-      "volume": 470.0,
-      "cost_per_lot": 2583.75,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 23860.25,
-      "breakeven_move_pct": 8.001048761632285,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 3.7864844167977614,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 29185.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": true,
-          "value": 470.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": true,
-          "value": 2583.75,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 24300.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 64.3,
-      "iv": 0.1537396709710359,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.1317758786305743,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 69550.0,
-      "volume": 1074.0,
-      "cost_per_lot": 4179.5,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 24235.7,
-      "breakeven_move_pct": 6.553410692356177,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 3.1317758786305743,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 69550.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": true,
-          "value": 1074.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": false,
-          "value": 4179.5,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 23550.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 31.45,
-      "iv": 0.17250304276235395,
-      "atm_iv": 0.12242191218473017,
-      "skew": 5.008113057762379,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 3770.0,
-      "volume": 24.0,
-      "cost_per_lot": 2044.25,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 23518.55,
-      "breakeven_move_pct": 9.318555562195996,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 5.008113057762379,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 3770.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": false,
-          "value": 24.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": true,
-          "value": 2044.25,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 24600.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 89.35,
-      "iv": 0.14773725870344792,
-      "atm_iv": 0.12242191218473017,
-      "skew": 2.531534651871775,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 95940.0,
-      "volume": 2176.0,
-      "cost_per_lot": 5807.75,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 24510.65,
-      "breakeven_move_pct": 5.493274623245868,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 2.531534651871775,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 95940.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": true,
-          "value": 2176.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": false,
-          "value": 5807.75,
-          "threshold": 3000,
-          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
-        }
-      ],
-      "passed": false
-    },
-    {
-      "strike": 23850.0,
-      "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 37.45,
-      "iv": 0.16114975846931334,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.872784628458317,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 2015.0,
-      "volume": 9.0,
-      "cost_per_lot": 2434.25,
-      "vix_percentile": 57.142857142857146,
-      "breakeven": 23812.55,
-      "breakeven_move_pct": 8.184967621412472,
-      "gates": [
-        {
-          "name": "vix_percentile",
-          "passed": false,
-          "value": 57.142857142857146,
-          "threshold": 30.0,
-          "detail": "VIX must sit in the calmer part of its 1-year range"
-        },
-        {
-          "name": "skew",
-          "passed": true,
-          "value": 3.872784628458317,
-          "threshold": 6.0,
-          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
-        },
-        {
-          "name": "iv_rv_ratio",
-          "passed": true,
-          "value": 0.8347173057649039,
-          "threshold": 1.3,
-          "detail": "Reject options rich in implied vs realized volatility"
-        },
-        {
-          "name": "open_interest",
-          "passed": true,
-          "value": 2015.0,
-          "threshold": 500,
-          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
-        },
-        {
-          "name": "volume",
-          "passed": false,
-          "value": 9.0,
-          "threshold": 100,
-          "detail": "Traded-volume floor"
-        },
-        {
-          "name": "cost_per_lot",
-          "passed": true,
-          "value": 2434.25,
+          "value": 2457.0,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -1361,18 +691,18 @@
     {
       "strike": 23950.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 42.85,
-      "iv": 0.1599899684105069,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.756805622577672,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 2860.0,
-      "volume": 28.0,
-      "cost_per_lot": 2785.25,
+      "dte": 47,
+      "premium": 43.9,
+      "iv": 0.16390559860840437,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.4985610912274505,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 2730.0,
+      "volume": 8.0,
+      "cost_per_lot": 2853.5,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 23907.15,
-      "breakeven_move_pct": 7.820214494888241,
+      "breakeven": 23906.1,
+      "breakeven_move_pct": 7.923669326184796,
       "gates": [
         {
           "name": "vix_percentile",
@@ -1384,35 +714,35 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 3.756805622577672,
+          "value": 3.4985610912274505,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 2860.0,
+          "value": 2730.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": false,
-          "value": 28.0,
+          "value": 8.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": true,
-          "value": 2785.25,
+          "value": 2853.5,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -1422,18 +752,18 @@
     {
       "strike": 24150.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 53.0,
-      "iv": 0.1556441409798339,
-      "atm_iv": 0.12242191218473017,
-      "skew": 3.3222228795103725,
-      "iv_rv_ratio": 0.8347173057649039,
+      "dte": 47,
+      "premium": 54.5,
+      "iv": 0.1597769046932459,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.085691699711604,
+      "iv_rv_ratio": 0.9225482409013677,
       "open_interest": 3835.0,
-      "volume": 14.0,
-      "cost_per_lot": 3445.0,
+      "volume": 13.0,
+      "cost_per_lot": 3542.5,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 24097.0,
-      "breakeven_move_pct": 7.088202009997932,
+      "breakeven": 24095.5,
+      "breakeven_move_pct": 7.194179487623895,
       "gates": [
         {
           "name": "vix_percentile",
@@ -1445,14 +775,14 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 3.3222228795103725,
+          "value": 3.085691699711604,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
@@ -1466,7 +796,617 @@
         {
           "name": "volume",
           "passed": false,
-          "value": 14.0,
+          "value": 13.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 3542.5,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24250.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 70.8,
+      "iv": 0.16427781285736706,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.53578251612372,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 4160.0,
+      "volume": 11.0,
+      "cost_per_lot": 4602.0,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 24179.2,
+      "breakeven_move_pct": 6.871801982409812,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 3.53578251612372,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 4160.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 11.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 4602.0,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24000.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 46.7,
+      "iv": 0.16316873229853807,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.4248744602408205,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 1120795.0,
+      "volume": 6805.0,
+      "cost_per_lot": 3035.5,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 23953.3,
+      "breakeven_move_pct": 7.741874604009111,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 3.4248744602408205,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 1120795.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": true,
+          "value": 6805.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 3035.5,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24650.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 97.65,
+      "iv": 0.1515317262576893,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.261173856155943,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 5330.0,
+      "volume": 24.0,
+      "cost_per_lot": 6347.25,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 24552.35,
+      "breakeven_move_pct": 5.434583749785756,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 2.261173856155943,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 5330.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 24.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 6347.25,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24600.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 91.1,
+      "iv": 0.15178506887070836,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.28650811745785,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 103285.0,
+      "volume": 316.0,
+      "cost_per_lot": 5921.5,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 24508.9,
+      "breakeven_move_pct": 5.601935035347893,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 2.28650811745785,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 103285.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": true,
+          "value": 316.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 5921.5,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 23400.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 23.0,
+      "iv": 0.17356275489889084,
+      "atm_iv": 0.12891998769612986,
+      "skew": 4.464276720276097,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 29250.0,
+      "volume": 26.0,
+      "cost_per_lot": 1495.0,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 23377.0,
+      "breakeven_move_pct": 9.961541942777025,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 4.464276720276097,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 29250.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 26.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": true,
+          "value": 1495.0,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24100.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 53.5,
+      "iv": 0.1622124042132869,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.3292416517157033,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 44915.0,
+      "volume": 337.0,
+      "cost_per_lot": 3477.5,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 24046.5,
+      "breakeven_move_pct": 7.382907059374074,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 3.3292416517157033,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 44915.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": true,
+          "value": 337.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 3477.5,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 23600.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 29.8,
+      "iv": 0.17081490534767502,
+      "atm_iv": 0.12891998769612986,
+      "skew": 4.189491765154515,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 26650.0,
+      "volume": 42.0,
+      "cost_per_lot": 1937.0,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 23570.2,
+      "breakeven_move_pct": 9.217416088447745,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 4.189491765154515,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 26650.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 42.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": true,
+          "value": 1937.0,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24450.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 75.1,
+      "iv": 0.15342610093168918,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.4506113235559317,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 4940.0,
+      "volume": 17.0,
+      "cost_per_lot": 4881.5,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 24374.9,
+      "breakeven_move_pct": 6.118047170338177,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 2.4506113235559317,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 4940.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 17.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": false,
+          "value": 4881.5,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 23450.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 25.25,
+      "iv": 0.17379394179098306,
+      "atm_iv": 0.12891998769612986,
+      "skew": 4.487395409485321,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 780.0,
+      "volume": 12.0,
+      "cost_per_lot": 1641.25,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 23424.75,
+      "breakeven_move_pct": 9.777628849898024,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 4.487395409485321,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 780.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 12.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": true,
+          "value": 1641.25,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 24050.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 53.0,
+      "iv": 0.16499704027045517,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.6077052574325306,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 8255.0,
+      "volume": 8.0,
+      "cost_per_lot": 3445.0,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 23997.0,
+      "breakeven_move_pct": 7.573560422672724,
+      "gates": [
+        {
+          "name": "vix_percentile",
+          "passed": false,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 3.6077052574325306,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 8255.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 8.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
@@ -1481,20 +1421,20 @@
       "passed": false
     },
     {
-      "strike": 24250.0,
+      "strike": 24300.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 56.35,
-      "iv": 0.15169381970986723,
-      "atm_iv": 0.12242191218473017,
-      "skew": 2.927190752513706,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 4030.0,
-      "volume": 15.0,
-      "cost_per_lot": 3662.75,
+      "dte": 47,
+      "premium": 65.7,
+      "iv": 0.1577173912031576,
+      "atm_iv": 0.12891998769612986,
+      "skew": 2.8797403507027726,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 69940.0,
+      "volume": 478.0,
+      "cost_per_lot": 4270.5,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 24193.65,
-      "breakeven_move_pct": 6.71554461381858,
+      "breakeven": 24234.3,
+      "breakeven_move_pct": 6.65957975376829,
       "gates": [
         {
           "name": "vix_percentile",
@@ -1506,35 +1446,35 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 2.927190752513706,
+          "value": 2.8797403507027726,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 4030.0,
+          "value": 69940.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
-          "passed": false,
-          "value": 15.0,
+          "passed": true,
+          "value": 478.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
           "passed": false,
-          "value": 3662.75,
+          "value": 4270.5,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -1542,20 +1482,20 @@
       "passed": false
     },
     {
-      "strike": 24400.0,
+      "strike": 23900.0,
       "expiry": "2027-01-25",
-      "dte": 48,
-      "premium": 70.25,
-      "iv": 0.15083631228655578,
-      "atm_iv": 0.12242191218473017,
-      "skew": 2.841440010182561,
-      "iv_rv_ratio": 0.8347173057649039,
-      "open_interest": 63180.0,
-      "volume": 1230.0,
-      "cost_per_lot": 4566.25,
+      "dte": 47,
+      "premium": 41.65,
+      "iv": 0.16499120099470016,
+      "atm_iv": 0.12891998769612986,
+      "skew": 3.60712132985703,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 27105.0,
+      "volume": 134.0,
+      "cost_per_lot": 2707.25,
       "vix_percentile": 57.142857142857146,
-      "breakeven": 24329.75,
-      "breakeven_move_pct": 6.190778223544307,
+      "breakeven": 23858.35,
+      "breakeven_move_pct": 8.107582419063796,
       "gates": [
         {
           "name": "vix_percentile",
@@ -1567,35 +1507,96 @@
         {
           "name": "skew",
           "passed": true,
-          "value": 2.841440010182561,
+          "value": 3.60712132985703,
           "threshold": 6.0,
           "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
         },
         {
           "name": "iv_rv_ratio",
           "passed": true,
-          "value": 0.8347173057649039,
+          "value": 0.9225482409013677,
           "threshold": 1.3,
           "detail": "Reject options rich in implied vs realized volatility"
         },
         {
           "name": "open_interest",
           "passed": true,
-          "value": 63180.0,
+          "value": 27105.0,
           "threshold": 500,
           "detail": "Liquidity floor \u2014 avoid untradeable strikes"
         },
         {
           "name": "volume",
           "passed": true,
-          "value": 1230.0,
+          "value": 134.0,
           "threshold": 100,
           "detail": "Traded-volume floor"
         },
         {
           "name": "cost_per_lot",
+          "passed": true,
+          "value": 2707.25,
+          "threshold": 3000,
+          "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "strike": 23550.0,
+      "expiry": "2027-01-25",
+      "dte": 47,
+      "premium": 36.0,
+      "iv": 0.18047384974174202,
+      "atm_iv": 0.12891998769612986,
+      "skew": 5.155386204561216,
+      "iv_rv_ratio": 0.9225482409013677,
+      "open_interest": 3705.0,
+      "volume": 14.0,
+      "cost_per_lot": 2340.0,
+      "vix_percentile": 57.142857142857146,
+      "breakeven": 23514.0,
+      "breakeven_move_pct": 9.433875058495913,
+      "gates": [
+        {
+          "name": "vix_percentile",
           "passed": false,
-          "value": 4566.25,
+          "value": 57.142857142857146,
+          "threshold": 30.0,
+          "detail": "VIX must sit in the calmer part of its 1-year range"
+        },
+        {
+          "name": "skew",
+          "passed": true,
+          "value": 5.155386204561216,
+          "threshold": 6.0,
+          "detail": "Reject puts whose crash insurance is already richly priced vs ATM"
+        },
+        {
+          "name": "iv_rv_ratio",
+          "passed": true,
+          "value": 0.9225482409013677,
+          "threshold": 1.3,
+          "detail": "Reject options rich in implied vs realized volatility"
+        },
+        {
+          "name": "open_interest",
+          "passed": true,
+          "value": 3705.0,
+          "threshold": 500,
+          "detail": "Liquidity floor \u2014 avoid untradeable strikes"
+        },
+        {
+          "name": "volume",
+          "passed": false,
+          "value": 14.0,
+          "threshold": 100,
+          "detail": "Traded-volume floor"
+        },
+        {
+          "name": "cost_per_lot",
+          "passed": true,
+          "value": 2340.0,
           "threshold": 3000,
           "detail": "Keep each bullet small \u2014 \u20b9 cap per lot"
         }
@@ -1603,619 +1604,644 @@
       "passed": false
     }
   ],
-  "atm_iv": 0.12242191218473017,
+  "atm_iv": 0.12891998769612986,
   "atm_strike": 25950.0,
-  "vrp": -2.424080984012025,
+  "vrp": -1.0823368781543024,
   "skew_curve": [
     {
       "strike": 20950.0,
-      "moneyness": 0.8078,
-      "iv": 0.2718
+      "moneyness": 0.8069,
+      "iv": 0.2756
     },
     {
       "strike": 21000.0,
-      "moneyness": 0.8097,
-      "iv": 0.2699
+      "moneyness": 0.8088,
+      "iv": 0.2694
     },
     {
       "strike": 21050.0,
-      "moneyness": 0.8116,
-      "iv": 0.2729
+      "moneyness": 0.8108,
+      "iv": 0.2702
     },
     {
       "strike": 21100.0,
-      "moneyness": 0.8136,
-      "iv": 0.2622
+      "moneyness": 0.8127,
+      "iv": 0.266
     },
     {
       "strike": 21150.0,
-      "moneyness": 0.8155,
-      "iv": 0.2663
+      "moneyness": 0.8146,
+      "iv": 0.2702
     },
     {
       "strike": 21200.0,
-      "moneyness": 0.8174,
-      "iv": 0.2554
+      "moneyness": 0.8165,
+      "iv": 0.2544
     },
     {
       "strike": 21250.0,
-      "moneyness": 0.8193,
-      "iv": 0.2849
+      "moneyness": 0.8185,
+      "iv": 0.289
     },
     {
       "strike": 21300.0,
-      "moneyness": 0.8213,
-      "iv": 0.261
+      "moneyness": 0.8204,
+      "iv": 0.2647
     },
     {
       "strike": 21350.0,
-      "moneyness": 0.8232,
-      "iv": 0.2754
+      "moneyness": 0.8223,
+      "iv": 0.2794
     },
     {
       "strike": 21400.0,
-      "moneyness": 0.8251,
-      "iv": 0.255
+      "moneyness": 0.8242,
+      "iv": 0.2587
     },
     {
       "strike": 21450.0,
-      "moneyness": 0.8271,
-      "iv": 0.262
+      "moneyness": 0.8262,
+      "iv": 0.2658
     },
     {
       "strike": 21500.0,
-      "moneyness": 0.829,
-      "iv": 0.246
+      "moneyness": 0.8281,
+      "iv": 0.2452
     },
     {
       "strike": 21550.0,
-      "moneyness": 0.8309,
-      "iv": 0.2534
+      "moneyness": 0.83,
+      "iv": 0.2571
     },
     {
       "strike": 21600.0,
-      "moneyness": 0.8328,
-      "iv": 0.2459
+      "moneyness": 0.8319,
+      "iv": 0.2495
     },
     {
       "strike": 21650.0,
-      "moneyness": 0.8348,
-      "iv": 0.257
+      "moneyness": 0.8339,
+      "iv": 0.2607
     },
     {
       "strike": 21700.0,
-      "moneyness": 0.8367,
-      "iv": 0.256
+      "moneyness": 0.8358,
+      "iv": 0.2598
     },
     {
       "strike": 21750.0,
-      "moneyness": 0.8386,
-      "iv": 0.2553
+      "moneyness": 0.8377,
+      "iv": 0.2591
     },
     {
       "strike": 21800.0,
-      "moneyness": 0.8406,
-      "iv": 0.2454
+      "moneyness": 0.8396,
+      "iv": 0.2296
     },
     {
       "strike": 21850.0,
-      "moneyness": 0.8425,
-      "iv": 0.2493
+      "moneyness": 0.8416,
+      "iv": 0.253
     },
     {
       "strike": 21900.0,
-      "moneyness": 0.8444,
-      "iv": 0.2509
+      "moneyness": 0.8435,
+      "iv": 0.2547
     },
     {
       "strike": 21950.0,
-      "moneyness": 0.8463,
-      "iv": 0.2462
+      "moneyness": 0.8454,
+      "iv": 0.2499
     },
     {
       "strike": 22000.0,
-      "moneyness": 0.8483,
-      "iv": 0.2213
+      "moneyness": 0.8473,
+      "iv": 0.2249
     },
     {
       "strike": 22050.0,
-      "moneyness": 0.8502,
-      "iv": 0.2318
+      "moneyness": 0.8493,
+      "iv": 0.2353
     },
     {
       "strike": 22100.0,
-      "moneyness": 0.8521,
-      "iv": 0.229
+      "moneyness": 0.8512,
+      "iv": 0.2325
     },
     {
       "strike": 22150.0,
-      "moneyness": 0.854,
-      "iv": 0.2211
+      "moneyness": 0.8531,
+      "iv": 0.2245
     },
     {
       "strike": 22200.0,
-      "moneyness": 0.856,
-      "iv": 0.2258
+      "moneyness": 0.8551,
+      "iv": 0.2112
     },
     {
       "strike": 22250.0,
-      "moneyness": 0.8579,
-      "iv": 0.2355
+      "moneyness": 0.857,
+      "iv": 0.2391
     },
     {
       "strike": 22300.0,
-      "moneyness": 0.8598,
-      "iv": 0.2146
+      "moneyness": 0.8589,
+      "iv": 0.2134
     },
     {
       "strike": 22350.0,
-      "moneyness": 0.8618,
-      "iv": 0.2214
+      "moneyness": 0.8608,
+      "iv": 0.2249
     },
     {
       "strike": 22400.0,
-      "moneyness": 0.8637,
-      "iv": 0.2172
+      "moneyness": 0.8628,
+      "iv": 0.2114
     },
     {
       "strike": 22450.0,
-      "moneyness": 0.8656,
-      "iv": 0.2299
+      "moneyness": 0.8647,
+      "iv": 0.2335
     },
     {
       "strike": 22500.0,
-      "moneyness": 0.8675,
-      "iv": 0.2021
+      "moneyness": 0.8666,
+      "iv": 0.2041
     },
     {
       "strike": 22550.0,
-      "moneyness": 0.8695,
-      "iv": 0.2157
+      "moneyness": 0.8685,
+      "iv": 0.2191
     },
     {
       "strike": 22600.0,
-      "moneyness": 0.8714,
-      "iv": 0.2084
+      "moneyness": 0.8705,
+      "iv": 0.1973
     },
     {
       "strike": 22650.0,
-      "moneyness": 0.8733,
-      "iv": 0.2203
+      "moneyness": 0.8724,
+      "iv": 0.2238
     },
     {
       "strike": 22700.0,
-      "moneyness": 0.8753,
-      "iv": 0.2074
+      "moneyness": 0.8743,
+      "iv": 0.2107
     },
     {
       "strike": 22750.0,
-      "moneyness": 0.8772,
-      "iv": 0.2047
+      "moneyness": 0.8762,
+      "iv": 0.208
     },
     {
       "strike": 22800.0,
-      "moneyness": 0.8791,
-      "iv": 0.1937
+      "moneyness": 0.8782,
+      "iv": 0.1983
     },
     {
       "strike": 22850.0,
-      "moneyness": 0.881,
-      "iv": 0.2004
+      "moneyness": 0.8801,
+      "iv": 0.2037
     },
     {
       "strike": 22900.0,
-      "moneyness": 0.883,
-      "iv": 0.1916
+      "moneyness": 0.882,
+      "iv": 0.1947
     },
     {
       "strike": 22950.0,
-      "moneyness": 0.8849,
-      "iv": 0.1877
-    },
-    {
-      "strike": 23000.0,
-      "moneyness": 0.8868,
-      "iv": 0.185
-    },
-    {
-      "strike": 23050.0,
-      "moneyness": 0.8887,
-      "iv": 0.1954
-    },
-    {
-      "strike": 23100.0,
-      "moneyness": 0.8907,
+      "moneyness": 0.8839,
       "iv": 0.1939
     },
     {
-      "strike": 23150.0,
-      "moneyness": 0.8926,
-      "iv": 0.1883
+      "strike": 23000.0,
+      "moneyness": 0.8859,
+      "iv": 0.1885
     },
     {
-      "strike": 23200.0,
-      "moneyness": 0.8945,
-      "iv": 0.178
-    },
-    {
-      "strike": 23250.0,
-      "moneyness": 0.8965,
-      "iv": 0.2237
-    },
-    {
-      "strike": 23300.0,
-      "moneyness": 0.8984,
-      "iv": 0.1793
-    },
-    {
-      "strike": 23350.0,
-      "moneyness": 0.9003,
-      "iv": 0.1913
-    },
-    {
-      "strike": 23400.0,
-      "moneyness": 0.9022,
-      "iv": 0.1735
-    },
-    {
-      "strike": 23450.0,
-      "moneyness": 0.9042,
+      "strike": 23050.0,
+      "moneyness": 0.8878,
       "iv": 0.1904
     },
     {
+      "strike": 23100.0,
+      "moneyness": 0.8897,
+      "iv": 0.1882
+    },
+    {
+      "strike": 23150.0,
+      "moneyness": 0.8916,
+      "iv": 0.1831
+    },
+    {
+      "strike": 23200.0,
+      "moneyness": 0.8936,
+      "iv": 0.1793
+    },
+    {
+      "strike": 23250.0,
+      "moneyness": 0.8955,
+      "iv": 0.2274
+    },
+    {
+      "strike": 23300.0,
+      "moneyness": 0.8974,
+      "iv": 0.1794
+    },
+    {
+      "strike": 23350.0,
+      "moneyness": 0.8993,
+      "iv": 0.177
+    },
+    {
+      "strike": 23400.0,
+      "moneyness": 0.9013,
+      "iv": 0.1736
+    },
+    {
+      "strike": 23450.0,
+      "moneyness": 0.9032,
+      "iv": 0.1738
+    },
+    {
       "strike": 23500.0,
-      "moneyness": 0.9061,
-      "iv": 0.1698
+      "moneyness": 0.9051,
+      "iv": 0.1734
     },
     {
       "strike": 23550.0,
-      "moneyness": 0.908,
-      "iv": 0.1725
+      "moneyness": 0.907,
+      "iv": 0.1805
     },
     {
       "strike": 23600.0,
-      "moneyness": 0.91,
-      "iv": 0.1691
+      "moneyness": 0.909,
+      "iv": 0.1708
     },
     {
       "strike": 23650.0,
-      "moneyness": 0.9119,
-      "iv": 0.1757
+      "moneyness": 0.9109,
+      "iv": 0.1682
     },
     {
       "strike": 23700.0,
-      "moneyness": 0.9138,
-      "iv": 0.1698
+      "moneyness": 0.9128,
+      "iv": 0.1676
     },
     {
       "strike": 23750.0,
-      "moneyness": 0.9157,
-      "iv": 0.1637
+      "moneyness": 0.9148,
+      "iv": 0.1667
     },
     {
       "strike": 23800.0,
-      "moneyness": 0.9177,
-      "iv": 0.1613
+      "moneyness": 0.9167,
+      "iv": 0.1664
     },
     {
       "strike": 23850.0,
-      "moneyness": 0.9196,
-      "iv": 0.1611
+      "moneyness": 0.9186,
+      "iv": 0.1645
     },
     {
       "strike": 23900.0,
-      "moneyness": 0.9215,
-      "iv": 0.1603
+      "moneyness": 0.9205,
+      "iv": 0.165
     },
     {
       "strike": 23950.0,
-      "moneyness": 0.9235,
-      "iv": 0.16
+      "moneyness": 0.9225,
+      "iv": 0.1639
     },
     {
       "strike": 24000.0,
-      "moneyness": 0.9254,
-      "iv": 0.1597
+      "moneyness": 0.9244,
+      "iv": 0.1632
     },
     {
       "strike": 24050.0,
-      "moneyness": 0.9273,
-      "iv": 0.159
+      "moneyness": 0.9263,
+      "iv": 0.165
     },
     {
       "strike": 24100.0,
-      "moneyness": 0.9292,
-      "iv": 0.1566
+      "moneyness": 0.9282,
+      "iv": 0.1622
     },
     {
       "strike": 24150.0,
-      "moneyness": 0.9312,
-      "iv": 0.1556
+      "moneyness": 0.9302,
+      "iv": 0.1598
     },
     {
       "strike": 24200.0,
-      "moneyness": 0.9331,
-      "iv": 0.1545
+      "moneyness": 0.9321,
+      "iv": 0.1611
     },
     {
       "strike": 24250.0,
-      "moneyness": 0.935,
-      "iv": 0.1517
+      "moneyness": 0.934,
+      "iv": 0.1643
     },
     {
       "strike": 24300.0,
-      "moneyness": 0.9369,
-      "iv": 0.1537
+      "moneyness": 0.9359,
+      "iv": 0.1577
     },
     {
       "strike": 24350.0,
-      "moneyness": 0.9389,
-      "iv": 0.149
+      "moneyness": 0.9379,
+      "iv": 0.1582
     },
     {
       "strike": 24400.0,
-      "moneyness": 0.9408,
-      "iv": 0.1508
+      "moneyness": 0.9398,
+      "iv": 0.1559
     },
     {
       "strike": 24450.0,
-      "moneyness": 0.9427,
-      "iv": 0.1476
+      "moneyness": 0.9417,
+      "iv": 0.1534
     },
     {
       "strike": 24500.0,
-      "moneyness": 0.9447,
-      "iv": 0.149
+      "moneyness": 0.9436,
+      "iv": 0.1532
     },
     {
       "strike": 24550.0,
-      "moneyness": 0.9466,
-      "iv": 0.1464
+      "moneyness": 0.9456,
+      "iv": 0.1524
     },
     {
       "strike": 24600.0,
-      "moneyness": 0.9485,
-      "iv": 0.1477
+      "moneyness": 0.9475,
+      "iv": 0.1518
     },
     {
       "strike": 24650.0,
-      "moneyness": 0.9504,
-      "iv": 0.1462
+      "moneyness": 0.9494,
+      "iv": 0.1515
     },
     {
       "strike": 24700.0,
-      "moneyness": 0.9524,
-      "iv": 0.1466
+      "moneyness": 0.9513,
+      "iv": 0.1503
     },
     {
       "strike": 24750.0,
-      "moneyness": 0.9543,
-      "iv": 0.1448
+      "moneyness": 0.9533,
+      "iv": 0.1486
     },
     {
       "strike": 24800.0,
-      "moneyness": 0.9562,
-      "iv": 0.1434
+      "moneyness": 0.9552,
+      "iv": 0.1483
     },
     {
       "strike": 24850.0,
-      "moneyness": 0.9582,
-      "iv": 0.1423
+      "moneyness": 0.9571,
+      "iv": 0.1469
     },
     {
       "strike": 24900.0,
-      "moneyness": 0.9601,
-      "iv": 0.1417
+      "moneyness": 0.959,
+      "iv": 0.146
     },
     {
       "strike": 24950.0,
-      "moneyness": 0.962,
-      "iv": 0.1403
+      "moneyness": 0.961,
+      "iv": 0.1445
     },
     {
       "strike": 25000.0,
-      "moneyness": 0.9639,
-      "iv": 0.1401
+      "moneyness": 0.9629,
+      "iv": 0.1442
     },
     {
       "strike": 25050.0,
-      "moneyness": 0.9659,
-      "iv": 0.1387
+      "moneyness": 0.9648,
+      "iv": 0.1415
     },
     {
       "strike": 25100.0,
-      "moneyness": 0.9678,
-      "iv": 0.1379
+      "moneyness": 0.9667,
+      "iv": 0.1424
     },
     {
       "strike": 25150.0,
-      "moneyness": 0.9697,
-      "iv": 0.1359
+      "moneyness": 0.9687,
+      "iv": 0.1416
     },
     {
       "strike": 25200.0,
-      "moneyness": 0.9716,
-      "iv": 0.136
+      "moneyness": 0.9706,
+      "iv": 0.1399
     },
     {
       "strike": 25250.0,
-      "moneyness": 0.9736,
-      "iv": 0.1368
+      "moneyness": 0.9725,
+      "iv": 0.1396
     },
     {
       "strike": 25300.0,
-      "moneyness": 0.9755,
-      "iv": 0.1343
+      "moneyness": 0.9745,
+      "iv": 0.1394
     },
     {
       "strike": 25350.0,
-      "moneyness": 0.9774,
-      "iv": 0.1349
+      "moneyness": 0.9764,
+      "iv": 0.1375
     },
     {
       "strike": 25400.0,
-      "moneyness": 0.9794,
-      "iv": 0.1331
+      "moneyness": 0.9783,
+      "iv": 0.1375
     },
     {
       "strike": 25450.0,
-      "moneyness": 0.9813,
-      "iv": 0.1341
+      "moneyness": 0.9802,
+      "iv": 0.1345
     },
     {
       "strike": 25500.0,
-      "moneyness": 0.9832,
-      "iv": 0.1304
+      "moneyness": 0.9822,
+      "iv": 0.135
     },
     {
       "strike": 25550.0,
-      "moneyness": 0.9851,
-      "iv": 0.1303
+      "moneyness": 0.9841,
+      "iv": 0.1327
     },
     {
       "strike": 25600.0,
-      "moneyness": 0.9871,
-      "iv": 0.1287
+      "moneyness": 0.986,
+      "iv": 0.1331
     },
     {
       "strike": 25650.0,
-      "moneyness": 0.989,
-      "iv": 0.1288
+      "moneyness": 0.9879,
+      "iv": 0.132
     },
     {
       "strike": 25700.0,
-      "moneyness": 0.9909,
-      "iv": 0.128
+      "moneyness": 0.9899,
+      "iv": 0.1325
     },
     {
       "strike": 25750.0,
-      "moneyness": 0.9929,
-      "iv": 0.1269
+      "moneyness": 0.9918,
+      "iv": 0.132
     },
     {
       "strike": 25800.0,
-      "moneyness": 0.9948,
-      "iv": 0.126
+      "moneyness": 0.9937,
+      "iv": 0.1308
     },
     {
       "strike": 25850.0,
-      "moneyness": 0.9967,
-      "iv": 0.1253
+      "moneyness": 0.9956,
+      "iv": 0.1298
     },
     {
       "strike": 25900.0,
-      "moneyness": 0.9986,
-      "iv": 0.1241
+      "moneyness": 0.9976,
+      "iv": 0.129
     },
     {
       "strike": 25950.0,
-      "moneyness": 1.0006,
-      "iv": 0.1224
+      "moneyness": 0.9995,
+      "iv": 0.1289
     },
     {
       "strike": 26000.0,
-      "moneyness": 1.0025,
-      "iv": 0.1218
+      "moneyness": 1.0014,
+      "iv": 0.1276
     },
     {
       "strike": 26050.0,
-      "moneyness": 1.0044,
-      "iv": 0.1203
+      "moneyness": 1.0033,
+      "iv": 0.1263
     },
     {
       "strike": 26100.0,
-      "moneyness": 1.0063,
-      "iv": 0.1194
+      "moneyness": 1.0053,
+      "iv": 0.126
     },
     {
       "strike": 26150.0,
-      "moneyness": 1.0083,
-      "iv": 0.1192
+      "moneyness": 1.0072,
+      "iv": 0.1213
     },
     {
       "strike": 26200.0,
-      "moneyness": 1.0102,
-      "iv": 0.1161
+      "moneyness": 1.0091,
+      "iv": 0.123
     },
     {
       "strike": 26250.0,
-      "moneyness": 1.0121,
-      "iv": 0.1153
+      "moneyness": 1.011,
+      "iv": 0.1217
     },
     {
       "strike": 26300.0,
-      "moneyness": 1.0141,
-      "iv": 0.1122
+      "moneyness": 1.013,
+      "iv": 0.1204
     },
     {
       "strike": 26350.0,
-      "moneyness": 1.016,
-      "iv": 0.1082
+      "moneyness": 1.0149,
+      "iv": 0.1221
     },
     {
       "strike": 26400.0,
-      "moneyness": 1.0179,
-      "iv": 0.1098
+      "moneyness": 1.0168,
+      "iv": 0.1183
     },
     {
       "strike": 26450.0,
-      "moneyness": 1.0198,
-      "iv": 0.112
+      "moneyness": 1.0187,
+      "iv": 0.115
     },
     {
       "strike": 26500.0,
-      "moneyness": 1.0218,
-      "iv": 0.1056
+      "moneyness": 1.0207,
+      "iv": 0.1169
     },
     {
       "strike": 26550.0,
-      "moneyness": 1.0237,
-      "iv": 0.1027
+      "moneyness": 1.0226,
+      "iv": 0.1135
     },
     {
       "strike": 26600.0,
-      "moneyness": 1.0256,
-      "iv": 0.1055
+      "moneyness": 1.0245,
+      "iv": 0.1134
     },
     {
       "strike": 26650.0,
-      "moneyness": 1.0276,
-      "iv": 0.0784
+      "moneyness": 1.0264,
+      "iv": 0.1093
     },
     {
       "strike": 26700.0,
-      "moneyness": 1.0295,
-      "iv": 0.1003
+      "moneyness": 1.0284,
+      "iv": 0.112
     },
     {
       "strike": 26750.0,
-      "moneyness": 1.0314,
-      "iv": 0.088
+      "moneyness": 1.0303,
+      "iv": 0.107
     },
     {
       "strike": 26800.0,
-      "moneyness": 1.0333,
-      "iv": 0.0954
+      "moneyness": 1.0322,
+      "iv": 0.1121
     },
     {
       "strike": 26850.0,
-      "moneyness": 1.0353,
-      "iv": 0.0622
+      "moneyness": 1.0342,
+      "iv": 0.1065
     },
     {
       "strike": 26900.0,
-      "moneyness": 1.0372,
-      "iv": 0.0926
+      "moneyness": 1.0361,
+      "iv": 0.1042
     },
     {
       "strike": 26950.0,
-      "moneyness": 1.0391,
-      "iv": 0.0556
+      "moneyness": 1.038,
+      "iv": 0.1151
     },
     {
       "strike": 27000.0,
-      "moneyness": 1.0411,
-      "iv": 0.0849
+      "moneyness": 1.0399,
+      "iv": 0.1045
+    },
+    {
+      "strike": 27050.0,
+      "moneyness": 1.0419,
+      "iv": 0.095
+    },
+    {
+      "strike": 27100.0,
+      "moneyness": 1.0438,
+      "iv": 0.0945
+    },
+    {
+      "strike": 27150.0,
+      "moneyness": 1.0457,
+      "iv": 0.094
+    },
+    {
+      "strike": 27200.0,
+      "moneyness": 1.0476,
+      "iv": 0.0908
+    },
+    {
+      "strike": 27250.0,
+      "moneyness": 1.0496,
+      "iv": 0.0935
     }
   ],
   "budget": {
