@@ -94,5 +94,13 @@
     "vix_percentile": 57.53968253968254,
     "spot": 25719.45,
     "candidate_count": 0
+  },
+  {
+    "date": "2026-12-11",
+    "fired": false,
+    "vix": 14.520000457763672,
+    "vix_percentile": 57.93650793650794,
+    "spot": 25921.8,
+    "candidate_count": 0
   }
 ]
