@@ -5,4 +5,4 @@
 {"date": "2026-12-08", "horizon": 5, "prob_up": 0.4921, "spot_at_pred": 25921.19921875, "logged_at": "2026-12-08T21:36:28.058479Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
 {"date": "2026-12-09", "horizon": 5, "prob_up": 0.4923, "spot_at_pred": 25935.349609375, "logged_at": "2026-12-09T21:44:53.884740Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
 {"date": "2026-12-10", "horizon": 5, "prob_up": 0.4854, "spot_at_pred": 25963.349609375, "logged_at": "2026-12-10T23:34:47.529674Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
-{"date": "2026-12-11", "horizon": 5, "prob_up": 0.5227, "spot_at_pred": 25719.44921875, "logged_at": "2026-12-11T20:09:10.254595Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
+{"date": "2026-12-11", "horizon": 5, "prob_up": 0.5227, "spot_at_pred": 25719.44921875, "logged_at": "2026-12-11T23:56:56.818160Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
