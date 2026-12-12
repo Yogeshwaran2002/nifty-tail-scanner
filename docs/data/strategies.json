@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T23:56:53.640211Z",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T02:54:21.755846Z",
   "market_state": {
     "ok": true,
-    "curr": 25719,
-    "rsi14": 59.5,
+    "curr": 25922,
+    "rsi14": 62.5,
     "regime": "uptrend",
-    "sma50": 24125,
-    "sma200": 24007,
+    "sma50": 24188,
+    "sma200": 24008,
     "above_sma50": true,
     "above_sma200": true,
-    "from_high_pct": -2.3,
-    "ret10d_pct": 0.4,
-    "ret20d_pct": 1.7,
+    "from_high_pct": -1.5,
+    "ret10d_pct": -0.9,
+    "ret20d_pct": 3.1,
     "vix_divergence": false,
-    "vix_pct": 57,
+    "vix_pct": 59,
     "action": "HOLD ETFs \u2014 uptrend intact, above SMA50"
   },
   "dip_buy": {
     "fired": false,
     "trigger": null,
-    "drop_pct": -1.6,
+    "drop_pct": -0.9,
     "high_nd": 26151,
-    "curr": 25719,
-    "sma50": 24125,
+    "curr": 25922,
+    "sma50": 24188,
     "in_uptrend": true,
-    "rsi14": 59.5,
+    "rsi14": 62.5,
     "high_conviction": false,
     "etf_symbol": "NIFTYBEES",
     "etf_price": 294.05,
@@ -33,7 +33,7 @@
     "units": 10,
     "cost": 2940.5,
     "reasons": [
-      "no dip: drop -1.6% vs -3.0% threshold; RSI 59.5 above oversold 35"
+      "no dip: drop -0.9% vs -3.0% threshold; RSI 62.5 above oversold 35"
     ],
     "note": "Buy NIFTYBEES when NIFTY dips \u22653.0% from 10-day high (uptrend) or RSI < 35 (oversold). Exit when NIFTY recovers to entry + 3% or after 15 trading days. Not advice."
   },
@@ -521,18 +521,18 @@
     "units": 10,
     "cost": 2940.5,
     "window": "last 1 + first 3 trading days of the month",
-    "in_market_pct": 20.1,
+    "in_market_pct": 20.0,
     "next_window_start": "2026-12-31",
     "backtest": {
-      "days": 493,
+      "days": 494,
       "tom": {
         "total_return_pct": 11.5,
         "cagr_pct": 5.7,
         "max_drawdown_pct": -3.4
       },
       "buyhold": {
-        "total_return_pct": 4.4,
-        "cagr_pct": 2.2,
+        "total_return_pct": 5.2,
+        "cagr_pct": 2.6,
         "max_drawdown_pct": -15.6
       },
       "equity_curve": [
@@ -1205,74 +1205,46 @@
   },
   "swing": {
     "ibs": {
-      "fired": true,
-      "ibs": 0.05,
+      "fired": false,
+      "ibs": 0.921,
       "above_sma200": true,
-      "action": "BUY \u2014 IBS 0.05 < 0.2 (closed near the low in an uptrend); exit when IBS > 0.8",
+      "action": "wait \u2014 IBS 0.92 (fires < 0.2 while above 200-SMA)",
       "note": "Internal Bar Strength mean-reversion. Documented edge, DECAYED since ~2013 and weaker in strong uptrends \u2014 treat as a small tactical add, not a core bet."
     },
     "rsi2": {
       "fired": false,
-      "rsi2": 16.9,
+      "rsi2": 64.5,
       "above_sma200": true,
-      "action": "wait \u2014 RSI(2) 17 (fires < 10 above 200-SMA)",
+      "action": "wait \u2014 RSI(2) 65 (fires < 10 above 200-SMA)",
       "note": "Connors RSI-2 mean-reversion. Famous but heavily in-sample-mined; edge faded post-2010. Best as a FILTER/confirmation, not a standalone trigger."
     },
     "trend_regime": {
       "regime": "trending_up",
-      "adx": 43.0,
+      "adx": 41.2,
       "above_sma200": true,
-      "close": 25719.4,
-      "sma200": 24007.2,
+      "close": 25921.8,
+      "sma200": 24008.2,
       "action": "Trend UP (ADX strong, above 200-SMA) \u2014 momentum/ETF longs favoured; let winners run.",
       "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
     }
   },
-  "long_debit_spread": {
-    "fired": false,
-    "chosen": null,
-    "bull_call": null,
-    "bear_put": null,
-    "ml_direction": "up",
-    "feasible": false,
-    "note": "Debit spread: cost = max loss, fundable at \u20b920k. Direction set by the AI lean when present. EOD prices \u2014 confirm live spread in the broker."
-  },
-  "iron_fly": {
-    "fired": false,
-    "expiry": "2027-01-05",
-    "short_strike": 25900,
-    "wings": [
-      25800,
-      26000
-    ],
-    "credit": -19942.0,
-    "max_loss": 26442.0,
-    "margin_needed": 65000,
-    "feasible": false,
-    "badge": "signal-only",
-    "note": "Iron fly = defined-risk ATM straddle sell. Needs ~\u20b965k margin \u2014 SIGNAL-ONLY at your capital. Shown for learning, not placement."
-  },
-  "chain_context": {
-    "pcr": 1.18,
-    "max_pain": 25700.0,
-    "spot": 25921.8,
-    "pcr_read": "neutral",
-    "label": "FOLKLORE / CONTEXT ONLY \u2014 PCR & max-pain have no robust predictive edge (researched). A mood gauge, never a signal to act on."
-  },
+  "long_debit_spread": null,
+  "iron_fly": null,
+  "chain_context": null,
   "ml_engine": {
     "ok": true,
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "horizon_days": 5,
-    "prob_up": 0.5227,
-    "direction": "up",
-    "lean_pct": 52.3,
+    "prob_up": 0.4833,
+    "direction": "down",
+    "lean_pct": 51.7,
     "confidence": "low",
     "per_model": {
-      "logit": 0.5222,
-      "gbm": 0.5231
+      "logit": 0.5115,
+      "gbm": 0.455
     },
-    "model_spread": 0.0009,
-    "n_train": 978,
+    "model_spread": 0.0565,
+    "n_train": 979,
     "backtest": {
       "accuracy": 0.5166,
       "auc": 0.5439,
@@ -1290,12 +1262,12 @@
       "trust": 0.3
     },
     "sizing": {
-      "fraction": 0.002,
-      "rupees": 41.0,
-      "kelly_full": 0.0454,
+      "fraction": 0.0,
+      "rupees": 0.0,
+      "kelly_full": 0.0,
       "capped_at": 0.25,
       "inputs": {
-        "prob_up": 0.5227,
+        "prob_up": 0.4833,
         "confidence": "low",
         "trust": 0.3,
         "payoff_ratio": 1.0
@@ -1303,17 +1275,18 @@
       "note": "Half-Kelly \u00d7 confidence \u00d7 live-trust, capped. Noisy edge \u21d2 small size by design."
     },
     "act": false,
-    "verdict": "Lean UP (52.3%) but low confidence / low trust \u2014 edge too thin to size; wait for a clearer read.",
+    "verdict": "Lean DOWN (51.7%), low confidence \u2014 hold cash / don't add longs; a down lean is a stay-out, not a short.",
     "note": "ML is a calibrated lean (~52\u201355% ceiling), not a prophecy. Size stays small by design; live-trust shrinks it if the model decays."
   },
   "notes": [
-    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy."
+    "Live chain unavailable (Option chain JSON parse failed for NIFTY: Expecting value: line 2 column 1 (char 1)), using bhavcopy.",
+    "Option chain unavailable. Live API + bhavcopy both failed. ETF + ToM still live."
   ],
   "etf_backtest": {
     "ok": false,
     "reason": "etf backtest error: name 'math' is not defined"
   },
-  "chain_source": "bhavcopy",
+  "chain_source": "cached",
   "spot": 25921.8,
   "disclaimer": "Educational / personal-research tool. NOT investment advice. SEBI FY26 data: ~87.7% of individual F&O traders lost money and option BUYERS lost the most. This strategy is option buying. Trade paper only until results earn trust, and never risk more than the loss budget. EOD data has no live bid-ask spread \u2014 always check the live spread in your broker app before placing any order.\n"
 }
