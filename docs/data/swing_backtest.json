@@ -1,53 +1,53 @@
 {
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-13",
   "ok": true,
-  "window": "2022-09-22 \u2192 2026-12-04",
+  "window": "2022-09-29 \u2192 2026-12-11",
   "rows": 1036,
   "ibs": {
     "full": {
       "trades": 85,
-      "win_rate_pct": 58.8,
-      "avg_trade_pct": 0.025,
-      "total_return_pct": 1.3,
-      "buy_hold_pct": 45.8,
+      "win_rate_pct": 61.2,
+      "avg_trade_pct": 0.048,
+      "total_return_pct": 3.3,
+      "buy_hold_pct": 54.1,
       "best_pct": 3.16,
       "worst_pct": -5.6
     },
     "first_half": {
       "trades": 52,
       "win_rate_pct": 61.5,
-      "avg_trade_pct": 0.062,
-      "total_return_pct": 2.9,
-      "buy_hold_pct": 38.8,
+      "avg_trade_pct": 0.058,
+      "total_return_pct": 2.7,
+      "buy_hold_pct": 44.0,
       "best_pct": 2.02,
       "worst_pct": -3.17
     },
     "second_half": {
       "trades": 33,
-      "win_rate_pct": 54.5,
-      "avg_trade_pct": -0.034,
-      "total_return_pct": -1.6,
-      "buy_hold_pct": 5.6,
+      "win_rate_pct": 60.6,
+      "avg_trade_pct": 0.032,
+      "total_return_pct": 0.6,
+      "buy_hold_pct": 5.9,
       "best_pct": 3.16,
       "worst_pct": -5.6
     }
   },
   "rsi2": {
     "full": {
-      "trades": 35,
-      "win_rate_pct": 68.6,
-      "avg_trade_pct": 0.461,
-      "total_return_pct": 17.2,
-      "buy_hold_pct": 45.8,
+      "trades": 34,
+      "win_rate_pct": 70.6,
+      "avg_trade_pct": 0.514,
+      "total_return_pct": 18.8,
+      "buy_hold_pct": 54.1,
       "best_pct": 3.45,
       "worst_pct": -2.06
     },
     "first_half": {
-      "trades": 21,
-      "win_rate_pct": 66.7,
-      "avg_trade_pct": 0.52,
-      "total_return_pct": 11.3,
-      "buy_hold_pct": 38.8,
+      "trades": 20,
+      "win_rate_pct": 70.0,
+      "avg_trade_pct": 0.613,
+      "total_return_pct": 12.8,
+      "buy_hold_pct": 44.0,
       "best_pct": 3.45,
       "worst_pct": -1.6
     },
@@ -56,32 +56,32 @@
       "win_rate_pct": 71.4,
       "avg_trade_pct": 0.373,
       "total_return_pct": 5.3,
-      "buy_hold_pct": 5.6,
+      "buy_hold_pct": 5.9,
       "best_pct": 1.59,
       "worst_pct": -2.06
     }
   },
   "trend_regime": {
     "regime": "trending_up",
-    "adx": 46.0,
+    "adx": 41.2,
     "above_sma200": true,
-    "close": 25698.9,
-    "sma200": 24004.0,
+    "close": 25921.8,
+    "sma200": 24008.2,
     "action": "Trend UP (ADX strong, above 200-SMA) \u2014 momentum/ETF longs favoured; let winners run.",
     "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
   },
   "ibs_signal": {
     "fired": false,
-    "ibs": 0.7,
+    "ibs": 0.921,
     "above_sma200": true,
-    "action": "wait \u2014 IBS 0.70 (fires < 0.2 while above 200-SMA)",
+    "action": "wait \u2014 IBS 0.92 (fires < 0.2 while above 200-SMA)",
     "note": "Internal Bar Strength mean-reversion. Documented edge, DECAYED since ~2013 and weaker in strong uptrends \u2014 treat as a small tactical add, not a core bet."
   },
   "rsi2_signal": {
     "fired": false,
-    "rsi2": 45.2,
+    "rsi2": 64.5,
     "above_sma200": true,
-    "action": "wait \u2014 RSI(2) 45 (fires < 10 above 200-SMA)",
+    "action": "wait \u2014 RSI(2) 65 (fires < 10 above 200-SMA)",
     "note": "Connors RSI-2 mean-reversion. Famous but heavily in-sample-mined; edge faded post-2010. Best as a FILTER/confirmation, not a standalone trigger."
   }
 }
