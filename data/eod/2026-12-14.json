@@ -1,0 +1,1101 @@
+{
+  "date": "2026-12-14",
+  "spot": 25931.5,
+  "vix": 14.850000381469727,
+  "expiry": "2027-01-25",
+  "put_count": 998,
+  "puts": [
+    {
+      "strike": 21100.0,
+      "close": 6.8,
+      "open_interest": 975.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21250.0,
+      "close": 7.55,
+      "open_interest": 780.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21300.0,
+      "close": 7.1,
+      "open_interest": 585.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21600.0,
+      "close": 12.5,
+      "open_interest": 845.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21650.0,
+      "close": 7.0,
+      "open_interest": 325.0,
+      "volume": 4.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22900.0,
+      "close": 16.0,
+      "open_interest": 2795.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24650.0,
+      "close": 98.5,
+      "open_interest": 7800.0,
+      "volume": 140.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25750.0,
+      "close": 353.75,
+      "open_interest": 15275.0,
+      "volume": 39.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26100.0,
+      "close": 493.0,
+      "open_interest": 88010.0,
+      "volume": 1227.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26350.0,
+      "close": 615.0,
+      "open_interest": 6630.0,
+      "volume": 65.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26600.0,
+      "close": 775.55,
+      "open_interest": 8515.0,
+      "volume": 73.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27000.0,
+      "close": 1047.65,
+      "open_interest": 840775.0,
+      "volume": 2203.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28000.0,
+      "close": 1907.8,
+      "open_interest": 323505.0,
+      "volume": 2629.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26750.0,
+      "close": 880.2,
+      "open_interest": 2925.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24750.0,
+      "close": 116.1,
+      "open_interest": 11505.0,
+      "volume": 108.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23450.0,
+      "close": 26.5,
+      "open_interest": 845.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22600.0,
+      "close": 11.95,
+      "open_interest": 10010.0,
+      "volume": 17.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21000.0,
+      "close": 8.0,
+      "open_interest": 464165.0,
+      "volume": 1174.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21550.0,
+      "close": 8.3,
+      "open_interest": 715.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22350.0,
+      "close": 19.15,
+      "open_interest": 780.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24900.0,
+      "close": 131.65,
+      "open_interest": 83785.0,
+      "volume": 811.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25950.0,
+      "close": 425.2,
+      "open_interest": 15210.0,
+      "volume": 267.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26200.0,
+      "close": 543.55,
+      "open_interest": 583830.0,
+      "volume": 2382.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26800.0,
+      "close": 901.0,
+      "open_interest": 46150.0,
+      "volume": 171.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26850.0,
+      "close": 941.4,
+      "open_interest": 2795.0,
+      "volume": 6.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28300.0,
+      "close": 2059.35,
+      "open_interest": 65.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28600.0,
+      "close": 2475.95,
+      "open_interest": 65.0,
+      "volume": 1.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22050.0,
+      "close": 9.35,
+      "open_interest": 715.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22450.0,
+      "close": 27.5,
+      "open_interest": 715.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23100.0,
+      "close": 20.0,
+      "open_interest": 11180.0,
+      "volume": 4.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23400.0,
+      "close": 24.9,
+      "open_interest": 28145.0,
+      "volume": 52.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24100.0,
+      "close": 50.35,
+      "open_interest": 47450.0,
+      "volume": 257.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24950.0,
+      "close": 139.5,
+      "open_interest": 13650.0,
+      "volume": 103.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25250.0,
+      "close": 202.1,
+      "open_interest": 11570.0,
+      "volume": 125.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25550.0,
+      "close": 281.95,
+      "open_interest": 11765.0,
+      "volume": 168.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26000.0,
+      "close": 448.7,
+      "open_interest": 2230475.0,
+      "volume": 13397.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26450.0,
+      "close": 681.9,
+      "open_interest": 4160.0,
+      "volume": 20.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27050.0,
+      "close": 1098.0,
+      "open_interest": 2470.0,
+      "volume": 3.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27450.0,
+      "close": 1417.75,
+      "open_interest": 455.0,
+      "volume": 3.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27600.0,
+      "close": 1493.35,
+      "open_interest": 780.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27700.0,
+      "close": 1562.2,
+      "open_interest": 455.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27800.0,
+      "close": 1722.45,
+      "open_interest": 390.0,
+      "volume": 1.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27850.0,
+      "close": 1767.65,
+      "open_interest": 325.0,
+      "volume": 3.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21450.0,
+      "close": 15.55,
+      "open_interest": 1170.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22150.0,
+      "close": 14.0,
+      "open_interest": 325.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22950.0,
+      "close": 17.0,
+      "open_interest": 520.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24350.0,
+      "close": 70.25,
+      "open_interest": 7735.0,
+      "volume": 37.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24500.0,
+      "close": 81.3,
+      "open_interest": 754455.0,
+      "volume": 7568.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25200.0,
+      "close": 188.7,
+      "open_interest": 233155.0,
+      "volume": 1461.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25400.0,
+      "close": 238.0,
+      "open_interest": 149890.0,
+      "volume": 1145.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26050.0,
+      "close": 477.2,
+      "open_interest": 12675.0,
+      "volume": 78.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26400.0,
+      "close": 648.15,
+      "open_interest": 163670.0,
+      "volume": 1525.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26500.0,
+      "close": 706.85,
+      "open_interest": 708305.0,
+      "volume": 3324.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26650.0,
+      "close": 803.55,
+      "open_interest": 2795.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27650.0,
+      "close": 1525.35,
+      "open_interest": 260.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27950.0,
+      "close": 1860.0,
+      "open_interest": 260.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21050.0,
+      "close": 8.0,
+      "open_interest": 1300.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21750.0,
+      "close": 7.45,
+      "open_interest": 1170.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22200.0,
+      "close": 12.0,
+      "open_interest": 4420.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22500.0,
+      "close": 10.9,
+      "open_interest": 155805.0,
+      "volume": 935.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23250.0,
+      "close": 24.0,
+      "open_interest": 780.0,
+      "volume": 22.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23550.0,
+      "close": 36.0,
+      "open_interest": 3705.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23900.0,
+      "close": 37.75,
+      "open_interest": 28080.0,
+      "volume": 121.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24300.0,
+      "close": 64.7,
+      "open_interest": 116610.0,
+      "volume": 662.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25000.0,
+      "close": 148.35,
+      "open_interest": 2325115.0,
+      "volume": 20249.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26150.0,
+      "close": 517.4,
+      "open_interest": 11245.0,
+      "volume": 121.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26250.0,
+      "close": 584.0,
+      "open_interest": 19435.0,
+      "volume": 66.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28500.0,
+      "close": 2397.0,
+      "open_interest": 1105.0,
+      "volume": 15.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28650.0,
+      "close": 2410.7,
+      "open_interest": 65.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28400.0,
+      "close": 2151.65,
+      "open_interest": 65.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28250.0,
+      "close": 2138.15,
+      "open_interest": 195.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27200.0,
+      "close": 1227.8,
+      "open_interest": 3575.0,
+      "volume": 7.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26550.0,
+      "close": 757.6,
+      "open_interest": 3770.0,
+      "volume": 34.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25900.0,
+      "close": 409.2,
+      "open_interest": 172510.0,
+      "volume": 4221.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25650.0,
+      "close": 312.15,
+      "open_interest": 11245.0,
+      "volume": 133.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24000.0,
+      "close": 44.45,
+      "open_interest": 1319175.0,
+      "volume": 12731.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23300.0,
+      "close": 20.5,
+      "open_interest": 18785.0,
+      "volume": 5.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23050.0,
+      "close": 22.2,
+      "open_interest": 3445.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22850.0,
+      "close": 22.8,
+      "open_interest": 455.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22700.0,
+      "close": 20.0,
+      "open_interest": 3250.0,
+      "volume": 1.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22400.0,
+      "close": 14.0,
+      "open_interest": 8190.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22100.0,
+      "close": 10.0,
+      "open_interest": 1560.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21200.0,
+      "close": 7.1,
+      "open_interest": 650.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22800.0,
+      "close": 14.35,
+      "open_interest": 12025.0,
+      "volume": 24.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23600.0,
+      "close": 28.1,
+      "open_interest": 31460.0,
+      "volume": 73.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24450.0,
+      "close": 76.55,
+      "open_interest": 4355.0,
+      "volume": 35.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25100.0,
+      "close": 168.6,
+      "open_interest": 104000.0,
+      "volume": 1024.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26300.0,
+      "close": 589.05,
+      "open_interest": 266305.0,
+      "volume": 1971.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26950.0,
+      "close": 1022.9,
+      "open_interest": 1365.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27250.0,
+      "close": 1258.75,
+      "open_interest": 585.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27900.0,
+      "close": 1814.55,
+      "open_interest": 1105.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21500.0,
+      "close": 8.15,
+      "open_interest": 40495.0,
+      "volume": 60.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21950.0,
+      "close": 20.7,
+      "open_interest": 260.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23150.0,
+      "close": 20.2,
+      "open_interest": 845.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23350.0,
+      "close": 23.5,
+      "open_interest": 910.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24050.0,
+      "close": 46.95,
+      "open_interest": 4160.0,
+      "volume": 44.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24800.0,
+      "close": 117.6,
+      "open_interest": 255060.0,
+      "volume": 2036.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27750.0,
+      "close": 1674.5,
+      "open_interest": 325.0,
+      "volume": 4.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28100.0,
+      "close": 2002.7,
+      "open_interest": 195.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28200.0,
+      "close": 2095.15,
+      "open_interest": 260.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 20950.0,
+      "close": 6.95,
+      "open_interest": 2080.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21150.0,
+      "close": 11.5,
+      "open_interest": 650.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21350.0,
+      "close": 7.2,
+      "open_interest": 975.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21800.0,
+      "close": 10.0,
+      "open_interest": 4615.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21850.0,
+      "close": 19.5,
+      "open_interest": 65.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22000.0,
+      "close": 8.5,
+      "open_interest": 257270.0,
+      "volume": 1244.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23500.0,
+      "close": 24.45,
+      "open_interest": 589225.0,
+      "volume": 5846.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23650.0,
+      "close": 33.8,
+      "open_interest": 4810.0,
+      "volume": 12.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23700.0,
+      "close": 30.3,
+      "open_interest": 24830.0,
+      "volume": 173.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23750.0,
+      "close": 34.2,
+      "open_interest": 5915.0,
+      "volume": 12.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23800.0,
+      "close": 33.6,
+      "open_interest": 58240.0,
+      "volume": 397.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24200.0,
+      "close": 56.75,
+      "open_interest": 206830.0,
+      "volume": 852.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24550.0,
+      "close": 86.75,
+      "open_interest": 13455.0,
+      "volume": 92.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25050.0,
+      "close": 156.55,
+      "open_interest": 8775.0,
+      "volume": 99.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25150.0,
+      "close": 179.1,
+      "open_interest": 13520.0,
+      "volume": 46.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25300.0,
+      "close": 211.8,
+      "open_interest": 161785.0,
+      "volume": 2841.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25450.0,
+      "close": 253.8,
+      "open_interest": 12415.0,
+      "volume": 133.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27150.0,
+      "close": 1175.05,
+      "open_interest": 975.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28550.0,
+      "close": 2316.1,
+      "open_interest": 65.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28700.0,
+      "close": 2578.65,
+      "open_interest": 130.0,
+      "volume": 1.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21400.0,
+      "close": 12.05,
+      "open_interest": 1235.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21900.0,
+      "close": 21.75,
+      "open_interest": 715.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22300.0,
+      "close": 12.0,
+      "open_interest": 5330.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22650.0,
+      "close": 28.7,
+      "open_interest": 130.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24850.0,
+      "close": 125.0,
+      "open_interest": 13910.0,
+      "volume": 73.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25500.0,
+      "close": 268.3,
+      "open_interest": 1892345.0,
+      "volume": 16695.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25800.0,
+      "close": 369.2,
+      "open_interest": 231270.0,
+      "volume": 2112.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25850.0,
+      "close": 390.05,
+      "open_interest": 19175.0,
+      "volume": 303.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26700.0,
+      "close": 845.95,
+      "open_interest": 9880.0,
+      "volume": 27.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 26900.0,
+      "close": 984.95,
+      "open_interest": 5070.0,
+      "volume": 8.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27100.0,
+      "close": 1128.65,
+      "open_interest": 2665.0,
+      "volume": 4.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27300.0,
+      "close": 1309.0,
+      "open_interest": 3510.0,
+      "volume": 5.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27350.0,
+      "close": 1318.75,
+      "open_interest": 715.0,
+      "volume": 4.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27500.0,
+      "close": 1455.75,
+      "open_interest": 54275.0,
+      "volume": 281.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27550.0,
+      "close": 1496.9,
+      "open_interest": 325.0,
+      "volume": 4.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 21700.0,
+      "close": 18.8,
+      "open_interest": 260.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22550.0,
+      "close": 22.05,
+      "open_interest": 780.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23200.0,
+      "close": 18.6,
+      "open_interest": 15665.0,
+      "volume": 47.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23850.0,
+      "close": 37.05,
+      "open_interest": 1820.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23950.0,
+      "close": 39.35,
+      "open_interest": 2730.0,
+      "volume": 12.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24150.0,
+      "close": 54.35,
+      "open_interest": 3705.0,
+      "volume": 3.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24250.0,
+      "close": 55.25,
+      "open_interest": 3835.0,
+      "volume": 11.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24400.0,
+      "close": 71.15,
+      "open_interest": 86905.0,
+      "volume": 850.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25350.0,
+      "close": 227.55,
+      "open_interest": 10010.0,
+      "volume": 106.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 27400.0,
+      "close": 1380.85,
+      "open_interest": 910.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28050.0,
+      "close": 1965.0,
+      "open_interest": 260.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28150.0,
+      "close": 2044.1,
+      "open_interest": 325.0,
+      "volume": 2.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28450.0,
+      "close": 2196.55,
+      "open_interest": 65.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22250.0,
+      "close": 23.95,
+      "open_interest": 260.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 22750.0,
+      "close": 22.0,
+      "open_interest": 1755.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 23000.0,
+      "close": 15.35,
+      "open_interest": 883740.0,
+      "volume": 4299.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24600.0,
+      "close": 91.65,
+      "open_interest": 126295.0,
+      "volume": 854.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 24700.0,
+      "close": 104.4,
+      "open_interest": 98020.0,
+      "volume": 1028.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25600.0,
+      "close": 299.0,
+      "open_interest": 139555.0,
+      "volume": 3238.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 25700.0,
+      "close": 331.9,
+      "open_interest": 193115.0,
+      "volume": 1932.0,
+      "expiry": "2027-01-25"
+    },
+    {
+      "strike": 28350.0,
+      "close": 2105.45,
+      "open_interest": 65.0,
+      "volume": 0.0,
+      "expiry": "2027-01-25"
+    }
+  ]
+}
