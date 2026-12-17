@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "days_tested": 70,
+  "days_tested": 71,
   "total_trades": 0,
   "wins": 0,
   "losses": 0,
@@ -362,6 +362,11 @@
     },
     {
       "date": "2026-12-16",
+      "realized_pnl": 0.0,
+      "open_positions": 0
+    },
+    {
+      "date": "2026-12-17",
       "realized_pnl": 0.0,
       "open_positions": 0
     }
