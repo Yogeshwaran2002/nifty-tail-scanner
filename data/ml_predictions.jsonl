@@ -4,9 +4,10 @@
 {"date": "2026-12-07", "horizon": 5, "prob_up": 0.5007, "spot_at_pred": 25698.900390625, "logged_at": "2026-12-07T23:20:45.591101Z", "resolved": true, "outcome_up": 1, "spot_at_resolve": 25931.5}
 {"date": "2026-12-08", "horizon": 5, "prob_up": 0.4921, "spot_at_pred": 25921.19921875, "logged_at": "2026-12-08T21:36:28.058479Z", "resolved": true, "outcome_up": 1, "spot_at_resolve": 25948.650390625}
 {"date": "2026-12-09", "horizon": 5, "prob_up": 0.4923, "spot_at_pred": 25935.349609375, "logged_at": "2026-12-09T21:44:53.884740Z", "resolved": true, "outcome_up": 0, "spot_at_resolve": 25666.69921875}
-{"date": "2026-12-10", "horizon": 5, "prob_up": 0.4854, "spot_at_pred": 25963.349609375, "logged_at": "2026-12-10T23:34:47.529674Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
+{"date": "2026-12-10", "horizon": 5, "prob_up": 0.4854, "spot_at_pred": 25963.349609375, "logged_at": "2026-12-10T23:34:47.529674Z", "resolved": true, "outcome_up": 0, "spot_at_resolve": 25660.25}
 {"date": "2026-12-11", "horizon": 5, "prob_up": 0.5227, "spot_at_pred": 25719.44921875, "logged_at": "2026-12-11T23:56:56.818160Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
 {"date": "2026-12-12", "horizon": 5, "prob_up": 0.4833, "spot_at_pred": 25921.80078125, "logged_at": "2026-12-12T07:21:49.302232Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
 {"date": "2026-12-14", "horizon": 5, "prob_up": 0.4748, "spot_at_pred": 25921.80078125, "logged_at": "2026-12-14T20:02:59.296206Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
 {"date": "2026-12-15", "horizon": 5, "prob_up": 0.456, "spot_at_pred": 25931.5, "logged_at": "2026-12-15T23:51:40.438248Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
 {"date": "2026-12-16", "horizon": 5, "prob_up": 0.4777, "spot_at_pred": 25900.599609375, "logged_at": "2026-12-16T22:28:09.629503Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
+{"date": "2026-12-17", "horizon": 5, "prob_up": 0.5348, "spot_at_pred": 25660.25, "logged_at": "2026-12-17T10:35:40.314308Z", "resolved": false, "outcome_up": null, "spot_at_resolve": null}
