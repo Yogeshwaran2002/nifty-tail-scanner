@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "days_tested": 71,
+  "days_tested": 72,
   "total_trades": 0,
   "wins": 0,
   "losses": 0,
@@ -369,6 +369,11 @@
       "date": "2026-12-17",
       "realized_pnl": 0.0,
       "open_positions": 0
+    },
+    {
+      "date": "2026-12-18",
+      "realized_pnl": 0.0,
+      "open_positions": 1
     }
   ],
   "note": "Tail-risk expects a LOW hit rate with rare large wins. Judge by expectancy and payoff ratio, not win %."
