@@ -1,48 +1,48 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-20",
   "horizon": 5,
   "n_oos": 722,
-  "accuracy": 0.5152,
-  "auc": 0.5291,
-  "brier": 0.2556,
-  "edge_vs_coinflip": 0.0152,
-  "edge_vs_base_rate": 0.0139,
+  "accuracy": 0.5235,
+  "auc": 0.5192,
+  "brier": 0.2578,
+  "edge_vs_coinflip": 0.0235,
+  "edge_vs_base_rate": 0.0235,
   "reliability": [
     {
       "bucket": "0.00\u20130.40",
-      "n": 36,
-      "pred_mean": 0.353,
-      "realized_up": 0.5
+      "n": 17,
+      "pred_mean": 0.337,
+      "realized_up": 0.588
     },
     {
       "bucket": "0.40\u20130.45",
-      "n": 39,
-      "pred_mean": 0.428,
-      "realized_up": 0.41
+      "n": 36,
+      "pred_mean": 0.426,
+      "realized_up": 0.361
     },
     {
       "bucket": "0.45\u20130.50",
-      "n": 87,
-      "pred_mean": 0.482,
-      "realized_up": 0.483
+      "n": 90,
+      "pred_mean": 0.479,
+      "realized_up": 0.444
     },
     {
       "bucket": "0.50\u20130.55",
-      "n": 167,
-      "pred_mean": 0.525,
-      "realized_up": 0.473
+      "n": 177,
+      "pred_mean": 0.531,
+      "realized_up": 0.525
     },
     {
       "bucket": "0.55\u20130.60",
-      "n": 197,
-      "pred_mean": 0.577,
-      "realized_up": 0.518
+      "n": 229,
+      "pred_mean": 0.573,
+      "realized_up": 0.515
     },
     {
       "bucket": "0.60\u20131.01",
-      "n": 196,
-      "pred_mean": 0.637,
-      "realized_up": 0.536
+      "n": 173,
+      "pred_mean": 0.641,
+      "realized_up": 0.503
     }
   ]
 }
