@@ -1,39 +1,39 @@
 {
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T20:39:19.138760Z",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:56:45.515722Z",
   "market_state": {
     "ok": true,
-    "curr": 25563,
-    "rsi14": 52.9,
+    "curr": 25526,
+    "rsi14": 52.0,
     "regime": "neutral",
-    "sma50": 24563,
+    "sma50": 24629,
     "sma200": 24013,
     "above_sma50": true,
     "above_sma200": true,
-    "from_high_pct": -2.9,
-    "ret10d_pct": -1.4,
-    "ret20d_pct": 0.8,
+    "from_high_pct": -3.0,
+    "ret10d_pct": -1.7,
+    "ret20d_pct": -1.1,
     "vix_divergence": false,
-    "vix_pct": 45,
+    "vix_pct": 34,
     "action": "HOLD with wider stop \u2014 trend neutral; watch SMA50 support"
   },
   "dip_buy": {
     "fired": false,
     "trigger": null,
-    "drop_pct": -1.5,
+    "drop_pct": -1.7,
     "high_nd": 25963,
-    "curr": 25563,
-    "sma50": 24563,
+    "curr": 25526,
+    "sma50": 24629,
     "in_uptrend": true,
-    "rsi14": 52.9,
+    "rsi14": 52.0,
     "high_conviction": false,
     "etf_symbol": "NIFTYBEES",
-    "etf_price": 292.62,
+    "etf_price": 290.38,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2926.2,
+    "cost": 2903.8,
     "reasons": [
-      "no dip: drop -1.5% vs -3.0% threshold; RSI 52.9 above oversold 35"
+      "no dip: drop -1.7% vs -3.0% threshold; RSI 52.0 above oversold 35"
     ],
     "note": "Buy NIFTYBEES when NIFTY dips \u22653.0% from 10-day high (uptrend) or RSI < 35 (oversold). Exit when NIFTY recovers to entry + 3% or after 15 trading days. Not advice."
   },
@@ -58,140 +58,140 @@
     "in_cash_slots": 0,
     "hold": [
       "PHARMABEES",
-      "BANKBEES",
-      "ITBEES"
+      "ITBEES",
+      "BANKBEES"
     ],
     "ranked": [
       {
         "symbol": "PHARMABEES",
-        "last": 32.32,
-        "ret_3m_pct": 17.53,
-        "ret_6m_pct": 28.82,
-        "momentum_pct": 23.175,
-        "sma200": 26.41,
+        "last": 32.49,
+        "ret_3m_pct": 17.04,
+        "ret_6m_pct": 27.96,
+        "momentum_pct": 22.5,
+        "sma200": 26.45,
         "trend": "up",
-        "vol_pct": 17.4
-      },
-      {
-        "symbol": "BANKBEES",
-        "last": 657.52,
-        "ret_3m_pct": 13.5,
-        "ret_6m_pct": 11.33,
-        "momentum_pct": 12.415,
-        "sma200": 590.09,
-        "trend": "up",
-        "vol_pct": 18.4
+        "vol_pct": 17.3
       },
       {
         "symbol": "ITBEES",
-        "last": 36.07,
-        "ret_3m_pct": 9.74,
-        "ret_6m_pct": 13.71,
-        "momentum_pct": 11.725000000000001,
-        "sma200": 33.37,
+        "last": 35.94,
+        "ret_3m_pct": 10.96,
+        "ret_6m_pct": 13.66,
+        "momentum_pct": 12.31,
+        "sma200": 33.39,
         "trend": "up",
         "vol_pct": 27.6
       },
       {
-        "symbol": "PSUBNKBEES",
-        "last": 103.67,
-        "ret_3m_pct": 13.61,
-        "ret_6m_pct": 8.1,
-        "momentum_pct": 10.855,
-        "sma200": 96.05,
+        "symbol": "BANKBEES",
+        "last": 651.33,
+        "ret_3m_pct": 11.98,
+        "ret_6m_pct": 8.96,
+        "momentum_pct": 10.47,
+        "sma200": 590.3,
         "trend": "up",
-        "vol_pct": 23.3
+        "vol_pct": 18.5
+      },
+      {
+        "symbol": "PSUBNKBEES",
+        "last": 102.58,
+        "ret_3m_pct": 11.04,
+        "ret_6m_pct": 4.45,
+        "momentum_pct": 7.744999999999999,
+        "sma200": 95.98,
+        "trend": "up",
+        "vol_pct": 23.5
       },
       {
         "symbol": "NIFTYBEES",
-        "last": 292.62,
-        "ret_3m_pct": 10.6,
-        "ret_6m_pct": 7.71,
-        "momentum_pct": 9.155,
-        "sma200": 273.04,
+        "last": 290.38,
+        "ret_3m_pct": 9.13,
+        "ret_6m_pct": 5.99,
+        "momentum_pct": 7.5600000000000005,
+        "sma200": 273.06,
         "trend": "up",
-        "vol_pct": 14.6
+        "vol_pct": 14.7
       },
       {
         "symbol": "CONSUMBEES",
-        "last": 136.35,
-        "ret_3m_pct": 6.26,
-        "ret_6m_pct": 5.78,
-        "momentum_pct": 6.02,
-        "sma200": 128.26,
+        "last": 136.64,
+        "ret_3m_pct": 6.33,
+        "ret_6m_pct": 6.2,
+        "momentum_pct": 6.265000000000001,
+        "sma200": 128.3,
         "trend": "up",
-        "vol_pct": 16.2
+        "vol_pct": 15.9
       },
       {
         "symbol": "JUNIORBEES",
-        "last": 787.55,
-        "ret_3m_pct": 3.26,
-        "ret_6m_pct": 1.65,
-        "momentum_pct": 2.455,
-        "sma200": 762.79,
+        "last": 778.23,
+        "ret_3m_pct": 0.81,
+        "ret_6m_pct": -0.67,
+        "momentum_pct": 0.07,
+        "sma200": 763.04,
         "trend": "up",
-        "vol_pct": 15.3
+        "vol_pct": 15.5
       },
       {
         "symbol": "INFRABEES",
-        "last": 965.26,
-        "ret_3m_pct": 4.26,
-        "ret_6m_pct": -0.63,
-        "momentum_pct": 1.815,
-        "sma200": 951.82,
-        "trend": "up",
-        "vol_pct": 16.0
+        "last": 949.54,
+        "ret_3m_pct": 2.25,
+        "ret_6m_pct": -3.06,
+        "momentum_pct": -0.405,
+        "sma200": 951.36,
+        "trend": "down",
+        "vol_pct": 16.4
       },
       {
         "symbol": "MON100",
-        "last": 291.61,
-        "ret_3m_pct": -11.8,
-        "ret_6m_pct": -11.65,
-        "momentum_pct": -11.725000000000001,
-        "sma200": 303.76,
+        "last": 282.41,
+        "ret_3m_pct": -14.51,
+        "ret_6m_pct": -14.01,
+        "momentum_pct": -14.26,
+        "sma200": 304.44,
         "trend": "down",
-        "vol_pct": 24.4
+        "vol_pct": 47.5
       },
       {
         "symbol": "GOLDBEES",
-        "last": 103.04,
-        "ret_3m_pct": -16.65,
-        "ret_6m_pct": -17.0,
-        "momentum_pct": -16.825,
-        "sma200": 120.93,
+        "last": 101.66,
+        "ret_3m_pct": -18.3,
+        "ret_6m_pct": -16.75,
+        "momentum_pct": -17.525,
+        "sma200": 120.63,
         "trend": "down",
-        "vol_pct": 21.3
+        "vol_pct": 21.6
       }
     ],
     "trade_plan": [
       {
         "symbol": "PHARMABEES",
-        "price": 32.32,
+        "price": 32.49,
         "units": 72,
-        "cost": 2327.04,
-        "weight_pct": 38.8,
-        "vol_pct": 17.4,
-        "stop_price": 28.44,
-        "cash": false
-      },
-      {
-        "symbol": "BANKBEES",
-        "price": 657.52,
-        "units": 3,
-        "cost": 1972.56,
-        "weight_pct": 36.7,
-        "vol_pct": 18.4,
-        "stop_price": 578.62,
+        "cost": 2339.28,
+        "weight_pct": 39.0,
+        "vol_pct": 17.3,
+        "stop_price": 28.59,
         "cash": false
       },
       {
         "symbol": "ITBEES",
-        "price": 36.07,
+        "price": 35.94,
         "units": 40,
-        "cost": 1442.8,
+        "cost": 1437.6,
         "weight_pct": 24.5,
         "vol_pct": 27.6,
-        "stop_price": 31.74,
+        "stop_price": 31.63,
+        "cash": false
+      },
+      {
+        "symbol": "BANKBEES",
+        "price": 651.33,
+        "units": 3,
+        "cost": 1953.99,
+        "weight_pct": 36.5,
+        "vol_pct": 18.5,
+        "stop_price": 573.17,
         "cash": false
       }
     ],
@@ -203,18 +203,18 @@
           "symbol": "PHARMABEES",
           "units": 7,
           "buy_price": 29.86,
-          "now": 32.32,
+          "now": 32.49,
           "cost": 209.02,
-          "value": 226.24,
-          "pnl": 17.22,
-          "pnl_pct": 8.24,
+          "value": 227.43,
+          "pnl": 18.41,
+          "pnl_pct": 8.81,
           "buy_date": "2026-11-25"
         }
       ],
       "total_cost": 209.02,
-      "total_value": 226.24,
-      "total_pnl": 17.22,
-      "total_pnl_pct": 8.24,
+      "total_value": 227.43,
+      "total_pnl": 18.41,
+      "total_pnl_pct": 8.81,
       "note": "REAL money (not paper). Buy prices approximate \u2014 sum to ~\u20b9978. Correct with exact Groww fills if needed."
     },
     "rules": {
@@ -514,23 +514,23 @@
   "turn_of_month": {
     "fired": false,
     "etf": "NIFTYBEES",
-    "etf_price": 292.62,
+    "etf_price": 290.38,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2926.2,
+    "cost": 2903.8,
     "window": "last 1 + first 3 trading days of the month",
     "in_market_pct": 20.1,
     "next_window_start": "2026-12-31",
     "backtest": {
-      "days": 492,
+      "days": 493,
       "tom": {
         "total_return_pct": 11.6,
         "cagr_pct": 5.8,
         "max_drawdown_pct": -3.4
       },
       "buyhold": {
-        "total_return_pct": 7.6,
-        "cagr_pct": 3.8,
+        "total_return_pct": 7.5,
+        "cagr_pct": 3.7,
         "max_drawdown_pct": -15.6
       },
       "equity_curve": [
@@ -1203,93 +1203,45 @@
   },
   "swing": {
     "ibs": {
-      "fired": true,
-      "ibs": 0.13,
+      "fired": false,
+      "ibs": 1.0,
       "above_sma200": true,
-      "action": "BUY \u2014 IBS 0.13 < 0.2 (closed near the low in an uptrend); exit when IBS > 0.8",
+      "action": "wait \u2014 IBS 1.00 (fires < 0.2 while above 200-SMA)",
       "note": "Internal Bar Strength mean-reversion. Documented edge, DECAYED since ~2013 and weaker in strong uptrends \u2014 treat as a small tactical add, not a core bet."
     },
     "rsi2": {
       "fired": false,
-      "rsi2": 15.9,
+      "rsi2": 12.2,
       "above_sma200": true,
-      "action": "wait \u2014 RSI(2) 16 (fires < 10 above 200-SMA)",
+      "action": "wait \u2014 RSI(2) 12 (fires < 10 above 200-SMA)",
       "note": "Connors RSI-2 mean-reversion. Famous but heavily in-sample-mined; edge faded post-2010. Best as a FILTER/confirmation, not a standalone trigger."
     },
     "trend_regime": {
       "regime": "trending_up",
-      "adx": 30.2,
+      "adx": 28.5,
       "above_sma200": true,
-      "close": 25562.6,
-      "sma200": 24013.1,
+      "close": 25526.0,
+      "sma200": 24013.2,
       "action": "Trend UP (ADX strong, above 200-SMA) \u2014 momentum/ETF longs favoured; let winners run.",
       "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
     }
   },
-  "long_debit_spread": {
-    "fired": true,
-    "chosen": {
-      "kind": "bear_put",
-      "expiry": "2027-01-12",
-      "dte": 21,
-      "long_strike": 25450.0,
-      "short_strike": 25350.0,
-      "cost_debit": 1713.0,
-      "max_loss": 1713.0,
-      "max_profit": 4787.0,
-      "rr": 2.8
-    },
-    "bull_call": null,
-    "bear_put": {
-      "kind": "bear_put",
-      "expiry": "2027-01-12",
-      "dte": 21,
-      "long_strike": 25450.0,
-      "short_strike": 25350.0,
-      "cost_debit": 1713.0,
-      "max_loss": 1713.0,
-      "max_profit": 4787.0,
-      "rr": 2.8
-    },
-    "ml_direction": "up",
-    "feasible": true,
-    "note": "Debit spread: cost = max loss, fundable at \u20b920k. Direction set by the AI lean when present. EOD prices \u2014 confirm live spread in the broker."
-  },
-  "iron_fly": {
-    "fired": false,
-    "expiry": "2027-01-12",
-    "short_strike": 25450,
-    "wings": [
-      25350,
-      25550
-    ],
-    "credit": -188.0,
-    "max_loss": 6688.0,
-    "margin_needed": 65000,
-    "feasible": false,
-    "badge": "signal-only",
-    "note": "Iron fly = defined-risk ATM straddle sell. Needs ~\u20b965k margin \u2014 SIGNAL-ONLY at your capital. Shown for learning, not placement."
-  },
-  "chain_context": {
-    "pcr": 0.77,
-    "max_pain": 25650.0,
-    "spot": 25465.2,
-    "pcr_read": "neutral",
-    "label": "FOLKLORE / CONTEXT ONLY \u2014 PCR & max-pain have no robust predictive edge (researched). A mood gauge, never a signal to act on."
-  },
+  "long_debit_spread": null,
+  "iron_fly": null,
+  "chain_context": null,
   "ml_engine": {
     "ok": true,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-23",
     "horizon_days": 5,
-    "prob_up": 0.5002,
+    "prob_up": 0.5556,
     "direction": "up",
-    "lean_pct": 50.0,
-    "confidence": "low",
+    "lean_pct": 55.6,
+    "confidence": "medium",
     "per_model": {
-      "logit": 0.5343,
-      "gbm": 0.4661
+      "logit": 0.5696,
+      "gbm": 0.5416
     },
-    "model_spread": 0.0682,
+    "model_spread": 0.028,
     "n_train": 978,
     "backtest": {
       "accuracy": 0.5235,
@@ -1308,30 +1260,31 @@
       "trust": 1.0
     },
     "sizing": {
-      "fraction": 0.0001,
-      "rupees": 1.0,
-      "kelly_full": 0.0004,
+      "fraction": 0.0334,
+      "rupees": 667.0,
+      "kelly_full": 0.1112,
       "capped_at": 0.25,
       "inputs": {
-        "prob_up": 0.5002,
-        "confidence": "low",
+        "prob_up": 0.5556,
+        "confidence": "medium",
         "trust": 1.0,
         "payoff_ratio": 1.0
       },
       "note": "Half-Kelly \u00d7 confidence \u00d7 live-trust, capped. Noisy edge \u21d2 small size by design."
     },
-    "act": false,
-    "verdict": "Lean UP (50.0%) but low confidence / low trust \u2014 edge too thin to size; wait for a clearer read.",
+    "act": true,
+    "verdict": "Lean UP (55.6%), medium confidence \u2014 deploy \u2248 \u20b9667 (3.3% of \u20b920000).",
     "note": "ML is a calibrated lean (~52\u201355% ceiling), not a prophecy. Size stays small by design; live-trust shrinks it if the model decays."
   },
   "notes": [
-    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy."
+    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy.",
+    "Option chain unavailable. Live API + bhavcopy both failed. ETF + ToM still live."
   ],
   "etf_backtest": {
     "ok": false,
     "reason": "etf backtest error: name 'math' is not defined"
   },
-  "chain_source": "bhavcopy",
+  "chain_source": "cached",
   "spot": 25465.2,
   "disclaimer": "Educational / personal-research tool. NOT investment advice. SEBI FY26 data: ~87.7% of individual F&O traders lost money and option BUYERS lost the most. This strategy is option buying. Trade paper only until results earn trust, and never risk more than the loss budget. EOD data has no live bid-ask spread \u2014 always check the live spread in your broker app before placing any order.\n"
 }
