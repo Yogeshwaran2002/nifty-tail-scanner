@@ -1,39 +1,39 @@
 {
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T20:22:31.546057Z",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T10:56:53.158205Z",
   "market_state": {
     "ok": true,
-    "curr": 25563,
-    "rsi14": 52.9,
+    "curr": 25280,
+    "rsi14": 46.1,
     "regime": "neutral",
-    "sma50": 24563,
-    "sma200": 24013,
+    "sma50": 24746,
+    "sma200": 24017,
     "above_sma50": true,
     "above_sma200": true,
-    "from_high_pct": -2.9,
-    "ret10d_pct": -1.4,
-    "ret20d_pct": 0.8,
+    "from_high_pct": -4.0,
+    "ret10d_pct": -2.5,
+    "ret20d_pct": -1.3,
     "vix_divergence": false,
-    "vix_pct": 45,
+    "vix_pct": 29,
     "action": "HOLD with wider stop \u2014 trend neutral; watch SMA50 support"
   },
   "dip_buy": {
     "fired": false,
     "trigger": null,
-    "drop_pct": -1.5,
-    "high_nd": 25963,
-    "curr": 25563,
-    "sma50": 24563,
+    "drop_pct": -2.5,
+    "high_nd": 25932,
+    "curr": 25280,
+    "sma50": 24746,
     "in_uptrend": true,
-    "rsi14": 52.9,
+    "rsi14": 46.1,
     "high_conviction": false,
     "etf_symbol": "NIFTYBEES",
-    "etf_price": 290.45,
+    "etf_price": 288.53,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2904.5,
+    "cost": 2885.3,
     "reasons": [
-      "no dip: drop -1.5% vs -3.0% threshold; RSI 52.9 above oversold 35"
+      "no dip: drop -2.5% vs -3.0% threshold; RSI 46.1 above oversold 35"
     ],
     "note": "Buy NIFTYBEES when NIFTY dips \u22653.0% from 10-day high (uptrend) or RSI < 35 (oversold). Exit when NIFTY recovers to entry + 3% or after 15 trading days. Not advice."
   },
@@ -64,134 +64,134 @@
     "ranked": [
       {
         "symbol": "PHARMABEES",
-        "last": 32.49,
-        "ret_3m_pct": 17.04,
-        "ret_6m_pct": 27.96,
-        "momentum_pct": 22.5,
-        "sma200": 26.45,
+        "last": 32.42,
+        "ret_3m_pct": 17.12,
+        "ret_6m_pct": 26.2,
+        "momentum_pct": 21.66,
+        "sma200": 26.5,
         "trend": "up",
-        "vol_pct": 17.3
+        "vol_pct": 17.4
       },
       {
         "symbol": "ITBEES",
-        "last": 36.29,
-        "ret_3m_pct": 12.35,
-        "ret_6m_pct": 13.76,
-        "momentum_pct": 13.055,
-        "sma200": 33.38,
+        "last": 35.15,
+        "ret_3m_pct": 10.05,
+        "ret_6m_pct": 15.59,
+        "momentum_pct": 12.82,
+        "sma200": 33.4,
         "trend": "up",
-        "vol_pct": 27.6
+        "vol_pct": 27.9
       },
       {
         "symbol": "BANKBEES",
-        "last": 650.04,
-        "ret_3m_pct": 11.56,
-        "ret_6m_pct": 9.5,
-        "momentum_pct": 10.530000000000001,
-        "sma200": 590.19,
+        "last": 651.82,
+        "ret_3m_pct": 11.69,
+        "ret_6m_pct": 9.12,
+        "momentum_pct": 10.405,
+        "sma200": 590.41,
         "trend": "up",
-        "vol_pct": 18.6
-      },
-      {
-        "symbol": "NIFTYBEES",
-        "last": 290.45,
-        "ret_3m_pct": 9.6,
-        "ret_6m_pct": 6.35,
-        "momentum_pct": 7.975,
-        "sma200": 273.05,
-        "trend": "up",
-        "vol_pct": 14.7
+        "vol_pct": 18.5
       },
       {
         "symbol": "PSUBNKBEES",
-        "last": 102.19,
-        "ret_3m_pct": 10.82,
-        "ret_6m_pct": 4.78,
-        "momentum_pct": 7.800000000000001,
-        "sma200": 96.01,
+        "last": 103.0,
+        "ret_3m_pct": 11.17,
+        "ret_6m_pct": 5.6,
+        "momentum_pct": 8.385,
+        "sma200": 95.94,
         "trend": "up",
-        "vol_pct": 23.5
+        "vol_pct": 23.4
+      },
+      {
+        "symbol": "NIFTYBEES",
+        "last": 288.53,
+        "ret_3m_pct": 8.25,
+        "ret_6m_pct": 5.71,
+        "momentum_pct": 6.98,
+        "sma200": 273.06,
+        "trend": "up",
+        "vol_pct": 14.8
       },
       {
         "symbol": "CONSUMBEES",
-        "last": 136.64,
-        "ret_3m_pct": 6.33,
-        "ret_6m_pct": 6.2,
-        "momentum_pct": 6.265000000000001,
-        "sma200": 128.3,
+        "last": 135.33,
+        "ret_3m_pct": 5.54,
+        "ret_6m_pct": 6.64,
+        "momentum_pct": 6.09,
+        "sma200": 128.35,
         "trend": "up",
-        "vol_pct": 15.9
+        "vol_pct": 16.1
       },
       {
         "symbol": "JUNIORBEES",
-        "last": 777.08,
-        "ret_3m_pct": 1.6,
-        "ret_6m_pct": -0.35,
-        "momentum_pct": 0.625,
-        "sma200": 762.93,
+        "last": 776.48,
+        "ret_3m_pct": -0.59,
+        "ret_6m_pct": -0.58,
+        "momentum_pct": -0.585,
+        "sma200": 763.13,
         "trend": "up",
-        "vol_pct": 15.5
+        "vol_pct": 15.4
       },
       {
         "symbol": "INFRABEES",
-        "last": 948.33,
-        "ret_3m_pct": 2.41,
-        "ret_6m_pct": -3.0,
-        "momentum_pct": -0.29499999999999993,
-        "sma200": 951.58,
+        "last": 945.43,
+        "ret_3m_pct": 1.05,
+        "ret_6m_pct": -3.66,
+        "momentum_pct": -1.3050000000000002,
+        "sma200": 951.11,
         "trend": "down",
-        "vol_pct": 16.5
+        "vol_pct": 16.4
       },
       {
         "symbol": "MON100",
-        "last": 287.79,
-        "ret_3m_pct": -10.74,
-        "ret_6m_pct": -13.25,
-        "momentum_pct": -11.995000000000001,
-        "sma200": 304.17,
+        "last": 283.5,
+        "ret_3m_pct": -14.15,
+        "ret_6m_pct": -15.61,
+        "momentum_pct": -14.879999999999999,
+        "sma200": 304.74,
         "trend": "down",
         "vol_pct": 47.4
       },
       {
         "symbol": "GOLDBEES",
-        "last": 101.27,
-        "ret_3m_pct": -18.93,
-        "ret_6m_pct": -18.17,
-        "momentum_pct": -18.55,
-        "sma200": 120.78,
+        "last": 102.81,
+        "ret_3m_pct": -18.71,
+        "ret_6m_pct": -14.17,
+        "momentum_pct": -16.44,
+        "sma200": 120.5,
         "trend": "down",
-        "vol_pct": 21.5
+        "vol_pct": 21.8
       }
     ],
     "trade_plan": [
       {
         "symbol": "PHARMABEES",
-        "price": 32.49,
+        "price": 32.42,
         "units": 72,
-        "cost": 2339.28,
-        "weight_pct": 39.1,
-        "vol_pct": 17.3,
-        "stop_price": 28.59,
+        "cost": 2334.24,
+        "weight_pct": 39.0,
+        "vol_pct": 17.4,
+        "stop_price": 28.53,
         "cash": false
       },
       {
         "symbol": "ITBEES",
-        "price": 36.29,
-        "units": 40,
-        "cost": 1451.6,
-        "weight_pct": 24.5,
-        "vol_pct": 27.6,
-        "stop_price": 31.94,
+        "price": 35.15,
+        "units": 41,
+        "cost": 1441.15,
+        "weight_pct": 24.3,
+        "vol_pct": 27.9,
+        "stop_price": 30.93,
         "cash": false
       },
       {
         "symbol": "BANKBEES",
-        "price": 650.04,
+        "price": 651.82,
         "units": 3,
-        "cost": 1950.12,
-        "weight_pct": 36.4,
-        "vol_pct": 18.6,
-        "stop_price": 572.04,
+        "cost": 1955.46,
+        "weight_pct": 36.7,
+        "vol_pct": 18.5,
+        "stop_price": 573.6,
         "cash": false
       }
     ],
@@ -203,18 +203,18 @@
           "symbol": "PHARMABEES",
           "units": 7,
           "buy_price": 29.86,
-          "now": 32.49,
+          "now": 32.42,
           "cost": 209.02,
-          "value": 227.43,
-          "pnl": 18.41,
-          "pnl_pct": 8.81,
+          "value": 226.94,
+          "pnl": 17.92,
+          "pnl_pct": 8.57,
           "buy_date": "2026-11-25"
         }
       ],
       "total_cost": 209.02,
-      "total_value": 227.43,
-      "total_pnl": 18.41,
-      "total_pnl_pct": 8.81,
+      "total_value": 226.94,
+      "total_pnl": 17.92,
+      "total_pnl_pct": 8.57,
       "note": "REAL money (not paper). Buy prices approximate \u2014 sum to ~\u20b9978. Correct with exact Groww fills if needed."
     },
     "rules": {
@@ -516,23 +516,23 @@
   "turn_of_month": {
     "fired": false,
     "etf": "NIFTYBEES",
-    "etf_price": 290.45,
+    "etf_price": 288.53,
     "budget_inr": 3000,
     "units": 10,
-    "cost": 2904.5,
+    "cost": 2885.3,
     "window": "last 1 + first 3 trading days of the month",
-    "in_market_pct": 20.1,
+    "in_market_pct": 20.0,
     "next_window_start": "2026-12-31",
     "backtest": {
-      "days": 492,
+      "days": 494,
       "tom": {
-        "total_return_pct": 11.6,
-        "cagr_pct": 5.8,
+        "total_return_pct": 11.0,
+        "cagr_pct": 5.5,
         "max_drawdown_pct": -3.4
       },
       "buyhold": {
-        "total_return_pct": 7.6,
-        "cagr_pct": 3.8,
+        "total_return_pct": 6.5,
+        "cagr_pct": 3.3,
         "max_drawdown_pct": -15.6
       },
       "equity_curve": [
@@ -542,659 +542,659 @@
         },
         {
           "i": 3,
-          "equity": 1.0025
+          "equity": 0.9965
         },
         {
           "i": 6,
-          "equity": 1.0067
+          "equity": 1.0194
         },
         {
           "i": 9,
-          "equity": 1.0013
+          "equity": 0.9953
         },
         {
           "i": 12,
-          "equity": 1.0013
+          "equity": 0.9953
         },
         {
           "i": 15,
-          "equity": 1.0013
+          "equity": 0.9953
         },
         {
           "i": 18,
-          "equity": 1.0013
+          "equity": 0.9953
         },
         {
           "i": 21,
-          "equity": 1.0013
+          "equity": 0.9953
         },
         {
           "i": 24,
-          "equity": 1.0013
+          "equity": 0.9953
         },
         {
           "i": 27,
-          "equity": 1.0013
+          "equity": 0.9953
         },
         {
           "i": 30,
-          "equity": 0.995
+          "equity": 1.0051
         },
         {
           "i": 33,
-          "equity": 1.0093
+          "equity": 1.0033
         },
         {
           "i": 36,
-          "equity": 1.0093
+          "equity": 1.0033
         },
         {
           "i": 39,
-          "equity": 1.0093
+          "equity": 1.0033
         },
         {
           "i": 42,
-          "equity": 1.0093
+          "equity": 1.0033
         },
         {
           "i": 45,
-          "equity": 1.0093
+          "equity": 1.0033
         },
         {
           "i": 48,
-          "equity": 1.0093
+          "equity": 1.003
         },
         {
           "i": 51,
-          "equity": 1.019
+          "equity": 1.0223
         },
         {
           "i": 54,
-          "equity": 1.0285
+          "equity": 1.0223
         },
         {
           "i": 57,
-          "equity": 1.0285
+          "equity": 1.0223
         },
         {
           "i": 60,
-          "equity": 1.0285
+          "equity": 1.0223
         },
         {
           "i": 63,
-          "equity": 1.0285
+          "equity": 1.0223
         },
         {
           "i": 66,
-          "equity": 1.0285
+          "equity": 1.0223
         },
         {
           "i": 69,
-          "equity": 1.0203
+          "equity": 1.0106
         },
         {
           "i": 72,
-          "equity": 1.0016
+          "equity": 0.9956
         },
         {
           "i": 75,
-          "equity": 1.0016
+          "equity": 0.9956
         },
         {
           "i": 78,
-          "equity": 1.0016
+          "equity": 0.9956
         },
         {
           "i": 81,
-          "equity": 1.0016
+          "equity": 0.9956
         },
         {
           "i": 84,
-          "equity": 1.0016
+          "equity": 0.9956
         },
         {
           "i": 87,
-          "equity": 1.0021
-        },
-        {
-          "i": 90,
-          "equity": 1.0049
-        },
-        {
-          "i": 93,
-          "equity": 1.0049
-        },
-        {
-          "i": 96,
-          "equity": 1.0049
-        },
-        {
-          "i": 99,
-          "equity": 1.0049
-        },
-        {
-          "i": 102,
-          "equity": 1.0049
-        },
-        {
-          "i": 105,
-          "equity": 1.0049
-        },
-        {
-          "i": 108,
-          "equity": 1.0035
-        },
-        {
-          "i": 111,
-          "equity": 1.0049
-        },
-        {
-          "i": 114,
-          "equity": 1.0049
-        },
-        {
-          "i": 117,
-          "equity": 1.0049
-        },
-        {
-          "i": 120,
-          "equity": 1.0049
-        },
-        {
-          "i": 123,
-          "equity": 1.0049
-        },
-        {
-          "i": 126,
-          "equity": 1.0049
-        },
-        {
-          "i": 129,
-          "equity": 1.0059
-        },
-        {
-          "i": 132,
-          "equity": 1.0027
-        },
-        {
-          "i": 135,
-          "equity": 1.0027
-        },
-        {
-          "i": 138,
-          "equity": 1.0027
-        },
-        {
-          "i": 141,
-          "equity": 1.0027
-        },
-        {
-          "i": 144,
-          "equity": 1.0027
-        },
-        {
-          "i": 147,
-          "equity": 1.0027
-        },
-        {
-          "i": 150,
-          "equity": 1.0027
-        },
-        {
-          "i": 153,
           "equity": 1.0008
         },
         {
+          "i": 90,
+          "equity": 0.9989
+        },
+        {
+          "i": 93,
+          "equity": 0.9989
+        },
+        {
+          "i": 96,
+          "equity": 0.9989
+        },
+        {
+          "i": 99,
+          "equity": 0.9989
+        },
+        {
+          "i": 102,
+          "equity": 0.9989
+        },
+        {
+          "i": 105,
+          "equity": 0.9989
+        },
+        {
+          "i": 108,
+          "equity": 0.9905
+        },
+        {
+          "i": 111,
+          "equity": 0.9989
+        },
+        {
+          "i": 114,
+          "equity": 0.9989
+        },
+        {
+          "i": 117,
+          "equity": 0.9989
+        },
+        {
+          "i": 120,
+          "equity": 0.9989
+        },
+        {
+          "i": 123,
+          "equity": 0.9989
+        },
+        {
+          "i": 126,
+          "equity": 0.9989
+        },
+        {
+          "i": 129,
+          "equity": 0.9964
+        },
+        {
+          "i": 132,
+          "equity": 0.9967
+        },
+        {
+          "i": 135,
+          "equity": 0.9967
+        },
+        {
+          "i": 138,
+          "equity": 0.9967
+        },
+        {
+          "i": 141,
+          "equity": 0.9967
+        },
+        {
+          "i": 144,
+          "equity": 0.9967
+        },
+        {
+          "i": 147,
+          "equity": 0.9967
+        },
+        {
+          "i": 150,
+          "equity": 0.9967
+        },
+        {
+          "i": 153,
+          "equity": 0.9919
+        },
+        {
           "i": 156,
-          "equity": 0.9948
+          "equity": 0.9889
         },
         {
           "i": 159,
-          "equity": 0.9948
+          "equity": 0.9889
         },
         {
           "i": 162,
-          "equity": 0.9948
+          "equity": 0.9889
         },
         {
           "i": 165,
-          "equity": 0.9948
+          "equity": 0.9889
         },
         {
           "i": 168,
-          "equity": 0.9948
+          "equity": 0.9889
         },
         {
           "i": 171,
-          "equity": 1.0029
+          "equity": 0.995
         },
         {
           "i": 174,
-          "equity": 1.0073
+          "equity": 1.0013
         },
         {
           "i": 177,
-          "equity": 1.0073
+          "equity": 1.0013
         },
         {
           "i": 180,
-          "equity": 1.0073
+          "equity": 1.0013
         },
         {
           "i": 183,
-          "equity": 1.0073
+          "equity": 1.0013
         },
         {
           "i": 186,
-          "equity": 1.0073
+          "equity": 1.0013
         },
         {
           "i": 189,
-          "equity": 1.0073
+          "equity": 1.0013
         },
         {
           "i": 192,
-          "equity": 1.0073
+          "equity": 1.0105
         },
         {
           "i": 195,
-          "equity": 1.0264
+          "equity": 1.0215
         },
         {
           "i": 198,
-          "equity": 1.0277
+          "equity": 1.0215
         },
         {
           "i": 201,
-          "equity": 1.0277
+          "equity": 1.0215
         },
         {
           "i": 204,
-          "equity": 1.0277
+          "equity": 1.0215
         },
         {
           "i": 207,
-          "equity": 1.0277
+          "equity": 1.0215
         },
         {
           "i": 210,
-          "equity": 1.0277
+          "equity": 1.0215
         },
         {
           "i": 213,
-          "equity": 1.0277
+          "equity": 1.0232
         },
         {
           "i": 216,
-          "equity": 1.0192
+          "equity": 1.0124
         },
         {
           "i": 219,
-          "equity": 1.0185
+          "equity": 1.0124
         },
         {
           "i": 222,
-          "equity": 1.0185
+          "equity": 1.0124
         },
         {
           "i": 225,
-          "equity": 1.0185
+          "equity": 1.0124
         },
         {
           "i": 228,
-          "equity": 1.0185
+          "equity": 1.0124
         },
         {
           "i": 231,
-          "equity": 1.0185
+          "equity": 1.0124
         },
         {
           "i": 234,
-          "equity": 1.0119
+          "equity": 1.004
         },
         {
           "i": 237,
-          "equity": 1.0119
+          "equity": 1.0059
         },
         {
           "i": 240,
-          "equity": 1.0119
+          "equity": 1.0059
         },
         {
           "i": 243,
-          "equity": 1.0119
+          "equity": 1.0059
         },
         {
           "i": 246,
-          "equity": 1.0119
+          "equity": 1.0059
         },
         {
           "i": 249,
-          "equity": 1.0119
+          "equity": 1.0059
         },
         {
           "i": 252,
-          "equity": 1.0119
+          "equity": 1.0059
         },
         {
           "i": 255,
-          "equity": 1.0126
+          "equity": 1.0135
         },
         {
           "i": 258,
-          "equity": 1.0138
+          "equity": 1.0078
         },
         {
           "i": 261,
-          "equity": 1.0138
+          "equity": 1.0078
         },
         {
           "i": 264,
-          "equity": 1.0138
+          "equity": 1.0078
         },
         {
           "i": 267,
-          "equity": 1.0138
+          "equity": 1.0078
         },
         {
           "i": 270,
-          "equity": 1.0138
+          "equity": 1.0078
         },
         {
           "i": 273,
-          "equity": 1.0138
+          "equity": 1.0078
         },
         {
           "i": 276,
-          "equity": 1.0301
+          "equity": 1.0259
         },
         {
           "i": 279,
-          "equity": 1.0267
+          "equity": 1.0206
         },
         {
           "i": 282,
-          "equity": 1.0267
+          "equity": 1.0206
         },
         {
           "i": 285,
-          "equity": 1.0267
+          "equity": 1.0206
         },
         {
           "i": 288,
-          "equity": 1.0267
+          "equity": 1.0206
         },
         {
           "i": 291,
-          "equity": 1.0267
+          "equity": 1.0206
         },
         {
           "i": 294,
-          "equity": 1.0267
+          "equity": 1.0079
         },
         {
           "i": 297,
-          "equity": 1.0099
+          "equity": 0.9911
         },
         {
           "i": 300,
-          "equity": 0.997
+          "equity": 0.9911
         },
         {
           "i": 303,
-          "equity": 0.997
+          "equity": 0.9911
         },
         {
           "i": 306,
-          "equity": 0.997
+          "equity": 0.9911
         },
         {
           "i": 309,
-          "equity": 0.997
+          "equity": 0.9911
         },
         {
           "i": 312,
-          "equity": 0.997
+          "equity": 0.9911
         },
         {
           "i": 315,
-          "equity": 1.0141
+          "equity": 1.0193
         },
         {
           "i": 318,
-          "equity": 1.0324
+          "equity": 1.0262
         },
         {
           "i": 321,
-          "equity": 1.0324
+          "equity": 1.0262
         },
         {
           "i": 324,
-          "equity": 1.0324
+          "equity": 1.0262
         },
         {
           "i": 327,
-          "equity": 1.0324
+          "equity": 1.0262
         },
         {
           "i": 330,
-          "equity": 1.0324
+          "equity": 1.0262
         },
         {
           "i": 333,
-          "equity": 1.0324
+          "equity": 1.0314
         },
         {
           "i": 336,
-          "equity": 1.0468
+          "equity": 1.0403
         },
         {
           "i": 339,
-          "equity": 1.0466
+          "equity": 1.0403
         },
         {
           "i": 342,
-          "equity": 1.0466
+          "equity": 1.0403
         },
         {
           "i": 345,
-          "equity": 1.0466
+          "equity": 1.0403
         },
         {
           "i": 348,
-          "equity": 1.0466
+          "equity": 1.0403
         },
         {
           "i": 351,
-          "equity": 1.0466
+          "equity": 1.0403
         },
         {
           "i": 354,
-          "equity": 1.0437
+          "equity": 1.034
         },
         {
           "i": 357,
-          "equity": 1.0407
+          "equity": 1.0345
         },
         {
           "i": 360,
-          "equity": 1.0407
+          "equity": 1.0345
         },
         {
           "i": 363,
-          "equity": 1.0407
+          "equity": 1.0345
         },
         {
           "i": 366,
-          "equity": 1.0407
+          "equity": 1.0345
         },
         {
           "i": 369,
-          "equity": 1.0407
+          "equity": 1.0345
         },
         {
           "i": 372,
-          "equity": 1.0407
+          "equity": 1.0345
         },
         {
           "i": 375,
-          "equity": 1.0543
+          "equity": 1.0521
         },
         {
           "i": 378,
-          "equity": 1.0654
+          "equity": 1.059
         },
         {
           "i": 381,
-          "equity": 1.0654
+          "equity": 1.059
         },
         {
           "i": 384,
-          "equity": 1.0654
+          "equity": 1.059
         },
         {
           "i": 387,
-          "equity": 1.0654
+          "equity": 1.059
         },
         {
           "i": 390,
-          "equity": 1.0654
+          "equity": 1.059
         },
         {
           "i": 393,
-          "equity": 1.0654
+          "equity": 1.059
         },
         {
           "i": 396,
-          "equity": 1.0654
-        },
-        {
-          "i": 399,
           "equity": 1.0759
         },
         {
+          "i": 399,
+          "equity": 1.0699
+        },
+        {
           "i": 402,
-          "equity": 1.0764
+          "equity": 1.0699
         },
         {
           "i": 405,
-          "equity": 1.0764
+          "equity": 1.0699
         },
         {
           "i": 408,
-          "equity": 1.0764
+          "equity": 1.0699
         },
         {
           "i": 411,
-          "equity": 1.0764
+          "equity": 1.0699
         },
         {
           "i": 414,
-          "equity": 1.0764
+          "equity": 1.0699
         },
         {
           "i": 417,
-          "equity": 1.0764
+          "equity": 1.0688
         },
         {
           "i": 420,
-          "equity": 1.0671
+          "equity": 1.0618
         },
         {
           "i": 423,
-          "equity": 1.0682
+          "equity": 1.0618
         },
         {
           "i": 426,
-          "equity": 1.0682
+          "equity": 1.0618
         },
         {
           "i": 429,
-          "equity": 1.0682
+          "equity": 1.0618
         },
         {
           "i": 432,
-          "equity": 1.0682
+          "equity": 1.0618
         },
         {
           "i": 435,
-          "equity": 1.0682
+          "equity": 1.0618
         },
         {
           "i": 438,
-          "equity": 1.0682
+          "equity": 1.0525
         },
         {
           "i": 441,
-          "equity": 1.0756
+          "equity": 1.061
         },
         {
           "i": 444,
-          "equity": 1.0674
+          "equity": 1.061
         },
         {
           "i": 447,
-          "equity": 1.0674
+          "equity": 1.061
         },
         {
           "i": 450,
-          "equity": 1.0674
+          "equity": 1.061
         },
         {
           "i": 453,
-          "equity": 1.0674
+          "equity": 1.061
         },
         {
           "i": 456,
-          "equity": 1.0674
+          "equity": 1.061
         },
         {
           "i": 459,
-          "equity": 1.0854
+          "equity": 1.0959
         },
         {
           "i": 462,
-          "equity": 1.1361
+          "equity": 1.1293
         },
         {
           "i": 465,
-          "equity": 1.1361
+          "equity": 1.1293
         },
         {
           "i": 468,
-          "equity": 1.1361
+          "equity": 1.1293
         },
         {
           "i": 471,
-          "equity": 1.1361
+          "equity": 1.1293
         },
         {
           "i": 474,
-          "equity": 1.1361
+          "equity": 1.1293
         },
         {
           "i": 477,
-          "equity": 1.1361
+          "equity": 1.1182
         },
         {
           "i": 480,
-          "equity": 1.1143
+          "equity": 1.1098
         },
         {
           "i": 483,
-          "equity": 1.1165
+          "equity": 1.1098
         },
         {
           "i": 486,
-          "equity": 1.1165
+          "equity": 1.1098
         },
         {
           "i": 489,
-          "equity": 1.1165
+          "equity": 1.1098
         },
         {
           "i": 492,
-          "equity": 1.1165
+          "equity": 1.1098
         }
       ]
     },
@@ -1206,93 +1206,45 @@
   "swing": {
     "ibs": {
       "fired": true,
-      "ibs": 0.13,
+      "ibs": 0.113,
       "above_sma200": true,
-      "action": "BUY \u2014 IBS 0.13 < 0.2 (closed near the low in an uptrend); exit when IBS > 0.8",
+      "action": "BUY \u2014 IBS 0.11 < 0.2 (closed near the low in an uptrend); exit when IBS > 0.8",
       "note": "Internal Bar Strength mean-reversion. Documented edge, DECAYED since ~2013 and weaker in strong uptrends \u2014 treat as a small tactical add, not a core bet."
     },
     "rsi2": {
       "fired": false,
-      "rsi2": 15.9,
+      "rsi2": 10.6,
       "above_sma200": true,
-      "action": "wait \u2014 RSI(2) 16 (fires < 10 above 200-SMA)",
+      "action": "wait \u2014 RSI(2) 11 (fires < 10 above 200-SMA)",
       "note": "Connors RSI-2 mean-reversion. Famous but heavily in-sample-mined; edge faded post-2010. Best as a FILTER/confirmation, not a standalone trigger."
     },
     "trend_regime": {
       "regime": "trending_up",
-      "adx": 30.2,
+      "adx": 26.2,
       "above_sma200": true,
-      "close": 25562.6,
-      "sma200": 24013.1,
+      "close": 25280.4,
+      "sma200": 24016.7,
       "action": "Trend UP (ADX strong, above 200-SMA) \u2014 momentum/ETF longs favoured; let winners run.",
       "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
     }
   },
-  "long_debit_spread": {
-    "fired": true,
-    "chosen": {
-      "kind": "bull_call",
-      "expiry": "2027-01-12",
-      "dte": 20,
-      "long_strike": 25550.0,
-      "short_strike": 25650.0,
-      "cost_debit": 3555.0,
-      "max_loss": 3555.0,
-      "max_profit": 2945.0,
-      "rr": 0.83
-    },
-    "bull_call": {
-      "kind": "bull_call",
-      "expiry": "2027-01-12",
-      "dte": 20,
-      "long_strike": 25550.0,
-      "short_strike": 25650.0,
-      "cost_debit": 3555.0,
-      "max_loss": 3555.0,
-      "max_profit": 2945.0,
-      "rr": 0.83
-    },
-    "bear_put": null,
-    "ml_direction": "up",
-    "feasible": true,
-    "note": "Debit spread: cost = max loss, fundable at \u20b920k. Direction set by the AI lean when present. EOD prices \u2014 confirm live spread in the broker."
-  },
-  "iron_fly": {
-    "fired": true,
-    "expiry": "2027-01-12",
-    "short_strike": 25550,
-    "wings": [
-      25450,
-      25650
-    ],
-    "credit": 15480.0,
-    "max_loss": -8980.0,
-    "margin_needed": 65000,
-    "feasible": false,
-    "badge": "signal-only",
-    "note": "Iron fly = defined-risk ATM straddle sell. Needs ~\u20b965k margin \u2014 SIGNAL-ONLY at your capital. Shown for learning, not placement."
-  },
-  "chain_context": {
-    "pcr": 0.89,
-    "max_pain": 25600.0,
-    "spot": 25526.0,
-    "pcr_read": "neutral",
-    "label": "FOLKLORE / CONTEXT ONLY \u2014 PCR & max-pain have no robust predictive edge (researched). A mood gauge, never a signal to act on."
-  },
+  "long_debit_spread": null,
+  "iron_fly": null,
+  "chain_context": null,
   "ml_engine": {
     "ok": true,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "horizon_days": 5,
-    "prob_up": 0.5042,
+    "prob_up": 0.5827,
     "direction": "up",
-    "lean_pct": 50.4,
-    "confidence": "low",
+    "lean_pct": 58.3,
+    "confidence": "high",
     "per_model": {
-      "logit": 0.536,
-      "gbm": 0.4723
+      "logit": 0.6204,
+      "gbm": 0.5451
     },
-    "model_spread": 0.0637,
-    "n_train": 977,
+    "model_spread": 0.0753,
+    "n_train": 979,
     "backtest": {
       "accuracy": 0.5235,
       "auc": 0.5192,
@@ -1303,37 +1255,38 @@
     },
     "scoreboard": {
       "ok": true,
-      "n": 10,
-      "live_accuracy": 0.6,
-      "live_brier": 0.2456,
+      "n": 12,
+      "live_accuracy": 0.6667,
+      "live_brier": 0.2435,
       "backtest_brier": 0.2578,
       "trust": 1.0
     },
     "sizing": {
-      "fraction": 0.0013,
-      "rupees": 25.0,
-      "kelly_full": 0.0084,
+      "fraction": 0.0827,
+      "rupees": 1654.0,
+      "kelly_full": 0.1654,
       "capped_at": 0.25,
       "inputs": {
-        "prob_up": 0.5042,
-        "confidence": "low",
+        "prob_up": 0.5827,
+        "confidence": "high",
         "trust": 1.0,
         "payoff_ratio": 1.0
       },
       "note": "Half-Kelly \u00d7 confidence \u00d7 live-trust, capped. Noisy edge \u21d2 small size by design."
     },
-    "act": false,
-    "verdict": "Lean UP (50.4%) but low confidence / low trust \u2014 edge too thin to size; wait for a clearer read.",
+    "act": true,
+    "verdict": "Lean UP (58.3%), high confidence \u2014 deploy \u2248 \u20b91654 (8.3% of \u20b920000).",
     "note": "ML is a calibrated lean (~52\u201355% ceiling), not a prophecy. Size stays small by design; live-trust shrinks it if the model decays."
   },
   "notes": [
-    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy."
+    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 403), using bhavcopy.",
+    "Option chain unavailable. Live API + bhavcopy both failed. ETF + ToM still live."
   ],
   "etf_backtest": {
     "ok": false,
     "reason": "etf backtest error: name 'math' is not defined"
   },
-  "chain_source": "bhavcopy",
+  "chain_source": "cached",
   "spot": 25526.0,
   "disclaimer": "Educational / personal-research tool. NOT investment advice. SEBI FY26 data: ~87.7% of individual F&O traders lost money and option BUYERS lost the most. This strategy is option buying. Trade paper only until results earn trust, and never risk more than the loss budget. EOD data has no live bid-ask spread \u2014 always check the live spread in your broker app before placing any order.\n"
 }
