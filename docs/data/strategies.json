@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T11:37:03.662303Z",
+  "generated_at": "2026-12-31T14:54:52.724095Z",
   "market_state": {
     "ok": true,
     "curr": 25310,
@@ -232,184 +232,184 @@
   "credit_spread": {
     "fired": false,
     "expiry": "2027-01-25",
-    "dte": 26,
-    "short_strike": 24550.0,
-    "long_strike": 24450.0,
-    "short_premium": 109.55,
-    "long_premium": 89.8,
-    "short_delta": -0.222,
+    "dte": 25,
+    "short_strike": 24750.0,
+    "long_strike": 24650.0,
+    "short_premium": 117.5,
+    "long_premium": 97.85,
+    "short_delta": -0.225,
     "width": 100.0,
-    "credit": 19.75,
-    "max_profit": 1283.75,
-    "max_loss": 5216.25,
-    "capital_at_risk": 5216.25,
-    "breakeven": 24530.25,
-    "prob_profit_pct": 77.8,
-    "vrp": -0.235158233102932,
-    "iv_rv_ratio": 0.98,
+    "credit": 19.65,
+    "max_profit": 1277.25,
+    "max_loss": 5222.75,
+    "capital_at_risk": 5222.75,
+    "breakeven": 24730.35,
+    "prob_profit_pct": 77.5,
+    "vrp": 0.8613539854587071,
+    "iv_rv_ratio": 1.071,
     "gates": [
       {
         "name": "vrp",
         "passed": false,
-        "value": -0.235158233102932,
+        "value": 0.8613539854587071,
         "threshold": 2.0,
         "detail": "Only sell when options are genuinely rich (ATM IV \u2212 realized vol)"
       },
       {
         "name": "iv_rv_ratio",
         "passed": false,
-        "value": 0.9798600844391379,
+        "value": 1.0713840480017225,
         "threshold": 1.1,
         "detail": "Options must be rich vs realized to collect premium"
       },
       {
         "name": "credit_to_width",
         "passed": true,
-        "value": 0.198,
+        "value": 0.197,
         "threshold": 0.18,
         "detail": "Reward/risk floor: credit \u00f7 width"
       },
       {
         "name": "short_liquidity",
         "passed": true,
-        "value": 68380.0,
+        "value": 74100.0,
         "threshold": 500,
         "detail": "Short leg must be liquid"
       },
       {
         "name": "dte",
         "passed": true,
-        "value": 26,
+        "value": 25,
         "threshold": 45,
         "detail": "Days-to-expiry window"
       },
       {
         "name": "positive_credit",
         "passed": true,
-        "value": 19.75,
+        "value": 19.65,
         "threshold": 0,
         "detail": "Spread must take in net credit"
       }
     ],
     "reasons": [
-      "vrp: -0.24 vs 2.0",
-      "iv_rv_ratio: 0.98 vs 1.1"
+      "vrp: 0.86 vs 2.0",
+      "iv_rv_ratio: 1.07 vs 1.1"
     ]
   },
   "iron_condor": {
     "fired": false,
     "expiry": "2027-01-25",
-    "dte": 26,
-    "short_put": 24500.0,
-    "long_put": 24400.0,
-    "short_call": 25950.0,
-    "long_call": 26050.0,
-    "credit": 31.5,
-    "max_profit": 2047.5,
-    "max_loss": 4452.5,
-    "capital_at_risk": 4452.5,
-    "lower_breakeven": 24468.5,
-    "upper_breakeven": 25981.5,
-    "prob_profit_pct": 60.3,
-    "vrp": -0.235158233102932,
+    "dte": 25,
+    "short_put": 24650.0,
+    "long_put": 24550.0,
+    "short_call": 26050.0,
+    "long_call": 26150.0,
+    "credit": 34.3,
+    "max_profit": 2229.5,
+    "max_loss": 4270.5,
+    "capital_at_risk": 4270.5,
+    "lower_breakeven": 24615.7,
+    "upper_breakeven": 26084.3,
+    "prob_profit_pct": 60.2,
+    "vrp": 0.8613539854587071,
     "gates": [
       {
         "name": "vrp",
         "passed": false,
-        "value": -0.235158233102932,
+        "value": 0.8613539854587071,
         "threshold": 1.5,
         "detail": "Only sell when options are genuinely rich"
       },
       {
         "name": "credit_to_width",
         "passed": true,
-        "value": 0.315,
+        "value": 0.343,
         "threshold": 0.18,
         "detail": "Reward/risk floor: credit \u00f7 wing width"
       },
       {
         "name": "put_liquidity",
         "passed": true,
-        "value": 3293160.0,
+        "value": 77090.0,
         "threshold": 500,
         "detail": "Short put must be liquid"
       },
       {
         "name": "call_liquidity",
         "passed": true,
-        "value": 83200.0,
+        "value": 88270.0,
         "threshold": 500,
         "detail": "Short call must be liquid"
       },
       {
         "name": "dte",
         "passed": true,
-        "value": 26,
+        "value": 25,
         "threshold": 45,
         "detail": "Days-to-expiry window"
       },
       {
         "name": "positive_credit",
         "passed": true,
-        "value": 31.5,
+        "value": 34.3,
         "threshold": 0,
         "detail": "Must take in net credit"
       }
     ],
     "reasons": [
-      "vrp: -0.24 vs 1.5"
+      "vrp: 0.86 vs 1.5"
     ]
   },
   "calendar": {
     "fired": false,
-    "front_expiry": "2027-01-19",
-    "next_expiry": "2027-01-25",
-    "front_dte": 20,
-    "next_dte": 26,
-    "front_atm_iv": 0.1126,
-    "next_atm_iv": 0.1144,
-    "term_spread_pts": -0.18,
+    "front_expiry": "2027-01-25",
+    "next_expiry": "2027-02-02",
+    "front_dte": 25,
+    "next_dte": 33,
+    "front_atm_iv": 0.1293,
+    "next_atm_iv": 0.1436,
+    "term_spread_pts": -1.43,
     "threshold_pts": 1.5,
-    "atm_strike": 25100.0,
-    "est_debit_per_lot": 2028.0,
+    "atm_strike": 25300.0,
+    "est_debit_per_lot": 5183.75,
     "reasons": [
-      "term_spread -0.18 < 1.5 pts (front not rich enough)"
+      "term_spread -1.43 < 1.5 pts (front not rich enough)"
     ]
   },
   "banknifty": {
-    "spot": 62653.45,
+    "spot": 62959.55,
     "lot": 35,
-    "rv": 0.15603779892081512,
+    "rv": 0.155502350184139,
     "credit_spread": {
       "fired": false,
       "expiry": "2027-01-25",
-      "dte": 26,
-      "short_strike": 60900.0,
-      "long_strike": 60600.0,
-      "short_premium": 356.65,
-      "long_premium": 301.55,
-      "short_delta": -0.223,
+      "dte": 25,
+      "short_strike": 61200.0,
+      "long_strike": 60900.0,
+      "short_premium": 353.0,
+      "long_premium": 297.75,
+      "short_delta": -0.222,
       "width": 300.0,
-      "credit": 55.1,
-      "max_profit": 1928.5,
-      "max_loss": 8571.5,
-      "capital_at_risk": 8571.5,
-      "breakeven": 60844.9,
-      "prob_profit_pct": 77.7,
-      "vrp": -0.7033938908745735,
-      "iv_rv_ratio": 0.955,
+      "credit": 55.25,
+      "max_profit": 1933.75,
+      "max_loss": 8566.25,
+      "capital_at_risk": 8566.25,
+      "breakeven": 61144.75,
+      "prob_profit_pct": 77.8,
+      "vrp": -0.10956304319706955,
+      "iv_rv_ratio": 0.993,
       "gates": [
         {
           "name": "vrp",
           "passed": false,
-          "value": -0.7033938908745735,
+          "value": -0.10956304319706955,
           "threshold": 2.0,
           "detail": "Only sell when options are genuinely rich (ATM IV \u2212 realized vol)"
         },
         {
           "name": "iv_rv_ratio",
           "passed": false,
-          "value": 0.9549215705592254,
+          "value": 0.9929542516195202,
           "threshold": 1.1,
           "detail": "Options must be rich vs realized to collect premium"
         },
@@ -423,92 +423,92 @@
         {
           "name": "short_liquidity",
           "passed": true,
-          "value": 13380.0,
+          "value": 17910.0,
           "threshold": 500,
           "detail": "Short leg must be liquid"
         },
         {
           "name": "dte",
           "passed": true,
-          "value": 26,
+          "value": 25,
           "threshold": 45,
           "detail": "Days-to-expiry window"
         },
         {
           "name": "positive_credit",
           "passed": true,
-          "value": 55.1,
+          "value": 55.25,
           "threshold": 0,
           "detail": "Spread must take in net credit"
         }
       ],
       "reasons": [
-        "vrp: -0.7 vs 2.0",
-        "iv_rv_ratio: 0.95 vs 1.1"
+        "vrp: -0.11 vs 2.0",
+        "iv_rv_ratio: 0.99 vs 1.1"
       ]
     },
     "iron_condor": {
       "fired": false,
       "expiry": "2027-01-25",
-      "dte": 26,
-      "short_put": 60700.0,
-      "long_put": 60400.0,
-      "short_call": 65100.0,
-      "long_call": 65400.0,
-      "credit": 106.8,
-      "max_profit": 3738.0,
-      "max_loss": 6762.0,
-      "capital_at_risk": 6762.0,
-      "lower_breakeven": 60593.2,
-      "upper_breakeven": 65206.8,
-      "prob_profit_pct": 60.0,
-      "vrp": -0.7033938908745735,
+      "dte": 25,
+      "short_put": 61000.0,
+      "long_put": 60700.0,
+      "short_call": 65200.0,
+      "long_call": 65500.0,
+      "credit": 103.9,
+      "max_profit": 3636.5,
+      "max_loss": 6863.5,
+      "capital_at_risk": 6863.5,
+      "lower_breakeven": 60896.1,
+      "upper_breakeven": 65303.9,
+      "prob_profit_pct": 59.7,
+      "vrp": -0.10956304319706955,
       "gates": [
         {
           "name": "vrp",
           "passed": false,
-          "value": -0.7033938908745735,
+          "value": -0.10956304319706955,
           "threshold": 1.5,
           "detail": "Only sell when options are genuinely rich"
         },
         {
           "name": "credit_to_width",
           "passed": true,
-          "value": 0.356,
+          "value": 0.346,
           "threshold": 0.18,
           "detail": "Reward/risk floor: credit \u00f7 wing width"
         },
         {
           "name": "put_liquidity",
           "passed": true,
-          "value": 27900.0,
+          "value": 454230.0,
           "threshold": 500,
           "detail": "Short put must be liquid"
         },
         {
           "name": "call_liquidity",
           "passed": true,
-          "value": 32880.0,
+          "value": 33000.0,
           "threshold": 500,
           "detail": "Short call must be liquid"
         },
         {
           "name": "dte",
           "passed": true,
-          "value": 26,
+          "value": 25,
           "threshold": 45,
           "detail": "Days-to-expiry window"
         },
         {
           "name": "positive_credit",
           "passed": true,
-          "value": 106.8,
+          "value": 103.9,
           "threshold": 0,
           "detail": "Must take in net credit"
         }
       ],
       "reasons": [
-        "vrp: -0.7 vs 1.5"
+        "vrp: -0.11 vs 1.5"
       ]
     }
   },
@@ -1225,9 +1225,37 @@
       "note": "Donchian/ADX regime gauge. Drives the ETF stance (we trade the index via ETF, not futures \u2014 futures need \u20b91.3L margin). Signals which strategy family fits now."
     }
   },
-  "long_debit_spread": null,
-  "iron_fly": null,
-  "chain_context": null,
+  "long_debit_spread": {
+    "fired": false,
+    "chosen": null,
+    "bull_call": null,
+    "bear_put": null,
+    "ml_direction": "up",
+    "feasible": false,
+    "note": "Debit spread: cost = max loss, fundable at \u20b920k. Direction set by the AI lean when present. EOD prices \u2014 confirm live spread in the broker."
+  },
+  "iron_fly": {
+    "fired": true,
+    "expiry": "2027-01-25",
+    "short_strike": 25300,
+    "wings": [
+      25200,
+      25400
+    ],
+    "credit": 26689.0,
+    "max_loss": -20189.0,
+    "margin_needed": 65000,
+    "feasible": false,
+    "badge": "signal-only",
+    "note": "Iron fly = defined-risk ATM straddle sell. Needs ~\u20b965k margin \u2014 SIGNAL-ONLY at your capital. Shown for learning, not placement."
+  },
+  "chain_context": {
+    "pcr": 0.88,
+    "max_pain": 25500.0,
+    "spot": 25309.9,
+    "pcr_read": "neutral",
+    "label": "FOLKLORE / CONTEXT ONLY \u2014 PCR & max-pain have no robust predictive edge (researched). A mood gauge, never a signal to act on."
+  },
   "ml_engine": {
     "ok": true,
     "as_of": "2026-12-31",
@@ -1276,14 +1304,13 @@
     "note": "ML is a calibrated lean (~52\u201355% ceiling), not a prophecy. Size stays small by design; live-trust shrinks it if the model decays."
   },
   "notes": [
-    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy.",
-    "Option chain unavailable. Live API + bhavcopy both failed. ETF + ToM still live."
+    "Live chain unavailable (GET failed after 3 tries (https://www.nseindia.com/api/option-chain-indices): HTTP 404), using bhavcopy."
   ],
   "etf_backtest": {
     "ok": false,
     "reason": "etf backtest error: name 'math' is not defined"
   },
-  "chain_source": "cached",
-  "spot": 25078.65,
+  "chain_source": "bhavcopy",
+  "spot": 25309.9,
   "disclaimer": "Educational / personal-research tool. NOT investment advice. SEBI FY26 data: ~87.7% of individual F&O traders lost money and option BUYERS lost the most. This strategy is option buying. Trade paper only until results earn trust, and never risk more than the loss budget. EOD data has no live bid-ask spread \u2014 always check the live spread in your broker app before placing any order.\n"
 }
